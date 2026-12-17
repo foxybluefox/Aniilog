@@ -213,7 +213,7 @@ const BLANCO_ROSTER = [
 ["s2-conchkid","NO.10009","S2 Keepsake","Conchkid","Water","REGEN","Lumin Stage",["Basic","Prismana"]],
 ["s2-tempestra","NO.10010","S2 Keepsake","Tempestra","Wind","DPS","Nova Stage",["Basic","Prismana"]],
 ["s1-sparkelf","NO.11001","S1 Keepsake","Sparkelf","Lightning","Support","Lumin Stage",["Basic","Prismana"]],
-["sp-99996","NO.99996","Whisperwake Isles","Lunara","Dark","Support","Nova Stage",["Basic"],"sp-99998"],
+["sp-99996","NO.99996","Whisperwake Isles","Lunara","Light","Support","Nova Stage",["Basic"],"sp-99998"],
 ["sp-99998","NO.99998","Breezy Plains","Helion","Light","DPS","Nova Stage",["Basic"],"sp-99996"]
 ];
 const STORAGE_KEY = "aniilog_dex_compact_v4";
@@ -472,6 +472,18 @@ function getComparisonBadge(myV, fV) {
   return `<span class="diff-badge diff-match">Matched (x${fV.qty})</span>`;
 }
 
+function matchesTraitQuery(sp, v, tq) {
+  if (!tq) return true;
+  const terms = tq.split(/\s+/).filter(Boolean);
+  const pool = `${sp.element || ""} ${v.element || ""} ${getPersonalitySearchText(v.personality)} ${v.ranks.join(" ")} ${v.sparklings.join(" ")} ${v.umbral ? "umbral" : ""}`.toLowerCase();
+  const singleLetters = new Set(["e","i","s","n","t","f","j","p"]);
+  const selectedCodes = new Set(Object.values(normalizePersonality(v.personality)).filter(Boolean).map(c => c.toLowerCase()));
+  return terms.every(term => {
+    if (singleLetters.has(term)) return selectedCodes.has(term);
+    return pool.includes(term);
+  });
+}
+
 function renderPersonalityFilterBar() {
   const bar = document.getElementById("personalityFilterBar");
   if (!bar) return;
@@ -508,18 +520,6 @@ function matchesPersonalityFilterButtons(v) {
   const p = normalizePersonality(v.personality);
   const chosen = new Set(Object.values(p).filter(Boolean));
   return activePersonalityFilters.every(code => chosen.has(code));
-}
-
-function matchesTraitQuery(sp, v, tq) {
-  if (!tq) return true;
-  const terms = tq.split(/\s+/).filter(Boolean);
-  const pool = `${sp.element || ""} ${v.element || ""} ${getPersonalitySearchText(v.personality)} ${v.ranks.join(" ")} ${v.sparklings.join(" ")} ${v.umbral ? "umbral" : ""}`.toLowerCase();
-  const singleLetters = new Set(["e","i","s","n","t","f","j","p"]);
-  const selectedCodes = new Set(Object.values(normalizePersonality(v.personality)).filter(Boolean).map(c => c.toLowerCase()));
-  return terms.every(term => {
-    if (singleLetters.has(term)) return selectedCodes.has(term);
-    return pool.includes(term);
-  });
 }
 
 function getFilteredSpecies() {
