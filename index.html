@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Aniilog</title><style>:root{--bg-deep:#070d1f;--bg-panel:#0e1936;--bg-card:#132248;--bg-card-hover:#192d5e;--bg-input:#091229;--border:#233b75;--accent-1:#14b8a6;--accent-2:#38bdf8;--accent-3:#a855f7;--glow-1:rgba(20,184,166,.16);--glow-2:rgba(56,189,248,.14);--glow-3:rgba(168,85,247,.14);--prism-gold:#fbbf24;--gold-soft:rgba(251,191,36,.16);--umbral:#c084fc;--umbral-soft:rgba(192,132,252,.2);--emerald:#34d399;--discord:#5865f2;--text-main:#f8fafc;--text-muted:#94a3b8;--text-dim:#64748b;--shadow:0 10px 26px rgba(2,6,23,.72)}body[data-theme="crimson"]{--bg-deep:#14070d;--bg-panel:#240c18;--bg-card:#331122;--bg-card-hover:#45162e;--bg-input:#190811;--border:#5c1f3d;--accent-1:#f43f5e;--accent-2:#fb7185;--accent-3:#fb923c}body[data-theme="emerald"]{--bg-deep:#061411;--bg-panel:#0b241e;--bg-card:#10332b;--bg-card-hover:#16453a;--bg-input:#071915;--border:#1e5c4d;--accent-1:#10b981;--accent-2:#34d399;--accent-3:#2dd4bf}body[data-theme="violet"]{--bg-deep:#0e071c;--bg-panel:#190d30;--bg-card:#241345;--bg-card-hover:#311a5c;--bg-input:#120924;--border:#462582;--accent-1:#a855f7;--accent-2:#c084fc;--accent-3:#ec4899}body[data-theme="amber"]{--bg-deep:#140e05;--bg-panel:#241909;--bg-card:#33230d;--bg-card-hover:#452f12;--bg-input:#191106;--border:#5e4017;--accent-1:#f59e0b;--accent-2:#fbbf24;--accent-3:#fb7185}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-deep);color:var(--text-main);min-height:100vh;line-height:1.4;display:flex;flex-direction:column}.prism-bar{height:3px;width:100%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2),var(--accent-3),var(--prism-gold))}header{background:rgba(10,18,40,.94);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40;padding:10px 20px}.header-top{max-width:1460px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.brand-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2) 55%,var(--accent-3));display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff}.brand h1{font-size:1.22rem;font-weight:800}.brand p{font-size:.76rem;color:var(--text-muted)}.header-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}button,select,input,textarea{font-family:inherit;color:var(--text-main)}.btn{background:var(--bg-card);border:1px solid var(--border);padding:7px 11px;border-radius:9px;font-size:.79rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.btn:hover:not(:disabled){border-color:var(--accent-2);background:var(--bg-card-hover)}.btn:disabled,select:disabled,input:disabled{opacity:.55;cursor:not-allowed}.btn-save{background:linear-gradient(135deg,var(--accent-1),#059669);color:#fff}.btn-gold{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.5);color:#fde68a}.btn-discord{background:rgba(88,101,242,.25);border-color:rgba(114,137,218,.65);color:#e0e7ff}.color-select-btn{background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:6px 9px;font-size:.79rem;font-weight:600}.color-select-btn option{background:var(--bg-panel)}.container{max-width:1460px;width:100%;margin:0 auto;padding:14px 20px 36px;flex:1}.lock-banner,.friend-banner{display:none;border-radius:10px;padding:9px 14px;margin-bottom:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem}.lock-banner{background:rgba(168,85,247,.2);border:1px solid rgba(192,132,252,.65)}.friend-banner{background:rgba(20,184,166,.2);border:1px solid var(--accent-3)}.lock-banner.active,.friend-banner.active{display:flex}.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;margin-bottom:12px}.stat-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:8px 11px}.stat-label{font-size:.64rem;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}.stat-val{font-size:1.08rem;font-weight:800;color:#fff}.stat-sub{font-size:.66rem;color:var(--text-dim);margin-top:2px}.toolbar{background:var(--bg-panel);border:1px solid var(--border);border-radius:11px;padding:9px 12px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.search-box{flex:1 1 190px}.search-box input{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.81rem}.toolbar select{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:.79rem}.toolbar select.region-choice{border-color:var(--accent-2);color:#fff;font-weight:600}.el-badge{font-size:.68rem;padding:2px 7px;border-radius:6px;font-weight:700}.el-Fire{background:rgba(249,115,22,.18);color:#fdba74}.el-Water{background:rgba(14,165,233,.18);color:#7dd3fc}.el-Grass{background:rgba(34,197,94,.18);color:#86efac}.el-Lightning{background:rgba(234,179,8,.18);color:#fde047}.el-Wind{background:rgba(45,212,191,.18);color:#5eead4}.el-Rock{background:rgba(217,119,6,.2);color:#fcd34d}.el-Ice{background:rgba(103,232,249,.18);color:#a5f3fc}.el-Light{background:rgba(254,240,138,.2);color:#fef08a}.el-Dark{background:rgba(168,85,247,.2);color:#d8b4fe}.sheet-wrap{background:var(--bg-panel);border:1px solid var(--border);border-radius:13px;overflow-x:auto;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:960px}th{background:var(--bg-input);color:var(--accent-2);font-size:.71rem;text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}td{padding:8px 12px;border-bottom:1px solid rgba(35,59,117,.48);font-size:.82rem;vertical-align:middle}tr.species-start td{border-top:1px solid var(--border)}.species-cell{background:rgba(9,18,41,.55);border-right:1px solid var(--border);vertical-align:top;padding-top:10px;width:245px}.dex-num{font-family:monospace;font-size:.72rem;color:var(--accent-2);font-weight:700}.species-title{font-size:.94rem;font-weight:700;color:#fff;margin-top:2px}.meta-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.pill{font-size:.67rem;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--text-muted)}.pill-region{color:var(--accent-2);background:rgba(56,189,248,.09)}.pill-role{color:#fde68a;background:rgba(251,191,36,.09)}.variant-badge{font-weight:600;color:#f1f5f9;display:inline-flex;align-items:center;gap:6px}.variant-el{font-size:.69rem;color:var(--accent-2);background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px}.qty-wrap{display:inline-flex;align-items:center;background:var(--bg-input);border:1px solid var(--border);border-radius:7px;overflow:hidden}.qty-btn{background:transparent;border:none;width:24px;height:26px;font-weight:800;cursor:pointer;color:var(--accent-2);font-size:.9rem}.qty-inp{width:38px;height:26px;background:transparent;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);text-align:center;font-size:.79rem;font-weight:700;-moz-appearance:textfield}.qty-inp::-webkit-outer-spin-button,.qty-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.legendary-mutual-notice{background:rgba(251,191,36,.15);border:1px solid #fbbf24;border-radius:8px;padding:5px 8px;font-size:.71rem;margin-top:6px;color:#fde68a;display:flex;align-items:center;justify-content:space-between;gap:6px}.badge-counterpart{background:rgba(168,85,247,.2);color:#d8b4fe;border:1px solid rgba(168,85,247,.5);font-size:.7rem;padding:3px 8px;border-radius:6px;font-weight:700}.picker-trigger,.umbral-toggle{background:var(--bg-input);border:1px solid var(--border);border-radius:7px;padding:4px 9px;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text-muted);display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}.picker-trigger.active-gold{background:var(--gold-soft);border-color:var(--prism-gold);color:#fde68a}.picker-trigger.active-emerald{background:rgba(16,185,129,.18);border-color:#34d399;color:#6ee7b7}.picker-trigger.active-sapphire{background:rgba(37,99,235,.22);border-color:#38bdf8;color:#93c5fd}.picker-trigger.active-amethyst{background:rgba(147,51,234,.22);border-color:#c084fc;color:#e9d5ff}.picker-trigger.active-topaz-shift{background:linear-gradient(90deg,rgba(147,51,234,.26),rgba(250,204,21,.24));border-color:#f59e0b;color:#fde68a}.picker-trigger.active-perfect{background:rgba(250,204,21,.22);border-color:#facc15;color:#fef08a}.umbral-toggle.active{background:var(--umbral-soft);border-color:var(--umbral);color:#f3e8ff}.diff-badge{font-size:.7rem;padding:2px 6px;border-radius:6px;font-weight:600}.diff-need{background:rgba(244,63,94,.16);color:#fda4af}.diff-ahead{background:rgba(52,211,153,.16);color:#6ee7b7}.diff-match{background:rgba(148,163,184,.12);color:#94a3b8}.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}.modal-backdrop.open{display:flex}.modal{background:var(--bg-panel);border:1px solid var(--accent-2);border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;padding:18px}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border)}.close-btn{background:transparent;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)}.multi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px;margin-top:8px}.style-option{background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:9px;cursor:pointer;text-align:left;position:relative}.style-option.selected{background:var(--gold-soft);border-color:var(--prism-gold)}.style-option.sel-emerald{background:rgba(16,185,129,.2);border-color:#34d399}.style-option.sel-sapphire{background:rgba(37,99,235,.24);border-color:#38bdf8}.style-option.sel-amethyst{background:rgba(147,51,234,.24);border-color:#c084fc}.style-option.sel-topaz-shift{background:linear-gradient(90deg,rgba(147,51,234,.26),rgba(250,204,21,.22));border-color:#f59e0b}.style-option.selected-perfect{background:rgba(250,204,21,.24);border-color:#facc15}.style-option.selected::after,.style-option.sel-emerald::after,.style-option.sel-sapphire::after,.style-option.sel-amethyst::after,.style-option.sel-topaz-shift::after,.style-option.selected-perfect::after{content:"✓";position:absolute;top:6px;right:8px;color:#fef08a;font-weight:900;font-size:.82rem}.style-swatch{width:100%;height:7px;border-radius:4px;margin-bottom:6px}.style-name{font-size:.8rem;font-weight:700;color:#fff}.style-desc{font-size:.68rem;color:var(--text-muted);margin-top:2px}.form-group{margin-bottom:11px}.form-group label{display:block;font-size:.76rem;color:var(--text-muted);margin-bottom:4px;font-weight:600}.form-group input,.form-group textarea{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:.83rem}footer.fan-footer{background:var(--bg-input);border-top:1px solid var(--border);padding:13px 20px;text-align:center;font-size:.74rem;color:var(--text-muted)}.toast{position:fixed;bottom:18px;right:18px;background:var(--bg-panel);border:1px solid var(--accent-2);color:#fff;padding:9px 15px;border-radius:9px;font-size:.82rem;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:all .2s}.toast.show{opacity:1}</style></head>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Aniilog</title><style>:root{--bg-deep:#070d1f;--bg-panel:#0e1936;--bg-card:#132248;--bg-card-hover:#192d5e;--bg-input:#091229;--border:#233b75;--accent-1:#14b8a6;--accent-2:#38bdf8;--accent-3:#a855f7;--glow-1:rgba(20,184,166,.16);--glow-2:rgba(56,189,248,.14);--glow-3:rgba(168,85,247,.14);--prism-gold:#fbbf24;--gold-soft:rgba(251,191,36,.16);--umbral:#c084fc;--umbral-soft:rgba(192,132,252,.2);--emerald:#34d399;--discord:#5865f2;--text-main:#f8fafc;--text-muted:#94a3b8;--text-dim:#64748b;--shadow:0 10px 26px rgba(2,6,23,.72)}body[data-theme="crimson"]{--bg-deep:#14070d;--bg-panel:#240c18;--bg-card:#331122;--bg-card-hover:#45162e;--bg-input:#190811;--border:#5c1f3d;--accent-1:#f43f5e;--accent-2:#fb7185;--accent-3:#fb923c}body[data-theme="emerald"]{--bg-deep:#061411;--bg-panel:#0b241e;--bg-card:#10332b;--bg-card-hover:#16453a;--bg-input:#071915;--border:#1e5c4d;--accent-1:#10b981;--accent-2:#34d399;--accent-3:#2dd4bf}body[data-theme="violet"]{--bg-deep:#0e071c;--bg-panel:#190d30;--bg-card:#241345;--bg-card-hover:#311a5c;--bg-input:#120924;--border:#462582;--accent-1:#a855f7;--accent-2:#c084fc;--accent-3:#ec4899}body[data-theme="amber"]{--bg-deep:#140e05;--bg-panel:#241909;--bg-card:#33230d;--bg-card-hover:#452f12;--bg-input:#191106;--border:#5e4017;--accent-1:#f59e0b;--accent-2:#fbbf24;--accent-3:#fb7185}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-deep);color:var(--text-main);min-height:100vh;line-height:1.4;display:flex;flex-direction:column}.prism-bar{height:3px;width:100%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2),var(--accent-3),var(--prism-gold))}header{background:rgba(10,18,40,.94);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40;padding:10px 20px}.header-top{max-width:1460px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.brand-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2) 55%,var(--accent-3));display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff}.brand h1{font-size:1.22rem;font-weight:800}.brand p{font-size:.76rem;color:var(--text-muted)}.header-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}button,select,input,textarea{font-family:inherit;color:var(--text-main)}.btn{background:var(--bg-card);border:1px solid var(--border);padding:7px 11px;border-radius:9px;font-size:.79rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.btn:hover:not(:disabled){border-color:var(--accent-2);background:var(--bg-card-hover)}.btn:disabled,select:disabled,input:disabled{opacity:.55;cursor:not-allowed}.btn-save{background:linear-gradient(135deg,var(--accent-1),#059669);color:#fff}.btn-gold{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.5);color:#fde68a}.btn-discord{background:rgba(88,101,242,.25);border-color:rgba(114,137,218,.65);color:#e0e7ff}.color-select-btn{background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:6px 9px;font-size:.79rem;font-weight:600}.color-select-btn option{background:var(--bg-panel)}.container{max-width:1460px;width:100%;margin:0 auto;padding:14px 20px 36px;flex:1}.lock-banner,.friend-banner{display:none;border-radius:10px;padding:9px 14px;margin-bottom:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem}.lock-banner{background:rgba(168,85,247,.2);border:1px solid rgba(192,132,252,.65)}.friend-banner{background:rgba(20,184,166,.2);border:1px solid var(--accent-3)}.lock-banner.active,.friend-banner.active{display:flex}.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;margin-bottom:12px}.stat-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:8px 11px}.stat-label{font-size:.64rem;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}.stat-val{font-size:1.08rem;font-weight:800;color:#fff}.stat-sub{font-size:.66rem;color:var(--text-dim);margin-top:2px}.toolbar{background:var(--bg-panel);border:1px solid var(--border);border-radius:11px;padding:9px 12px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.search-box{flex:1 1 180px}.search-box input{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.81rem}.toolbar select{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:.79rem}.toolbar select.region-choice{border-color:var(--accent-2);color:#fff;font-weight:600}.el-badge{font-size:.76rem;padding:2px 6px;border-radius:999px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1.1}.el-Fire{background:rgba(249,115,22,.22);color:#fdba74}.el-Water{background:rgba(14,165,233,.22);color:#7dd3fc}.el-Grass{background:rgba(34,197,94,.22);color:#86efac}.el-Lightning{background:rgba(234,179,8,.22);color:#fde047}.el-Wind{background:rgba(45,212,191,.22);color:#5eead4}.el-Rock{background:rgba(217,119,6,.24);color:#fcd34d}.el-Ice{background:rgba(103,232,249,.22);color:#a5f3fc}.el-Light{background:rgba(254,240,138,.22);color:#fef08a}.el-Dark{background:rgba(168,85,247,.24);color:#d8b4fe}.sheet-wrap{background:var(--bg-panel);border:1px solid var(--border);border-radius:13px;overflow-x:auto;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:1080px}th{background:var(--bg-input);color:var(--accent-2);font-size:.71rem;text-transform:uppercase;text-align:left;padding:10px 10px;border-bottom:1px solid var(--border)}td{padding:8px 10px;border-bottom:1px solid rgba(35,59,117,.48);font-size:.82rem;vertical-align:middle}tr.species-start td{border-top:1px solid var(--border)}.species-cell{background:rgba(9,18,41,.55);border-right:1px solid var(--border);vertical-align:top;padding-top:10px;width:235px}.dex-num{font-family:monospace;font-size:.72rem;color:var(--accent-2);font-weight:700}.species-title{font-size:.94rem;font-weight:700;color:#fff;margin-top:2px}.meta-pills{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}.pill{font-size:.67rem;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--text-muted)}.pill-region{color:var(--accent-2);background:rgba(56,189,248,.09)}.pill-role{color:#fde68a;background:rgba(251,191,36,.09)}.variant-badge{font-weight:600;color:#f1f5f9;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.variant-el{font-size:.72rem;color:var(--accent-2);background:rgba(255,255,255,.07);padding:2px 6px;border-radius:8px;display:inline-flex;align-items:center;gap:4px}.qty-wrap{display:inline-flex;align-items:center;background:var(--bg-input);border:1px solid var(--border);border-radius:7px;overflow:hidden}.qty-btn{background:transparent;border:none;width:24px;height:26px;font-weight:800;cursor:pointer;color:var(--accent-2);font-size:.9rem}.qty-btn:disabled{opacity:.35;cursor:not-allowed}.qty-inp{width:38px;height:26px;background:transparent;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);text-align:center;font-size:.79rem;font-weight:700;-moz-appearance:textfield}.qty-inp::-webkit-outer-spin-button,.qty-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.legendary-mutual-notice{background:rgba(251,191,36,.15);border:1px solid #fbbf24;border-radius:8px;padding:5px 8px;font-size:.71rem;margin-top:6px;color:#fde68a;display:flex;align-items:center;justify-content:space-between;gap:6px}.badge-counterpart{background:rgba(168,85,247,.2);color:#d8b4fe;border:1px solid rgba(168,85,247,.5);font-size:.7rem;padding:3px 8px;border-radius:6px;font-weight:700}.picker-trigger,.umbral-toggle{background:var(--bg-input);border:1px solid var(--border);border-radius:7px;padding:4px 8px;font-size:.74rem;font-weight:600;cursor:pointer;color:var(--text-muted);display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}.picker-trigger.active-gold{background:var(--gold-soft);border-color:var(--prism-gold);color:#fde68a}.picker-trigger.active-emerald{background:rgba(16,185,129,.18);border-color:#34d399;color:#6ee7b7}.picker-trigger.active-sapphire{background:rgba(37,99,235,.22);border-color:#38bdf8;color:#93c5fd}.picker-trigger.active-amethyst{background:rgba(147,51,234,.22);border-color:#c084fc;color:#e9d5ff}.picker-trigger.active-topaz-shift{background:linear-gradient(90deg,rgba(147,51,234,.26),rgba(250,204,21,.24));border-color:#f59e0b;color:#fde68a}.picker-trigger.active-perfect{background:rgba(250,204,21,.22);border-color:#facc15;color:#fef08a}.umbral-toggle.active{background:var(--umbral-soft);border-color:var(--umbral);color:#f3e8ff}.pers-pairs{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}.pers-pair{display:inline-flex;align-items:center;gap:2px;background:rgba(9,18,41,.65);border:1px solid rgba(35,59,117,.7);border-radius:999px;padding:2px}.pers-circle{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-muted);font-size:.69rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1}.pers-circle:hover:not(:disabled){border-color:#fff;color:#fff}.pers-circle.blue.active{background:#38bdf8;border-color:#bae6fd;color:#061326;box-shadow:0 0 8px rgba(56,189,248,.55)}.pers-circle.pink.active{background:#f472b6;border-color:#fbcfe8;color:#260616;box-shadow:0 0 8px rgba(244,114,182,.55)}.diff-badge{font-size:.7rem;padding:2px 6px;border-radius:6px;font-weight:600}.diff-need{background:rgba(244,63,94,.16);color:#fda4af}.diff-ahead{background:rgba(52,211,153,.16);color:#6ee7b7}.diff-match{background:rgba(148,163,184,.12);color:#94a3b8}.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}.modal-backdrop.open{display:flex}.modal{background:var(--bg-panel);border:1px solid var(--accent-2);border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;padding:18px}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border)}.close-btn{background:transparent;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)}.multi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px;margin-top:8px}.style-option{background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:9px;cursor:pointer;text-align:left;position:relative}.style-option.selected{background:var(--gold-soft);border-color:var(--prism-gold)}.style-option.sel-emerald{background:rgba(16,185,129,.2);border-color:#34d399}.style-option.sel-sapphire{background:rgba(37,99,235,.24);border-color:#38bdf8}.style-option.sel-amethyst{background:rgba(147,51,234,.24);border-color:#c084fc}.style-option.sel-topaz-shift{background:linear-gradient(90deg,rgba(147,51,234,.26),rgba(250,204,21,.22));border-color:#f59e0b}.style-option.selected-perfect{background:rgba(250,204,21,.24);border-color:#facc15}.style-option.selected::after,.style-option.sel-emerald::after,.style-option.sel-sapphire::after,.style-option.sel-amethyst::after,.style-option.sel-topaz-shift::after,.style-option.selected-perfect::after{content:"✓";position:absolute;top:6px;right:8px;color:#fef08a;font-weight:900;font-size:.82rem}.style-swatch{width:100%;height:7px;border-radius:4px;margin-bottom:6px}.style-name{font-size:.8rem;font-weight:700;color:#fff}.style-desc{font-size:.68rem;color:var(--text-muted);margin-top:2px}.form-group{margin-bottom:11px}.form-group label{display:block;font-size:.76rem;color:var(--text-muted);margin-bottom:4px;font-weight:600}.form-group input,.form-group textarea{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:.83rem}footer.fan-footer{background:var(--bg-input);border-top:1px solid var(--border);padding:13px 20px;text-align:center;font-size:.74rem;color:var(--text-muted)}.toast{position:fixed;bottom:18px;right:18px;background:var(--bg-panel);border:1px solid var(--accent-2);color:#fff;padding:9px 15px;border-radius:9px;font-size:.82rem;font-weight:600;z-index:200;opacity:0;transform:translateY(10px);pointer-events:none;transition:all .2s}.toast.show{opacity:1}</style></head>
 <body data-theme="prism">
 <div class="prism-bar"></div>
 <header><div class="header-top"><div class="brand"><div class="brand-logo">✦</div><div><h1>Aniilog</h1><p>Unofficial Fan Tracker</p></div></div><div class="header-actions"><select id="themeSelect" class="color-select-btn" onchange="changeColorTheme(this.value)"><option value="prism">🎨 Prism Blue</option><option value="crimson">🎨 Crimson</option><option value="emerald">🎨 Emerald</option><option value="violet">🎨 Violet</option><option value="amber">🎨 Amber</option></select><button class="btn btn-save host-only-btn" onclick="manualSave()">💾 Save</button><button class="btn btn-gold" onclick="openShareModal()">🔗 Share</button><button class="btn btn-discord" onclick="shareToDiscord()">💬 Share to Discord</button><button class="btn" onclick="exportCSV()">⬇ Export CSV</button></div></div></header>
@@ -8,7 +8,8 @@
 <div class="stats-bar" id="statsBar"></div>
 <div class="toolbar">
 <select id="regionSelect" class="region-choice" onchange="selectRegion(this.value)"><option value="ALL">All Regions</option></select>
-<div class="search-box"><input type="text" id="searchInput" placeholder="Search by NO.#, Aniimo, variant, element, role, or stage..." oninput="render()"/></div>
+<div class="search-box"><input type="text" id="searchInput" placeholder="Search by NO.#, Aniimo, variant, role, or stage..." oninput="render()"/></div>
+<div class="search-box"><input type="text" id="traitSearchInput" placeholder="Inbox/Trait search: e.g. water e n, playful, i, j..." oninput="render()"/></div>
 <select id="filterRank" onchange="render()"><option value="ALL">All Ranks</option><option value="CAUGHT">Caught (Any Rank/Qty)</option><option value="Missing">Missing Only</option><option value="Perfect">Perfect Only</option><option value="Elite ✨">Elite ✨ Only</option><option value="Elite">Elite Only</option><option value="Good">Good Only</option><option value="Common">Common Only</option></select>
 <select id="filterSpecial" onchange="render()"><option value="ALL">All Forms</option><option value="SPARKLING">✨ Sparkling Only</option><option value="DAZZLING">🌟 Dazzling / Shadow</option><option value="UMBRAL">🌑 Umbral Coat Only</option><option value="DUPES">📦 Duplicates (Qty 2+)</option><option value="FRIEND_DIFF" id="optFriendDiff" style="display:none">👥 Friend Differences Only</option></select>
 <select id="filterElement" onchange="render()"><option value="ALL">All Elements</option></select>
@@ -18,7 +19,7 @@
 <div id="mainContent"></div>
 </div>
 <footer class="fan-footer"><strong>Unofficial Fan Project:</strong> Aniilog is a free, non-commercial community collection tracker and is not affiliated with Pawprint Interactive Entertainment Pte. Ltd.</footer>
-<div class="modal-backdrop" id="rankModal"><div class="modal"><div class="modal-header"><h2 id="rankModalTitle">Innate Potential Ranks</h2><button class="close-btn" onclick="closeModal('rankModal')">&times;</button></div><p style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px;">Check all potential ranks you own for this variant. You can select multiple ranks.</p><div class="multi-grid" id="rankGrid"></div><div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="clearRanks()">Clear All (Missing)</button><button class="btn btn-save" onclick="closeModal('rankModal')">Done</button></div></div></div>
+<div class="modal-backdrop" id="rankModal"><div class="modal"><div class="modal-header"><h2 id="rankModalTitle">Innate Potential Ranks</h2><button class="close-btn" onclick="closeModal('rankModal')">&times;</button></div><p style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px;">Assign potential rank counts up to your current Qty. Raising Qty unlocks more slots.</p><div class="multi-grid" id="rankGrid"></div><div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="clearRanks()">Clear All</button><button class="btn btn-save" onclick="closeModal('rankModal')">Done</button></div></div></div>
 <div class="modal-backdrop" id="sparklingModal"><div class="modal"><div class="modal-header"><h2 id="sparklingModalTitle">✨ Sparkling Switch Forms</h2><button class="close-btn" onclick="closeModal('sparklingModal')">&times;</button></div><p style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px;">Check all Sparkling color styles unlocked for this variant. You can select multiple styles.</p><div class="multi-grid" id="sparklingGrid"></div><div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="clearSparklings()">Clear All (Normal)</button><button class="btn btn-save" onclick="closeModal('sparklingModal')">Done</button></div></div></div>
 <div class="modal-backdrop" id="shareModal"><div class="modal"><div class="modal-header"><h2>🔗 Share Aniilog</h2><button class="close-btn" onclick="closeModal('shareModal')">&times;</button></div><div id="hostLinksSection" class="form-group"><label style="color:#fde68a;">👑 Host Link (Private)</label><div style="display:flex;gap:8px;"><input type="text" id="hostUrlInput" readonly/><button class="btn btn-gold" onclick="copyText('hostUrlInput')">Copy</button></div></div><div class="form-group"><label style="color:#5eead4;">🔒 Everyone Link (Read-Only)</label><div style="display:flex;gap:8px;"><input type="text" id="viewUrlInput" readonly/><button class="btn btn-save" onclick="copyText('viewUrlInput')">Copy</button></div></div><div class="form-group"><label>Discord Share Message</label><textarea id="discordPostText" rows="4" readonly></textarea><div style="margin-top:8px;display:flex;justify-content:flex-end;"><button class="btn btn-discord" onclick="copyText('discordPostText')">💬 Copy for Discord</button></div></div><hr style="border:none;border-top:1px solid var(--border);margin:14px 0;"/><div class="form-group"><label>Compare / Paste Change Proposal</label><textarea id="friendPasteInput" rows="2" placeholder="Paste a friend's share code or link here..."></textarea></div><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="closeModal('shareModal')">Close</button><button class="btn" onclick="loadFriendFromInput()">Compare</button><button class="btn btn-save host-only-btn" onclick="approvePastedProposalDirect()">✓ Approve &amp; Apply</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -44,6 +45,23 @@ const SPARKLING_STYLES = [
 {id:"Shadow",label:"Shadow 🌑✨",desc:"Style 12 • Eclipse",swatch:"linear-gradient(90deg,#312e81,#a855f7,#090d16)"}
 ];
 const RANK_ORDER = ["Common","Good","Elite","Elite ✨","Perfect"];
+const PERSONALITY_PAIRS = [
+  { key: "p1", blue: { code: "E", name: "Energetic" }, pink: { code: "I", name: "Instinctive" } },
+  { key: "p2", blue: { code: "S", name: "Practical" }, pink: { code: "N", name: "Nimble" } },
+  { key: "p3", blue: { code: "T", name: "Tenacious" }, pink: { code: "F", name: "Faithful" } },
+  { key: "p4", blue: { code: "J", name: "Judicious" }, pink: { code: "P", name: "Playful" } }
+];
+const ELEMENT_ICONS = {
+  Fire: "🔥",
+  Water: "💧",
+  Grass: "🌿",
+  Lightning: "⚡",
+  Wind: "💨",
+  Rock: "🪨",
+  Ice: "❄️",
+  Light: "✨",
+  Dark: "🌑"
+};
 const BLANCO_ROSTER = [
 ["bp-001","NO.001","Breezy Plains","Emberpup","Fire","DPS","Lumin Stage",["Basic",{n:"Highland",e:"Fire / Rock"},"Timberline"]],
 ["bp-002","NO.002","Breezy Plains","Flameruff","Fire","DPS","Gamma Stage",["Basic",{n:"Highland",e:"Fire / Rock"},"Timberline"]],
@@ -201,151 +219,229 @@ const STORAGE_KEY = "aniilog_dex_compact_v4";
 const THEME_STORAGE_KEY = "aniilog_theme_v1";
 const HOST_KEY_STORAGE = "aniilog_host_secret_v1";
 let speciesList = [], friendSpeciesList = null, currentRegion = "ALL";
-let activeTarget = null, isHost = true, hostSecret = "";
+let activeTarget = null, isHost = true, hostSecret = "", memFallback = null, memTheme = null, memHostKey = null;
+
+function safeGet(k, fb) { try { return window.localStorage.getItem(k); } catch (e) { return fb; } }
+function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { if (k === STORAGE_KEY) memFallback = v; else if (k === THEME_STORAGE_KEY) memTheme = v; else if (k === HOST_KEY_STORAGE) memHostKey = v; } }
+
+function emptyRankCounts() { return { Common: 0, Good: 0, Elite: 0, "Elite ✨": 0, Perfect: 0 }; }
+function getRankTotal(v) {
+  if (!v.rankCounts) return 0;
+  return RANK_ORDER.reduce((sum, r) => sum + (v.rankCounts[r] || 0), 0);
+}
+function getRanksArray(v) {
+  if (!v.rankCounts) return [];
+  return RANK_ORDER.filter(r => (v.rankCounts[r] || 0) > 0);
+}
+function formatRankSummary(v) {
+  const active = getRanksArray(v);
+  if (!active.length) return "Missing";
+  return active.map(r => (v.rankCounts[r] > 1 ? `${r} ×${v.rankCounts[r]}` : r)).join(", ");
+}
+function emptyPersonality() { return { p1: null, p2: null, p3: null, p4: null }; }
+function normalizePersonality(p) {
+  const out = emptyPersonality();
+  if (!p || typeof p !== "object") return out;
+  PERSONALITY_PAIRS.forEach(pair => {
+    const val = p[pair.key];
+    if (val === pair.blue.code || val === pair.pink.code) out[pair.key] = val;
+  });
+  return out;
+}
+function getPersonalitySearchText(p) {
+  const norm = normalizePersonality(p);
+  const parts = [];
+  PERSONALITY_PAIRS.forEach(pair => {
+    const val = norm[pair.key];
+    if (val === pair.blue.code) parts.push(pair.blue.code, pair.blue.name, "blue");
+    else if (val === pair.pink.code) parts.push(pair.pink.code, pair.pink.name, "pink");
+  });
+  return parts.join(" ");
+}
+function formatPersonalityCsv(p) {
+  const norm = normalizePersonality(p);
+  const labels = [];
+  PERSONALITY_PAIRS.forEach(pair => {
+    const val = norm[pair.key];
+    if (val === pair.blue.code) labels.push(`${pair.blue.code} (${pair.blue.name})`);
+    else if (val === pair.pink.code) labels.push(`${pair.pink.code} (${pair.pink.name})`);
+  });
+  return labels.length ? labels.join(" | ") : "None";
+}
+
 function normalizeVariant(v) {
-let ranks = Array.isArray(v.ranks) ? v.ranks.filter(r => RANK_ORDER.includes(r))
-: (v.rank && v.rank !== "Missing" && RANK_ORDER.includes(v.rank) ? [v.rank] : []);
-let sparklings = Array.isArray(v.sparklings) ? v.sparklings.filter(s => s && s !== "Normal")
-: (v.sparkling && v.sparkling !== "Normal" ? [v.sparkling] : []);
-let umbral = Boolean(v.umbral);
-let qty = Number.isFinite(Number(v.qty)) ? Math.max(0, Math.floor(Number(v.qty))) : 0;
-if (qty === 0 && (ranks.length || sparklings.length || umbral)) qty = 1;
-return { name:v.name, ...(v.element ? {element:v.element} : {}), qty, ranks, sparklings, umbral };
+  let rankCounts = emptyRankCounts();
+  if (v.rankCounts && typeof v.rankCounts === "object") {
+    RANK_ORDER.forEach(r => { rankCounts[r] = Math.max(0, Math.floor(Number(v.rankCounts[r]) || 0)); });
+  } else {
+    let oldRanks = Array.isArray(v.ranks) ? v.ranks.filter(r => RANK_ORDER.includes(r))
+      : (v.rank && v.rank !== "Missing" && RANK_ORDER.includes(v.rank) ? [v.rank] : []);
+    oldRanks.forEach(r => { rankCounts[r] = 1; });
+  }
+  let sparklings = Array.isArray(v.sparklings) ? v.sparklings.filter(s => s && s !== "Normal")
+    : (v.sparkling && v.sparkling !== "Normal" ? [v.sparkling] : []);
+  let umbral = Boolean(v.umbral);
+  let personality = normalizePersonality(v.personality);
+  let totalAssigned = RANK_ORDER.reduce((s, r) => s + rankCounts[r], 0);
+  let qty = Number.isFinite(Number(v.qty)) ? Math.max(0, Math.floor(Number(v.qty))) : 0;
+  if (qty < totalAssigned) qty = totalAssigned;
+  if (qty === 0 && (sparklings.length || umbral || Object.values(personality).some(Boolean))) qty = 1;
+  return { name: v.name, ...(v.element ? { element: v.element } : {}), qty, rankCounts, ranks: RANK_ORDER.filter(r => rankCounts[r] > 0), sparklings, umbral, personality };
 }
-function isCaught(v) { return v.qty > 0 || v.ranks.length > 0 || v.sparklings.length > 0 || v.umbral; }
+
+function isCaught(v) {
+  return v.qty > 0 || getRankTotal(v) > 0 || v.sparklings.length > 0 || v.umbral || Object.values(v.personality || {}).some(Boolean);
+}
+
 function getOrCreateHostSecret() {
-try {
-let k = localStorage.getItem(HOST_KEY_STORAGE);
-if (!k) { k = "host_" + Math.random().toString(36).slice(2,10) + "_" + Date.now().toString(36); localStorage.setItem(HOST_KEY_STORAGE, k); }
-return k;
-} catch (e) { return "host_default_key"; }
+  let k = safeGet(HOST_KEY_STORAGE, memHostKey);
+  if (!k) { k = "host_" + Math.random().toString(36).slice(2,10) + "_" + Date.now().toString(36); memHostKey = k; safeSet(HOST_KEY_STORAGE, k); }
+  return k;
 }
+
 function parseDexNumber(dexStr) { const m = String(dexStr || "").match(/(\d+)/); return m ? parseInt(m[1], 10) : 9999999; }
 function sortByDexNumber(list) {
-const order = {"Breezy Plains":1,"Whisperwake Isles":2,"S1 Keepsake":3,"S2 Keepsake":4};
-return list.sort((a,b) => {
-const na = parseDexNumber(a.dex), nb = parseDexNumber(b.dex);
-if (na !== nb) return na - nb;
-const ra = order[a.region] || 99, rb = order[b.region] || 99;
-return ra !== rb ? ra - rb : String(a.name).localeCompare(String(b.name));
-});
+  const order = {"Breezy Plains":1,"Whisperwake Isles":2,"S1 Keepsake":3,"S2 Keepsake":4};
+  return list.sort((a,b) => {
+    const na = parseDexNumber(a.dex), nb = parseDexNumber(b.dex);
+    if (na !== nb) return na - nb;
+    const ra = order[a.region] || 99, rb = order[b.region] || 99;
+    return ra !== rb ? ra - rb : String(a.name).localeCompare(String(b.name));
+  });
 }
+
 function buildFreshData() {
-return sortByDexNumber(BLANCO_ROSTER.map(r => ({
-id:r[0], dex:r[1], region:r[2], name:r[3], element:r[4], role:r[5], stage:r[6],
-exclusiveWith: r[8] || null,
-variants: r[7].map(v => typeof v === "object"
-? {name:v.n, element:v.e, qty:0, ranks:[], sparklings:[], umbral:false}
-: {name:v, qty:0, ranks:[], sparklings:[], umbral:false})
-})));
+  return sortByDexNumber(BLANCO_ROSTER.map(r => ({
+    id:r[0], dex:r[1], region:r[2], name:r[3], element:r[4], role:r[5], stage:r[6],
+    exclusiveWith: r[8] || null,
+    variants: r[7].map(v => typeof v === "object"
+      ? {name:v.n, element:v.e, qty:0, rankCounts:emptyRankCounts(), ranks:[], sparklings:[], umbral:false, personality:emptyPersonality()}
+      : {name:v, qty:0, rankCounts:emptyRankCounts(), ranks:[], sparklings:[], umbral:false, personality:emptyPersonality()})
+  })));
 }
+
 function syncMeta(list) {
-const map = new Map(BLANCO_ROSTER.map(r => [r[0], r[8] || null]));
-list.forEach(sp => {
-const ex = map.get(sp.id); if (ex) sp.exclusiveWith = ex;
-sp.variants = sp.variants.map(normalizeVariant);
-});
-return list;
+  const map = new Map(BLANCO_ROSTER.map(r => [r[0], r[8] || null]));
+  list.forEach(sp => {
+    const ex = map.get(sp.id); if (ex) sp.exclusiveWith = ex;
+    sp.variants = sp.variants.map(normalizeVariant);
+  });
+  return list;
 }
-function getPrimaryElement(elStr) { return String(elStr || "Light").split("/")[0].trim(); }
+
+function renderElementIcons(elStr) {
+  return String(elStr || "")
+    .split("/")
+    .map(e => e.trim())
+    .filter(Boolean)
+    .map(e => `<span class="el-badge el-${escapeHtml(e)}" title="${escapeHtml(e)}">${ELEMENT_ICONS[e] || escapeHtml(e)}</span>`)
+    .join(" ");
+}
+
 function changeColorTheme(themeName) {
-document.body.setAttribute("data-theme", themeName);
-try { localStorage.setItem(THEME_STORAGE_KEY, themeName); } catch (e) {}
+  document.body.setAttribute("data-theme", themeName);
+  memTheme = themeName; safeSet(THEME_STORAGE_KEY, themeName);
 }
+
 function applyRoleUI() {
-const ro = document.getElementById("readOnlyBanner"), hs = document.getElementById("hostLinksSection");
-ro.classList.toggle("active", !isHost);
-if (hs) hs.style.display = isHost ? "block" : "none";
-document.querySelectorAll(".host-only-btn").forEach(el => { el.disabled = !isHost; });
+  const ro = document.getElementById("readOnlyBanner"), hs = document.getElementById("hostLinksSection");
+  ro.classList.toggle("active", !isHost);
+  if (hs) hs.style.display = isHost ? "block" : "none";
+  document.querySelectorAll(".host-only-btn").forEach(el => { el.disabled = !isHost; });
 }
+
 function init() {
-hostSecret = getOrCreateHostSecret();
-try {
-const t = localStorage.getItem(THEME_STORAGE_KEY);
-if (t) { document.body.setAttribute("data-theme", t); document.getElementById("themeSelect").value = t; }
-} catch (e) {}
-const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("aniilog_dex_compact_v3") || localStorage.getItem("aniilog_dex_compact_v2") || localStorage.getItem("aniilog_dex_compact_v1");
-if (saved) {
-try { speciesList = syncMeta(sortByDexNumber(JSON.parse(saved))); } catch (e) { speciesList = buildFreshData(); }
-} else { speciesList = buildFreshData(); }
-const hash = window.location.hash || "";
-if (hash.startsWith("#view=")) {
-isHost = false;
-const p = decodeSharePayload(hash.slice(6));
-if (p) speciesList = syncMeta(sortByDexNumber(p));
-} else if (hash.startsWith("#host=")) {
-const parts = hash.slice(6).split("&dex=");
-isHost = (parts[0] === hostSecret);
-if (parts[1]) {
-const p = decodeSharePayload(parts[1]);
-if (p) { speciesList = syncMeta(sortByDexNumber(p)); if (isHost) saveState(); }
+  hostSecret = getOrCreateHostSecret();
+  const t = safeGet(THEME_STORAGE_KEY, memTheme);
+  if (t) { document.body.setAttribute("data-theme", t); document.getElementById("themeSelect").value = t; }
+  const saved = safeGet(STORAGE_KEY, memFallback) || safeGet("aniilog_dex_compact_v3", null) || safeGet("aniilog_dex_compact_v2", null) || safeGet("aniilog_dex_compact_v1", null);
+  if (saved) {
+    try { speciesList = syncMeta(sortByDexNumber(JSON.parse(saved))); } catch (e) { speciesList = buildFreshData(); }
+  } else { speciesList = buildFreshData(); }
+  const hash = window.location.hash || "";
+  if (hash.startsWith("#view=")) {
+    isHost = false;
+    const p = decodeSharePayload(hash.slice(6));
+    if (p) speciesList = syncMeta(sortByDexNumber(p));
+  } else if (hash.startsWith("#host=")) {
+    const parts = hash.slice(6).split("&dex=");
+    isHost = (parts[0] === hostSecret);
+    if (parts[1]) {
+      const p = decodeSharePayload(parts[1]);
+      if (p) { speciesList = syncMeta(sortByDexNumber(p)); if (isHost) saveState(); }
+    }
+  } else if (hash.startsWith("#dex=")) {
+    const p = decodeSharePayload(hash.slice(5));
+    if (p) {
+      friendSpeciesList = syncMeta(sortByDexNumber(p));
+      document.getElementById("friendBanner").classList.add("active");
+      document.getElementById("optFriendDiff").style.display = "block";
+    }
+  }
+  populateElementFilter();
+  render();
+  applyRoleUI();
 }
-} else if (hash.startsWith("#dex=")) {
-const p = decodeSharePayload(hash.slice(5));
-if (p) {
-friendSpeciesList = syncMeta(sortByDexNumber(p));
-document.getElementById("friendBanner").classList.add("active");
-document.getElementById("optFriendDiff").style.display = "block";
-}
-}
-populateElementFilter();
-render();
-applyRoleUI();
-}
+
 function saveState() {
-if (!isHost) return;
-try { localStorage.setItem(STORAGE_KEY, JSON.stringify(speciesList)); } catch (e) { showToast("Storage full—export CSV."); }
+  if (!isHost) return;
+  const raw = JSON.stringify(speciesList);
+  memFallback = raw; safeSet(STORAGE_KEY, raw);
 }
 function manualSave() { if (requireHost("save changes")) { saveState(); showToast("💾 Aniilog saved!"); } }
 function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
 function requireHost(label) { if (!isHost) { showToast(`🔒 Read-Only: Only the Host can ${label}.`); return false; } return true; }
 function getCounterpart(sp) { return sp.exclusiveWith ? speciesList.find(s => s.id === sp.exclusiveWith) || null : null; }
 function isCounterpartChosen(sp) { const o = getCounterpart(sp); return o ? o.variants.some(isCaught) : false; }
-function clearVariant(v) { v.qty = 0; v.ranks = []; v.sparklings = []; v.umbral = false; }
+function clearVariant(v) { v.qty = 0; v.rankCounts = emptyRankCounts(); v.ranks = []; v.sparklings = []; v.umbral = false; v.personality = emptyPersonality(); }
 function clearOtherExclusive(sp) { const o = getCounterpart(sp); if (o) o.variants.forEach(clearVariant); }
+
 function switchExclusiveChoice(id) {
-if (!requireHost("switch Lunara / Helion")) return;
-const sp = speciesList.find(s => s.id === id), other = sp && getCounterpart(sp);
-if (!other) return;
-const mine = sp.variants.find(isCaught), theirs = other.variants.find(isCaught);
-if (mine && !theirs) {
-Object.assign(other.variants[0], {qty:mine.qty||1, ranks:[...mine.ranks], sparklings:[...mine.sparklings], umbral:mine.umbral});
-sp.variants.forEach(clearVariant); showToast(`🌓 Switched choice to ${other.name}!`);
-} else if (theirs && !mine) {
-Object.assign(sp.variants[0], {qty:theirs.qty||1, ranks:[...theirs.ranks], sparklings:[...theirs.sparklings], umbral:theirs.umbral});
-other.variants.forEach(clearVariant); showToast(`🌓 Switched choice to ${sp.name}!`);
-} else {
-sp.variants[0].qty = 1; sp.variants[0].ranks = ["Common"];
-other.variants.forEach(clearVariant); showToast(`🌓 Selected ${sp.name}!`);
+  if (!requireHost("switch Lunara / Helion")) return;
+  const sp = speciesList.find(s => s.id === id), other = sp && getCounterpart(sp);
+  if (!other) return;
+  const mine = sp.variants.find(isCaught), theirs = other.variants.find(isCaught);
+  if (mine && !theirs) {
+    Object.assign(other.variants[0], {qty:mine.qty||1, rankCounts:{...mine.rankCounts}, ranks:[...mine.ranks], sparklings:[...mine.sparklings], umbral:mine.umbral, personality:{...mine.personality}});
+    sp.variants.forEach(clearVariant); showToast(`🌓 Switched choice to ${other.name}!`);
+  } else if (theirs && !mine) {
+    Object.assign(sp.variants[0], {qty:theirs.qty||1, rankCounts:{...theirs.rankCounts}, ranks:[...theirs.ranks], sparklings:[...theirs.sparklings], umbral:theirs.umbral, personality:{...theirs.personality}});
+    other.variants.forEach(clearVariant); showToast(`🌓 Switched choice to ${sp.name}!`);
+  } else {
+    sp.variants[0].qty = 1; sp.variants[0].rankCounts = {...emptyRankCounts(), Common: 1}; sp.variants[0].ranks = ["Common"];
+    other.variants.forEach(clearVariant); showToast(`🌓 Selected ${sp.name}!`);
+  }
+  saveState(); render(); applyRoleUI();
 }
-saveState(); render(); applyRoleUI();
-}
+
 function populateElementFilter() {
-const els = new Set(["Light","Fire","Ice","Dark","Lightning","Grass","Water","Rock","Wind"]);
-speciesList.forEach(s => { if (s.element) els.add(s.element); });
-document.getElementById("filterElement").innerHTML = `<option value="ALL">All Elements</option>` + Array.from(els).map(e => `<option value="${e}">${e}</option>`).join("");
+  const els = new Set(["Light","Fire","Ice","Dark","Lightning","Grass","Water","Rock","Wind"]);
+  speciesList.forEach(s => { if (s.element) els.add(s.element); });
+  document.getElementById("filterElement").innerHTML = `<option value="ALL">All Elements</option>` + Array.from(els).map(e => `<option value="${e}">${ELEMENT_ICONS[e] ? ELEMENT_ICONS[e] + " " : ""}${e}</option>`).join("");
 }
+
 function getCollectionSummary() {
-let totalVariants = 0, caughtVariants = 0, totalOwned = 0, eliteStarCount = 0, perfectCount = 0, sparklingCount = 0, umbralCount = 0;
-const seenPairs = new Set();
-speciesList.forEach(sp => {
-const pk = sp.exclusiveWith ? [sp.id, sp.exclusiveWith].sort().join("::") : null;
-if (pk) { if (!seenPairs.has(pk)) { seenPairs.add(pk); totalVariants += 1; } }
-else { totalVariants += sp.variants.length; }
-sp.variants.forEach(v => {
-if (isCaught(v)) caughtVariants++;
-totalOwned += (v.qty || 0);
-if (v.ranks.includes("Elite ✨")) eliteStarCount++;
-if (v.ranks.includes("Perfect")) perfectCount++;
-sparklingCount += v.sparklings.length;
-if (v.umbral) umbralCount++;
-});
-});
-return { totalVariants, caughtVariants, totalOwned, eliteStarCount, perfectCount, sparklingCount, umbralCount, pct: totalVariants ? Math.round((caughtVariants / totalVariants) * 100) : 0 };
+  let totalVariants = 0, caughtVariants = 0, totalOwned = 0, eliteStarCount = 0, perfectCount = 0, sparklingCount = 0, umbralCount = 0;
+  const seenPairs = new Set();
+  speciesList.forEach(sp => {
+    const pk = sp.exclusiveWith ? [sp.id, sp.exclusiveWith].sort().join("::") : null;
+    if (pk) { if (!seenPairs.has(pk)) { seenPairs.add(pk); totalVariants += 1; } }
+    else { totalVariants += sp.variants.length; }
+    sp.variants.forEach(v => {
+      if (isCaught(v)) caughtVariants++;
+      totalOwned += (v.qty || 0);
+      eliteStarCount += (v.rankCounts?.["Elite ✨"] || 0);
+      perfectCount += (v.rankCounts?.["Perfect"] || 0);
+      sparklingCount += v.sparklings.length;
+      if (v.umbral) umbralCount++;
+    });
+  });
+  return { totalVariants, caughtVariants, totalOwned, eliteStarCount, perfectCount, sparklingCount, umbralCount, pct: totalVariants ? Math.round((caughtVariants / totalVariants) * 100) : 0 };
 }
+
 function renderStats() {
-const s = getCollectionSummary();
-document.getElementById("statsBar").innerHTML = `
+  const s = getCollectionSummary();
+  document.getElementById("statsBar").innerHTML = `
 <div class="stat-card"><div class="stat-label">Entries</div><div class="stat-val">${speciesList.length}</div><div class="stat-sub">Lunara/Helion = 1 slot</div></div>
 <div class="stat-card emerald"><div class="stat-label">Caught</div><div class="stat-val">${s.caughtVariants} / ${s.totalVariants}</div><div class="stat-sub">${s.pct}% complete</div></div>
 <div class="stat-card"><div class="stat-label">Total Owned</div><div class="stat-val">${s.totalOwned}</div><div class="stat-sub">All copies (Qty)</div></div>
@@ -354,262 +450,365 @@ document.getElementById("statsBar").innerHTML = `
 <div class="stat-card gold"><div class="stat-label">✨ Sparkling</div><div class="stat-val">${s.sparklingCount}</div><div class="stat-sub">Styles checked</div></div>
 <div class="stat-card umbral"><div class="stat-label">🌑 Umbral</div><div class="stat-val">${s.umbralCount}</div><div class="stat-sub">Perfect coat</div></div>`;
 }
+
 function quickFilterEliteStar() { const s = document.getElementById("filterRank"); s.value = s.value === "Elite ✨" ? "ALL" : "Elite ✨"; render(); applyRoleUI(); }
 function renderRegionChoice() {
-const regs = Array.from(new Set(["Breezy Plains","Whisperwake Isles","S1 Keepsake","S2 Keepsake",...speciesList.map(s => s.region)]));
-document.getElementById("regionSelect").innerHTML = `<option value="ALL" ${currentRegion==="ALL"?"selected":""}>All Regions (${speciesList.length})</option>` +
-regs.map(r => `<option value="${escapeHtml(r)}" ${currentRegion===r?"selected":""}>${escapeHtml(r)} (${speciesList.filter(s => s.region===r).length})</option>`).join("");
+  const regs = Array.from(new Set(["Breezy Plains","Whisperwake Isles","S1 Keepsake","S2 Keepsake",...speciesList.map(s => s.region)]));
+  document.getElementById("regionSelect").innerHTML = `<option value="ALL" ${currentRegion==="ALL"?"selected":""}>All Regions (${speciesList.length})</option>` +
+  regs.map(r => `<option value="${escapeHtml(r)}" ${currentRegion===r?"selected":""}>${escapeHtml(r)} (${speciesList.filter(s => s.region===r).length})</option>`).join("");
 }
 function selectRegion(reg) { currentRegion = reg; render(); applyRoleUI(); }
 function findFriendVariant(sid, vname) {
-if (!friendSpeciesList) return null;
-const sp = friendSpeciesList.find(s => s.id === sid);
-return sp ? sp.variants.find(v => v.name === vname) || null : null;
+  if (!friendSpeciesList) return null;
+  const sp = friendSpeciesList.find(s => s.id === sid);
+  return sp ? sp.variants.find(v => v.name === vname) || null : null;
 }
 function getComparisonBadge(myV, fV) {
-if (!friendSpeciesList) return "";
-if (!fV || !isCaught(fV)) return isCaught(myV) ? `<span class="diff-badge diff-ahead">You have (x${myV.qty}) • Friend missing</span>` : `<span class="diff-badge diff-match">Both missing</span>`;
-if (!isCaught(myV)) return `<span class="diff-badge diff-need">Friend has x${fV.qty}</span>`;
-if (myV.qty !== fV.qty) return myV.qty > fV.qty ? `<span class="diff-badge diff-ahead">You x${myV.qty} vs Friend x${fV.qty}</span>` : `<span class="diff-badge diff-need">Friend x${fV.qty} vs You x${myV.qty}</span>`;
-return `<span class="diff-badge diff-match">Matched (x${fV.qty})</span>`;
+  if (!friendSpeciesList) return "";
+  if (!fV || !isCaught(fV)) return isCaught(myV) ? `<span class="diff-badge diff-ahead">You have (x${myV.qty}) • Friend missing</span>` : `<span class="diff-badge diff-match">Both missing</span>`;
+  if (!isCaught(myV)) return `<span class="diff-badge diff-need">Friend has x${fV.qty}</span>`;
+  if (myV.qty !== fV.qty) return myV.qty > fV.qty ? `<span class="diff-badge diff-ahead">You x${myV.qty} vs Friend x${fV.qty}</span>` : `<span class="diff-badge diff-need">Friend x${fV.qty} vs You x${myV.qty}</span>`;
+  return `<span class="diff-badge diff-match">Matched (x${fV.qty})</span>`;
 }
+
+function matchesTraitQuery(sp, v, tq) {
+  if (!tq) return true;
+  const terms = tq.split(/\s+/).filter(Boolean);
+  const pool = `${sp.element || ""} ${v.element || ""} ${getPersonalitySearchText(v.personality)} ${v.ranks.join(" ")} ${v.sparklings.join(" ")} ${v.umbral ? "umbral" : ""}`.toLowerCase();
+  const singleLetters = new Set(["e","i","s","n","t","f","j","p"]);
+  const selectedCodes = new Set(Object.values(normalizePersonality(v.personality)).filter(Boolean).map(c => c.toLowerCase()));
+  return terms.every(term => {
+    if (singleLetters.has(term)) return selectedCodes.has(term);
+    return pool.includes(term);
+  });
+}
+
 function getFilteredSpecies() {
-const q = document.getElementById("searchInput").value.trim().toLowerCase();
-const rf = document.getElementById("filterRank").value, sf = document.getElementById("filterSpecial").value;
-const ef = document.getElementById("filterElement").value, rlf = document.getElementById("filterRole").value, stf = document.getElementById("filterStage").value;
-return sortByDexNumber([...speciesList]).map(sp => {
-if (currentRegion !== "ALL" && sp.region !== currentRegion) return null;
-if (ef !== "ALL" && !(sp.element || "").includes(ef)) return null;
-if (rlf !== "ALL" && sp.role !== rlf) return null;
-if (stf !== "ALL" && sp.stage !== stf) return null;
-const mv = sp.variants.filter(v => {
-if (rf === "CAUGHT" && !isCaught(v)) return false;
-if (rf === "Missing" && isCaught(v)) return false;
-if (rf !== "ALL" && rf !== "CAUGHT" && rf !== "Missing" && !v.ranks.includes(rf)) return false;
-if (sf === "SPARKLING" && v.sparklings.length === 0) return false;
-if (sf === "DAZZLING" && !v.sparklings.includes("Dazzling") && !v.sparklings.includes("Shadow")) return false;
-if (sf === "UMBRAL" && !v.umbral) return false;
-if (sf === "DUPES" && v.qty < 2) return false;
-if (sf === "FRIEND_DIFF" && friendSpeciesList) {
-const fv = findFriendVariant(sp.id, v.name);
-if (fv && fv.qty === v.qty && fv.umbral === v.umbral && fv.ranks.join("|") === v.ranks.join("|") && fv.sparklings.join("|") === v.sparklings.join("|")) return false;
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const tq = document.getElementById("traitSearchInput").value.trim().toLowerCase();
+  const rf = document.getElementById("filterRank").value, sf = document.getElementById("filterSpecial").value;
+  const ef = document.getElementById("filterElement").value, rlf = document.getElementById("filterRole").value, stf = document.getElementById("filterStage").value;
+  return sortByDexNumber([...speciesList]).map(sp => {
+    if (currentRegion !== "ALL" && sp.region !== currentRegion) return null;
+    if (ef !== "ALL" && !(sp.element || "").includes(ef)) return null;
+    if (rlf !== "ALL" && sp.role !== rlf) return null;
+    if (stf !== "ALL" && sp.stage !== stf) return null;
+    const mv = sp.variants.filter(v => {
+      if (rf === "CAUGHT" && !isCaught(v)) return false;
+      if (rf === "Missing" && isCaught(v)) return false;
+      if (rf !== "ALL" && rf !== "CAUGHT" && rf !== "Missing" && !v.ranks.includes(rf)) return false;
+      if (sf === "SPARKLING" && v.sparklings.length === 0) return false;
+      if (sf === "DAZZLING" && !v.sparklings.includes("Dazzling") && !v.sparklings.includes("Shadow")) return false;
+      if (sf === "UMBRAL" && !v.umbral) return false;
+      if (sf === "DUPES" && v.qty < 2) return false;
+      if (sf === "FRIEND_DIFF" && friendSpeciesList) {
+        const fv = findFriendVariant(sp.id, v.name);
+        if (fv && fv.qty === v.qty && fv.umbral === v.umbral && fv.ranks.join("|") === v.ranks.join("|") && fv.sparklings.join("|") === v.sparklings.join("|")) return false;
+      }
+      if (!matchesTraitQuery(sp, v, tq)) return false;
+      if (q) {
+        const hay = `${sp.dex} ${sp.name} ${sp.region} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${v.sparklings.join(" ")} ${v.umbral?"umbral":""} ${getPersonalitySearchText(v.personality)}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    return mv.length ? {...sp, visibleVariants: mv} : null;
+  }).filter(Boolean);
 }
-if (q) {
-const hay = `${sp.dex} ${sp.name} ${sp.region} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${v.sparklings.join(" ")} ${v.umbral?"umbral":""}`.toLowerCase();
-if (!hay.includes(q)) return false;
-}
-return true;
-});
-return mv.length ? {...sp, visibleVariants: mv} : null;
-}).filter(Boolean);
-}
+
 function rankButtonClass(v) {
-if (!v.ranks.length) return "";
-const highest = v.ranks[v.ranks.length - 1];
-if (highest === "Perfect") return "active-perfect";
-if (highest === "Elite ✨") return "active-topaz-shift";
-if (highest === "Elite") return "active-amethyst";
-if (highest === "Good") return "active-sapphire";
-return "active-emerald";
+  if (!v.ranks.length) return "";
+  const highest = v.ranks[v.ranks.length - 1];
+  if (highest === "Perfect") return "active-perfect";
+  if (highest === "Elite ✨") return "active-topaz-shift";
+  if (highest === "Elite") return "active-amethyst";
+  if (highest === "Good") return "active-sapphire";
+  return "active-emerald";
 }
+
+function renderPersonalityCircles(spId, ri, v, dis) {
+  const p = normalizePersonality(v.personality);
+  return `<div class="pers-pairs">` + PERSONALITY_PAIRS.map(pair => {
+    const cur = p[pair.key];
+    const bActive = cur === pair.blue.code ? "active" : "";
+    const pActive = cur === pair.pink.code ? "active" : "";
+    return `<div class="pers-pair">
+      <button type="button" class="pers-circle blue ${bActive} host-only-btn" ${dis} title="${pair.blue.code}: ${pair.blue.name} (Blue)" onclick="togglePersonalityPair('${spId}',${ri},'${pair.key}','${pair.blue.code}')">${pair.blue.code}</button>
+      <button type="button" class="pers-circle pink ${pActive} host-only-btn" ${dis} title="${pair.pink.code}: ${pair.pink.name} (Pink)" onclick="togglePersonalityPair('${spId}',${ri},'${pair.key}','${pair.pink.code}')">${pair.pink.code}</button>
+    </div>`;
+  }).join("") + `</div>`;
+}
+
+function togglePersonalityPair(sid, vi, pairKey, code) {
+  if (!requireHost("change personality")) return;
+  const sp = speciesList.find(s => s.id === sid); if (!sp) return;
+  const v = sp.variants[vi];
+  const p = normalizePersonality(v.personality);
+  p[pairKey] = (p[pairKey] === code) ? null : code;
+  v.personality = p;
+  if (Object.values(p).some(Boolean) && (v.qty || 0) === 0) {
+    v.qty = 1;
+    if (sp.exclusiveWith) clearOtherExclusive(sp);
+  }
+  saveState(); render(); applyRoleUI();
+}
+
 function render() {
-renderStats(); renderRegionChoice();
-const filtered = getFilteredSpecies(), container = document.getElementById("mainContent");
-if (!filtered.length) {
-container.innerHTML = `<div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;padding:32px;text-align:center;color:var(--text-muted);">No Aniimo or variants match your current filters.</div>`;
-return;
-}
-const dis = isHost ? "" : "disabled";
-let rowsHtml = "";
-filtered.forEach(sp => {
-const primaryEl = getPrimaryElement(sp.element);
-const cp = getCounterpart(sp), blocked = isCounterpartChosen(sp);
-const exHtml = sp.exclusiveWith ? (blocked
-? `<div class="legendary-mutual-notice"><span>🌓 <strong>${escapeHtml(cp?cp.name:"Other")}</strong> chosen</span><button class="btn host-only-btn" ${dis} style="padding:2px 7px;font-size:.68rem;" onclick="switchExclusiveChoice('${sp.id}')">Swap</button></div>`
-: `<div class="legendary-mutual-notice"><span>🌓 Exclusive w/ <strong>${escapeHtml(cp?cp.name:"Other")}</strong> (1 slot)</span></div>`) : "";
-sp.visibleVariants.forEach((v, idx) => {
-const ri = sp.variants.findIndex(o => o.name === v.name);
-const fv = findFriendVariant(sp.id, v.name);
-const rowBlocked = blocked && !isCaught(v);
-const rankLabel = v.ranks.length ? escapeHtml(v.ranks.join(", ")) : "Missing";
-const sparkLabel = v.sparklings.length ? escapeHtml(v.sparklings.join(", ")) : "Normal";
-rowsHtml += `<tr class="variant-row ${idx===0?"species-start":""}">`;
-if (idx === 0) {
-rowsHtml += `<td class="species-cell" rowspan="${sp.visibleVariants.length}">
+  renderStats(); renderRegionChoice();
+  const filtered = getFilteredSpecies(), container = document.getElementById("mainContent");
+  if (!filtered.length) {
+    container.innerHTML = `<div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;padding:32px;text-align:center;color:var(--text-muted);">No Aniimo or variants match your current filters.</div>`;
+    return;
+  }
+  const dis = isHost ? "" : "disabled";
+  let rowsHtml = "";
+  filtered.forEach(sp => {
+    const cp = getCounterpart(sp), blocked = isCounterpartChosen(sp);
+    const exHtml = sp.exclusiveWith ? (blocked
+      ? `<div class="legendary-mutual-notice"><span>🌓 <strong>${escapeHtml(cp?cp.name:"Other")}</strong> chosen</span><button class="btn host-only-btn" ${dis} style="padding:2px 7px;font-size:.68rem;" onclick="switchExclusiveChoice('${sp.id}')">Swap</button></div>`
+      : `<div class="legendary-mutual-notice"><span>🌓 Exclusive w/ <strong>${escapeHtml(cp?cp.name:"Other")}</strong> (1 slot)</span></div>`) : "";
+    sp.visibleVariants.forEach((v, idx) => {
+      const ri = sp.variants.findIndex(o => o.name === v.name);
+      const fv = findFriendVariant(sp.id, v.name);
+      const rowBlocked = blocked && !isCaught(v);
+      const usedSlots = getRankTotal(v);
+      const rankLabel = usedSlots > 0
+        ? `${escapeHtml(formatRankSummary(v))}${(v.qty || 0) > usedSlots ? ` <span style="opacity:.72;font-size:.68rem;">(${usedSlots}/${v.qty})</span>` : ""}`
+        : ((v.qty || 0) > 0 ? `Assign (0/${v.qty})` : "Missing");
+      const sparkLabel = v.sparklings.length ? escapeHtml(v.sparklings.join(", ")) : "Normal";
+      rowsHtml += `<tr class="variant-row ${idx===0?"species-start":""}">`;
+      if (idx === 0) {
+        rowsHtml += `<td class="species-cell" rowspan="${sp.visibleVariants.length}">
 <div class="dex-num">${escapeHtml(sp.dex)}</div>
 <div class="species-title">${escapeHtml(sp.name)}</div>
 <div class="meta-pills">
 <span class="pill pill-region">${escapeHtml(sp.region)}</span>
-<span class="el-badge el-${escapeHtml(primaryEl)}">${escapeHtml(sp.element)}</span>
+${renderElementIcons(sp.element)}
 ${sp.role ? `<span class="pill pill-role">${escapeHtml(sp.role)}</span>` : ""}
 <span class="pill">${escapeHtml(sp.stage)}</span>
 </div>${exHtml}</td>`;
-}
-rowsHtml += `
-<td><span class="variant-badge">${escapeHtml(v.name)} ${v.element?`<span class="variant-el">${escapeHtml(v.element)}</span>`:""}</span>${friendSpeciesList?`<div style="margin-top:4px;">${getComparisonBadge(v,fv)}</div>`:""}</td>
+      }
+      rowsHtml += `
+<td><span class="variant-badge">${escapeHtml(v.name)} ${v.element?`<span class="variant-el" title="${escapeHtml(v.element)}">${renderElementIcons(v.element)}</span>`:""}</span>${friendSpeciesList?`<div style="margin-top:4px;">${getComparisonBadge(v,fv)}</div>`:""}</td>
 <td>${rowBlocked ? `<span class="badge-counterpart">🌓 Unchosen</span>` : `<div class="qty-wrap"><button class="qty-btn host-only-btn" ${dis} onclick="adjustQty('${sp.id}',${ri},-1)">−</button><input class="qty-inp host-only-btn" type="number" min="0" value="${v.qty}" ${dis} onchange="setQty('${sp.id}',${ri},this.value)" /><button class="qty-btn host-only-btn" ${dis} onclick="adjustQty('${sp.id}',${ri},1)">+</button></div>`}</td>
 <td>${rowBlocked ? `<span class="badge-counterpart">—</span>` : `<button class="picker-trigger ${rankButtonClass(v)} host-only-btn" ${dis} onclick="openRankModal('${sp.id}',${ri})">${rankLabel}</button>`}</td>
+<td>${rowBlocked ? `<span class="badge-counterpart">—</span>` : renderPersonalityCircles(sp.id, ri, v, dis)}</td>
 <td><button class="picker-trigger ${v.sparklings.length?"active-gold":""} host-only-btn" ${dis} onclick="openSparklingModal('${sp.id}',${ri})">✨ ${sparkLabel}</button></td>
 <td><button class="umbral-toggle ${v.umbral?"active":""} host-only-btn" ${dis} onclick="toggleUmbral('${sp.id}',${ri})">🌑 ${v.umbral?"Umbral":"Standard"}</button></td>
 </tr>`;
-});
-});
-container.innerHTML = `<div class="sheet-wrap"><table><thead><tr><th>Aniimo</th><th>Variant Form</th><th>Qty</th><th>Innate Potential Ranks</th><th>Sparkling Switch Forms</th><th>Umbral Coat</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+    });
+  });
+  container.innerHTML = `<div class="sheet-wrap"><table><thead><tr><th>Aniimo</th><th>Variant Form</th><th>Qty</th><th>Innate Potential Ranks</th><th>Personality</th><th>Sparkling Switch Forms</th><th>Umbral Coat</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
 }
+
 function adjustQty(sid, vi, delta) {
-if (!requireHost("change quantities")) return;
-const sp = speciesList.find(s => s.id === sid); if (!sp) return;
-const v = sp.variants[vi];
-v.qty = Math.max(0, (v.qty || 0) + delta);
-if (v.qty > 0 && sp.exclusiveWith) clearOtherExclusive(sp);
-saveState(); render(); applyRoleUI();
+  if (!requireHost("change quantities")) return;
+  const sp = speciesList.find(s => s.id === sid); if (!sp) return;
+  const v = sp.variants[vi];
+  const minQty = getRankTotal(v);
+  const next = Math.max(0, (v.qty || 0) + delta);
+  if (next < minQty) { showToast(`⚠️ Remove a potential rank first (${minQty} assigned).`); return; }
+  v.qty = next;
+  if (v.qty > 0 && sp.exclusiveWith) clearOtherExclusive(sp);
+  saveState(); render(); applyRoleUI();
 }
+
 function setQty(sid, vi, val) {
-if (!requireHost("change quantities")) return;
-const sp = speciesList.find(s => s.id === sid); if (!sp) return;
-const v = sp.variants[vi];
-v.qty = Math.max(0, Math.floor(Number(val) || 0));
-if (v.qty > 0 && sp.exclusiveWith) clearOtherExclusive(sp);
-saveState(); render(); applyRoleUI();
+  if (!requireHost("change quantities")) return;
+  const sp = speciesList.find(s => s.id === sid); if (!sp) return;
+  const v = sp.variants[vi];
+  const minQty = getRankTotal(v);
+  const next = Math.max(0, Math.floor(Number(val) || 0));
+  if (next < minQty) { showToast(`⚠️ Qty cannot be below assigned ranks (${minQty}).`); v.qty = minQty; }
+  else { v.qty = next; }
+  if (v.qty > 0 && sp.exclusiveWith) clearOtherExclusive(sp);
+  saveState(); render(); applyRoleUI();
 }
+
 function toggleUmbral(sid, vi) {
-if (!requireHost("change Umbral coat")) return;
-const sp = speciesList.find(s => s.id === sid); if (!sp) return;
-const v = sp.variants[vi]; v.umbral = !v.umbral;
-if (v.umbral) {
-if (!v.ranks.includes("Perfect")) v.ranks.push("Perfect");
-if (v.qty === 0) v.qty = 1;
-if (sp.exclusiveWith) clearOtherExclusive(sp);
-showToast("🌑 Umbral Coat enabled — added Perfect!");
+  if (!requireHost("change Umbral coat")) return;
+  const sp = speciesList.find(s => s.id === sid); if (!sp) return;
+  const v = sp.variants[vi]; v.umbral = !v.umbral;
+  if (v.umbral) {
+    if (!v.rankCounts) v.rankCounts = emptyRankCounts();
+    if ((v.rankCounts["Perfect"] || 0) === 0 && getRankTotal(v) < Math.max(1, v.qty || 0)) {
+      v.rankCounts["Perfect"] = 1;
+      v.ranks = getRanksArray(v);
+    }
+    if (v.qty === 0) v.qty = 1;
+    if (sp.exclusiveWith) clearOtherExclusive(sp);
+    showToast("🌑 Umbral Coat enabled!");
+  }
+  saveState(); render(); applyRoleUI();
 }
-saveState(); render(); applyRoleUI();
-}
+
 function openRankModal(sid, vi) {
-if (!requireHost("change ranks")) return;
-const sp = speciesList.find(s => s.id === sid); if (!sp) return;
-activeTarget = {sid, vi};
-document.getElementById("rankModalTitle").textContent = `${sp.name} (${sp.variants[vi].name}) — Potential Ranks`;
-renderRankGrid();
-document.getElementById("rankModal").classList.add("open");
+  if (!requireHost("change ranks")) return;
+  const sp = speciesList.find(s => s.id === sid); if (!sp) return;
+  activeTarget = {sid, vi};
+  document.getElementById("rankModalTitle").textContent = `${sp.name} (${sp.variants[vi].name}) — Potential Ranks`;
+  renderRankGrid();
+  document.getElementById("rankModal").classList.add("open");
 }
+
 function renderRankGrid() {
-if (!activeTarget) return;
-const sp = speciesList.find(s => s.id === activeTarget.sid), v = sp.variants[activeTarget.vi];
-const clsMap = {"Common":"sel-emerald","Good":"sel-sapphire","Elite":"sel-amethyst","Elite ✨":"sel-topaz-shift","Perfect":"selected-perfect"};
-const nameColorMap = {"Common":"#6ee7b7","Good":"#93c5fd","Elite":"#e9d5ff","Elite ✨":"#fde68a","Perfect":"#fef08a"};
-document.getElementById("rankGrid").innerHTML = RANK_OPTIONS.map(opt => {
-const sel = v.ranks.includes(opt.id);
-return `<button class="style-option ${sel?(clsMap[opt.id]||"selected"):""}" onclick="toggleRankOption('${opt.id}')"><div class="style-swatch" style="background:${opt.swatch};"></div><div class="style-name" style="color:${nameColorMap[opt.id]||"#fff"};">${opt.label}</div><div class="style-desc">${opt.desc}</div></button>`;
-}).join("");
+  if (!activeTarget) return;
+  const sp = speciesList.find(s => s.id === activeTarget.sid), v = sp.variants[activeTarget.vi];
+  if (!v.rankCounts) v.rankCounts = emptyRankCounts();
+  const used = getRankTotal(v);
+  const maxSlots = v.qty || 0;
+  const remaining = Math.max(0, maxSlots - used);
+  const clsMap = {"Common":"sel-emerald","Good":"sel-sapphire","Elite":"sel-amethyst","Elite ✨":"sel-topaz-shift","Perfect":"selected-perfect"};
+  const nameColorMap = {"Common":"#6ee7b7","Good":"#93c5fd","Elite":"#e9d5ff","Elite ✨":"#fde68a","Perfect":"#fef08a"};
+  document.getElementById("rankGrid").innerHTML =
+    `<div style="grid-column:1/-1;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:.79rem;display:flex;justify-content:space-between;align-items:center;">
+      <span>Slots assigned: <strong style="color:#fff;">${used} / ${maxSlots}</strong></span>
+      <span style="color:${remaining > 0 ? '#6ee7b7' : '#fbbf24'};font-weight:700;">${remaining > 0 ? remaining + ' slot(s) left' : 'No free slots — raise Qty for more'}</span>
+    </div>` +
+    RANK_OPTIONS.map(opt => {
+      const count = v.rankCounts[opt.id] || 0;
+      const sel = count > 0;
+      const canAdd = used < maxSlots;
+      return `<div class="style-option ${sel?(clsMap[opt.id]||"selected"):""}" style="cursor:default;"><div class="style-swatch" style="background:${opt.swatch};"></div><div class="style-name" style="color:${nameColorMap[opt.id]||"#fff"};">${opt.label}</div><div class="style-desc" style="margin-bottom:8px;">${opt.desc}</div><div class="qty-wrap" style="width:100%;justify-content:space-between;"><button type="button" class="qty-btn" ${count===0?"disabled":""} onclick="adjustRankCount('${opt.id}',-1)">−</button><span style="font-size:.82rem;font-weight:800;color:#fff;padding:0 8px;">${count}</span><button type="button" class="qty-btn" ${!canAdd?"disabled":""} onclick="adjustRankCount('${opt.id}',1)">+</button></div></div>`;
+    }).join("");
 }
-function toggleRankOption(rankId) {
-if (!requireHost("change ranks") || !activeTarget) return;
-const sp = speciesList.find(s => s.id === activeTarget.sid), v = sp.variants[activeTarget.vi];
-const idx = v.ranks.indexOf(rankId);
-if (idx >= 0) v.ranks.splice(idx, 1);
-else { v.ranks.push(rankId); v.ranks.sort((a,b) => RANK_ORDER.indexOf(a) - RANK_ORDER.indexOf(b)); if (v.qty === 0) v.qty = 1; if (sp.exclusiveWith) clearOtherExclusive(sp); }
-saveState(); renderRankGrid(); render(); applyRoleUI();
+
+function adjustRankCount(rankId, delta) {
+  if (!requireHost("change ranks") || !activeTarget) return;
+  const sp = speciesList.find(s => s.id === activeTarget.sid), v = sp.variants[activeTarget.vi];
+  if (!v.rankCounts) v.rankCounts = emptyRankCounts();
+  const used = getRankTotal(v);
+  const cur = v.rankCounts[rankId] || 0;
+  if (delta > 0 && used >= (v.qty || 0)) {
+    showToast("Increase Qty first to assign more potential ranks.");
+    return;
+  }
+  const next = Math.max(0, cur + delta);
+  v.rankCounts[rankId] = next;
+  v.ranks = getRanksArray(v);
+  if (next > 0 && sp.exclusiveWith) clearOtherExclusive(sp);
+  saveState(); renderRankGrid(); render(); applyRoleUI();
 }
+
 function clearRanks() {
-if (!requireHost("change ranks") || !activeTarget) return;
-const sp = speciesList.find(s => s.id === activeTarget.sid); sp.variants[activeTarget.vi].ranks = [];
-saveState(); renderRankGrid(); render(); applyRoleUI();
+  if (!requireHost("change ranks") || !activeTarget) return;
+  const sp = speciesList.find(s => s.id === activeTarget.sid);
+  const v = sp.variants[activeTarget.vi];
+  v.rankCounts = emptyRankCounts(); v.ranks = [];
+  saveState(); renderRankGrid(); render(); applyRoleUI();
 }
+
 function openSparklingModal(sid, vi) {
-if (!requireHost("change Sparkling styles")) return;
-const sp = speciesList.find(s => s.id === sid); if (!sp) return;
-activeTarget = {sid, vi};
-document.getElementById("sparklingModalTitle").textContent = `✨ ${sp.name} (${sp.variants[vi].name}) — Sparkling Forms`;
-renderSparklingGrid();
-document.getElementById("sparklingModal").classList.add("open");
+  if (!requireHost("change Sparkling styles")) return;
+  const sp = speciesList.find(s => s.id === sid); if (!sp) return;
+  activeTarget = {sid, vi};
+  document.getElementById("sparklingModalTitle").textContent = `✨ ${sp.name} (${sp.variants[vi].name}) — Sparkling Forms`;
+  renderSparklingGrid();
+  document.getElementById("sparklingModal").classList.add("open");
 }
+
 function renderSparklingGrid() {
-if (!activeTarget) return;
-const sp = speciesList.find(s => s.id === activeTarget.sid), v = sp.variants[activeTarget.vi];
-document.getElementById("sparklingGrid").innerHTML = SPARKLING_STYLES.map(st =>
-`<button class="style-option ${v.sparklings.includes(st.id)?"selected":""}" onclick="toggleSparklingOption('${st.id}')"><div class="style-swatch" style="background:${st.swatch};"></div><div class="style-name">${st.label}</div><div class="style-desc">${st.desc}</div></button>`).join("");
+  if (!activeTarget) return;
+  const sp = speciesList.find(s => s.id === activeTarget.sid), v = sp.variants[activeTarget.vi];
+  document.getElementById("sparklingGrid").innerHTML = SPARKLING_STYLES.map(st =>
+    `<button class="style-option ${v.sparklings.includes(st.id)?"selected":""}" onclick="toggleSparklingOption('${st.id}')"><div class="style-swatch" style="background:${st.swatch};"></div><div class="style-name">${st.label}</div><div class="style-desc">${st.desc}</div></button>`).join("");
 }
+
 function toggleSparklingOption(styleId) {
-if (!requireHost("change Sparkling styles") || !activeTarget) return;
-const sp = speciesList.find(s => s.id === activeTarget.sid), v = sp.variants[activeTarget.vi];
-const idx = v.sparklings.indexOf(styleId);
-if (idx >= 0) v.sparklings.splice(idx, 1);
-else { v.sparklings.push(styleId); if (v.qty === 0) v.qty = 1; if (sp.exclusiveWith) clearOtherExclusive(sp); }
-saveState(); renderSparklingGrid(); render(); applyRoleUI();
+  if (!requireHost("change Sparkling styles") || !activeTarget) return;
+  const sp = speciesList.find(s => s.id === activeTarget.sid), v = sp.variants[activeTarget.vi];
+  const idx = v.sparklings.indexOf(styleId);
+  if (idx >= 0) v.sparklings.splice(idx, 1);
+  else { v.sparklings.push(styleId); if (v.qty === 0) v.qty = 1; if (sp.exclusiveWith) clearOtherExclusive(sp); }
+  saveState(); renderSparklingGrid(); render(); applyRoleUI();
 }
+
 function clearSparklings() {
-if (!requireHost("change Sparkling styles") || !activeTarget) return;
-const sp = speciesList.find(s => s.id === activeTarget.sid); sp.variants[activeTarget.vi].sparklings = [];
-saveState(); renderSparklingGrid(); render(); applyRoleUI();
+  if (!requireHost("change Sparkling styles") || !activeTarget) return;
+  const sp = speciesList.find(s => s.id === activeTarget.sid); sp.variants[activeTarget.vi].sparklings = [];
+  saveState(); renderSparklingGrid(); render(); applyRoleUI();
 }
+
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
 function encodeSharePayload(list) {
-return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s => ({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.qty||0,v.ranks,v.sparklings,v.umbral?1:0,v.element||""])}))))));
+  return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s => ({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.qty||0,v.ranks,v.sparklings,v.umbral?1:0,v.element||"",v.rankCounts||{},v.personality||{}])}))))));
 }
+
 function decodeSharePayload(code) {
-try {
-let raw = code.trim();
-if (raw.includes("#view=")) raw = raw.split("#view=")[1];
-else if (raw.includes("#dex=")) raw = raw.split("#dex=")[1];
-else if (raw.includes("&dex=")) raw = raw.split("&dex=")[1];
-return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s => ({
-id:s.i, dex:s.d, region:s.r, name:s.n, element:s.e, role:s.o||"", stage:s.g,
-variants: s.v.map(a => Array.isArray(a[2])
-? {name:a[0],qty:a[1]||0,ranks:a[2],sparklings:a[3]||[],umbral:Boolean(a[4]),...(a[5]?{element:a[5]}:{})}
-: {name:a[0],rank:["Missing",...RANK_ORDER][a[1]]||"Missing",sparkling:a[2]||"Normal",umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{})})
-}));
-} catch (e) { return null; }
+  try {
+    let raw = code.trim();
+    if (raw.includes("#view=")) raw = raw.split("#view=")[1];
+    else if (raw.includes("#dex=")) raw = raw.split("#dex=")[1];
+    else if (raw.includes("&dex=")) raw = raw.split("&dex=")[1];
+    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s => ({
+      id:s.i, dex:s.d, region:s.r, name:s.n, element:s.e, role:s.o||"", stage:s.g,
+      variants: s.v.map(a => Array.isArray(a[2])
+        ? {name:a[0],qty:a[1]||0,ranks:a[2],sparklings:a[3]||[],umbral:Boolean(a[4]),...(a[5]?{element:a[5]}:{}),rankCounts:a[6]||emptyRankCounts(),personality:a[7]||emptyPersonality()}
+        : {name:a[0],rank:["Missing",...RANK_ORDER][a[1]]||"Missing",sparkling:a[2]||"Normal",umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),rankCounts:emptyRankCounts(),personality:emptyPersonality()})
+    }));
+  } catch (e) { return null; }
 }
+
 function buildDiscordShareMessage(code, viewUrl) {
-const s = getCollectionSummary();
-return `**Aniilog Progress Update** (${s.caughtVariants}/${s.totalVariants} forms • ${s.pct}% | ${s.totalOwned} total owned)\nElite ✨: **${s.eliteStarCount}** | Perfect: **${s.perfectCount}** | ✨ Sparkling: **${s.sparklingCount}** | 🌑 Umbral: **${s.umbralCount}**\nView Link: ${viewUrl}\nSnapshot Code: \`${code}\``;
+  const s = getCollectionSummary();
+  return `**Aniilog Progress Update** (${s.caughtVariants}/${s.totalVariants} forms • ${s.pct}% | ${s.totalOwned} total owned)\nElite ✨: **${s.eliteStarCount}** | Perfect: **${s.perfectCount}** | ✨ Sparkling: **${s.sparklingCount}** | 🌑 Umbral: **${s.umbralCount}**\nView Link: ${viewUrl}\nSnapshot Code: \`${code}\``;
 }
+
 function openShareModal() {
-const code = encodeSharePayload(speciesList), base = window.location.href.split("#")[0], viewUrl = `${base}#view=${code}`;
-document.getElementById("hostUrlInput").value = `${base}#host=${hostSecret}&dex=${code}`;
-document.getElementById("viewUrlInput").value = viewUrl;
-document.getElementById("discordPostText").value = buildDiscordShareMessage(code, viewUrl);
-document.getElementById("shareModal").classList.add("open"); applyRoleUI();
+  const code = encodeSharePayload(speciesList), base = window.location.href.split("#")[0], viewUrl = `${base}#view=${code}`;
+  document.getElementById("hostUrlInput").value = `${base}#host=${hostSecret}&dex=${code}`;
+  document.getElementById("viewUrlInput").value = viewUrl;
+  document.getElementById("discordPostText").value = buildDiscordShareMessage(code, viewUrl);
+  document.getElementById("shareModal").classList.add("open"); applyRoleUI();
 }
+
 function shareToDiscord() {
-const code = encodeSharePayload(speciesList), viewUrl = `${window.location.href.split("#")[0]}#view=${code}`;
-navigator.clipboard.writeText(buildDiscordShareMessage(code, viewUrl)).then(() => showToast("💬 Discord share post copied!")).catch(() => openShareModal());
+  const code = encodeSharePayload(speciesList), viewUrl = `${window.location.href.split("#")[0]}#view=${code}`;
+  navigator.clipboard.writeText(buildDiscordShareMessage(code, viewUrl)).then(() => showToast("💬 Discord share post copied!")).catch(() => openShareModal());
 }
+
 function copyText(id) { const el = document.getElementById(id); el.select(); navigator.clipboard.writeText(el.value); showToast("Copied to clipboard!"); }
+
 function loadFriendFromInput() {
-const p = decodeSharePayload(document.getElementById("friendPasteInput").value);
-if (!p) { showToast("Invalid share link or code."); return; }
-friendSpeciesList = syncMeta(sortByDexNumber(p));
-document.getElementById("friendBanner").classList.add("active");
-document.getElementById("optFriendDiff").style.display = "block";
-closeModal("shareModal"); render(); applyRoleUI(); showToast("Loaded list for comparison!");
+  const p = decodeSharePayload(document.getElementById("friendPasteInput").value);
+  if (!p) { showToast("Invalid share link or code."); return; }
+  friendSpeciesList = syncMeta(sortByDexNumber(p));
+  document.getElementById("friendBanner").classList.add("active");
+  document.getElementById("optFriendDiff").style.display = "block";
+  closeModal("shareModal"); render(); applyRoleUI(); showToast("Loaded list for comparison!");
 }
+
 function approvePastedProposalDirect() {
-if (!requireHost("approve changes")) return;
-const p = decodeSharePayload(document.getElementById("friendPasteInput").value);
-if (!p) { showToast("Invalid share link or code."); return; }
-speciesList = syncMeta(sortByDexNumber(p));
-saveState(); exitFriendCompare(); closeModal("shareModal"); render(); applyRoleUI(); showToast("✓ Approved and applied!");
+  if (!requireHost("approve changes")) return;
+  const p = decodeSharePayload(document.getElementById("friendPasteInput").value);
+  if (!p) { showToast("Invalid share link or code."); return; }
+  speciesList = syncMeta(sortByDexNumber(p));
+  saveState(); exitFriendCompare(); closeModal("shareModal"); render(); applyRoleUI(); showToast("✓ Approved and applied!");
 }
+
 function exitFriendCompare() {
-friendSpeciesList = null;
-document.getElementById("friendBanner").classList.remove("active");
-document.getElementById("optFriendDiff").style.display = "none";
-if (document.getElementById("filterSpecial").value === "FRIEND_DIFF") document.getElementById("filterSpecial").value = "ALL";
-render(); applyRoleUI();
+  friendSpeciesList = null;
+  document.getElementById("friendBanner").classList.remove("active");
+  document.getElementById("optFriendDiff").style.display = "none";
+  if (document.getElementById("filterSpecial").value === "FRIEND_DIFF") document.getElementById("filterSpecial").value = "ALL";
+  render(); applyRoleUI();
 }
+
 function importFriendAsMine() {
-if (!requireHost("apply changes") || !friendSpeciesList) return;
-speciesList = syncMeta(sortByDexNumber(JSON.parse(JSON.stringify(friendSpeciesList))));
-saveState(); exitFriendCompare(); showToast("✓ Applied to your Aniilog!");
+  if (!requireHost("apply changes") || !friendSpeciesList) return;
+  speciesList = syncMeta(sortByDexNumber(JSON.parse(JSON.stringify(friendSpeciesList))));
+  saveState(); exitFriendCompare(); showToast("✓ Applied to your Aniilog!");
 }
+
 function exportCSV() {
-const lines = [["WikiNo","Region","Species","Element","Role","Stage","Variant","VariantElement","Qty","Ranks","SparklingStyles","UmbralCoat"].join(",")];
-sortByDexNumber([...speciesList]).forEach(sp => sp.variants.forEach(v =>
-lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.element||sp.element}"`,v.qty||0,`"${v.ranks.length?v.ranks.join(" | "):"Missing"}"`,`"${v.sparklings.length?v.sparklings.join(" | "):"Normal"}"`,v.umbral?"Yes":"No"].join(","))));
-const a = document.createElement("a");
-a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8;"}));
-a.download = "aniilog_export.csv"; a.click(); showToast("Exported CSV!");
+  const lines = [["WikiNo","Region","Species","Element","Role","Stage","Variant","VariantElement","Qty","Ranks","Personality","SparklingStyles","UmbralCoat"].join(",")];
+  sortByDexNumber([...speciesList]).forEach(sp => sp.variants.forEach(v =>
+    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.element||sp.element}"`,v.qty||0,`"${formatRankSummary(v)}"`,`"${formatPersonalityCsv(v.personality)}"`,`"${v.sparklings.length?v.sparklings.join(" | "):"Normal"}"`,v.umbral?"Yes":"No"].join(","))));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8;"}));
+  a.download = "aniilog_export.csv"; a.click(); showToast("Exported CSV!");
 }
+
 function escapeHtml(str) { return String(str ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 init();</script></body></html>
