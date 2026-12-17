@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Aniilog</title>
+<style>
+:root{--bg-deep:#070d1f;--bg-panel:#0e1936;--bg-card:#132248;--bg-card-hover:#192d5e;--bg-input:#091229;--border:#233b75;--accent-1:#14b8a6;--accent-2:#38bdf8;--accent-3:#a855f7;--glow-1:rgba(20,184,166,.16);--glow-2:rgba(56,189,248,.14);--glow-3:rgba(168,85,247,.14);--prism-gold:#fbbf24;--gold-soft:rgba(251,191,36,.16);--umbral:#c084fc;--umbral-soft:rgba(192,132,252,.2);--emerald:#34d399;--discord:#5865f2;--text-main:#f8fafc;--text-muted:#94a3b8;--text-dim:#64748b;--shadow:0 10px 26px rgba(2,6,23,.72)}
+body[data-theme="crimson"]{--bg-deep:#14070d;--bg-panel:#240c18;--bg-card:#331122;--bg-card-hover:#45162e;--bg-input:#190811;--border:#5c1f3d;--accent-1:#f43f5e;--accent-2:#fb7185;--accent-3:#fb923c}
+body[data-theme="emerald"]{--bg-deep:#061411;--bg-panel:#0b241e;--bg-card:#10332b;--bg-card-hover:#16453a;--bg-input:#071915;--border:#1e5c4d;--accent-1:#10b981;--accent-2:#34d399;--accent-3:#2dd4bf}
+body[data-theme="violet"]{--bg-deep:#0e071c;--bg-panel:#190d30;--bg-card:#241345;--bg-card-hover:#311a5c;--bg-input:#120924;--border:#462582;--accent-1:#a855f7;--accent-2:#c084fc;--accent-3:#ec4899}
+body[data-theme="amber"]{--bg-deep:#140e05;--bg-panel:#241909;--bg-card:#33230d;--bg-card-hover:#452f12;--bg-input:#191106;--border:#5e4017;--accent-1:#f59e0b;--accent-2:#fbbf24;--accent-3:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:radial-gradient(circle at 12% 0%,var(--glow-1) 0%,transparent 42%),radial-gradient(circle at 88% 8%,var(--glow-3) 0%,transparent 45%),radial-gradient(circle at 50% 100%,var(--glow-2) 0%,var(--bg-deep) 65%);background-color:var(--bg-deep);color:var(--text-main);min-height:100vh;line-height:1.4;display:flex;flex-direction:column}
+.prism-bar{height:3px;width:100%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2),var(--accent-3),var(--prism-gold))}
+header{background:rgba(10,18,40,.94);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40;padding:10px 20px}
+.header-top{max-width:1460px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2) 55%,var(--accent-3));display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff}
+.brand h1{font-size:1.22rem;font-weight:800}
+.brand p{font-size:.76rem;color:var(--text-muted)}
+.header-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+button,select,input,textarea{font-family:inherit;color:var(--text-main)}
+.btn{background:var(--bg-card);border:1px solid var(--border);padding:7px 11px;border-radius:9px;font-size:.79rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn:hover:not(:disabled){border-color:var(--accent-2);background:var(--bg-card-hover)}
+.btn:disabled,select:disabled,input:disabled{opacity:.55;cursor:not-allowed}
+.btn-save{background:linear-gradient(135deg,var(--accent-1),#059669);color:#fff}
+.btn-gold{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.5);color:#fde68a}
+.btn-discord{background:rgba(88,101,242,.25);border-color:rgba(114,137,218,.65);color:#e0e7ff}
+.color-select-btn{background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:6px 9px;font-size:.79rem;font-weight:600}
+.color-select-btn option{background:var(--bg-panel)}
+.container{max-width:1460px;width:100%;margin:0 auto;padding:14px 20px 36px;flex:1}
+.lock-banner,.friend-banner{display:none;border-radius:10px;padding:9px 14px;margin-bottom:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem}
+.lock-banner{background:rgba(168,85,247,.2);border:1px solid rgba(192,132,252,.65)}
+.friend-banner{background:rgba(20,184,166,.2);border:1px solid var(--accent-3)}
+.lock-banner.active,.friend-banner.active{display:flex}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;margin-bottom:12px}
+.stat-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:8px 11px}
+.stat-label{font-size:.64rem;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}
+.stat-val{font-size:1.08rem;font-weight:800;color:#fff;line-height:1.15}
+.stat-sub{font-size:.66rem;color:var(--text-dim);margin-top:2px}
+.toolbar{background:var(--bg-panel);border:1px solid var(--border);border-radius:11px;padding:9px 12px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search-box{flex:1 1 190px}
+.search-box input{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.81rem}
+.toolbar select{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:.79rem}
+.toolbar select.region-choice{border-color:var(--accent-2);color:#fff;font-weight:600}
+.el-badge{font-size:.68rem;padding:2px 7px;border-radius:6px;font-weight:700}
+.el-Fire{background:rgba(249,115,22,.18);color:#fdba74}
+.el-Water{background:rgba(14,165,233,.18);color:#7dd3fc}
+.el-Grass{background:rgba(34,197,94,.18);color:#86efac}
+.el-Lightning{background:rgba(234,179,8,.18);color:#fde047}
+.el-Wind{background:rgba(45,212,191,.18);color:#5eead4}
+.el-Rock{background:rgba(217,119,6,.2);color:#fcd34d}
+.el-Ice{background:rgba(103,232,249,.18);color:#a5f3fc}
+.el-Light{background:rgba(254,240,138,.2);color:#fef08a}
+.el-Dark{background:rgba(168,85,247,.2);color:#d8b4fe}
+.sheet-wrap{background:var(--bg-panel);border:1px solid var(--border);border-radius:13px;overflow-x:auto;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:960px}
+th{background:var(--bg-input);color:var(--accent-2);font-size:.71rem;text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;border-bottom:1px solid rgba(35,59,117,.48);font-size:.82rem;vertical-align:middle}
+tr.species-start td{border-top:1px solid var(--border)}
+.species-cell{background:rgba(9,18,41,.55);border-right:1px solid var(--border);vertical-align:top;padding-top:10px;width:245px}
+.dex-num{font-family:monospace;font-size:.72rem;color:var(--accent-2);font-weight:700}
+.species-title{font-size:.94rem;font-weight:700;color:#fff;margin-top:2px}
+.meta-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.pill{font-size:.67rem;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--text-muted)}
+.pill-region{color:var(--accent-2);background:rgba(56,189,248,.09)}
+.pill-role{color:#fde68a;background:rgba(251,191,36,.09)}
+.variant-badge{font-weight:600;color:#f1f5f9;display:inline-flex;align-items:center;gap:6px}
+.variant-el{font-size:.69rem;color:var(--accent-2);background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px}
+.qty-wrap{display:inline-flex;align-items:center;background:var(--bg-input);border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.qty-btn{background:transparent;border:none;width:24px;height:26px;font-weight:800;cursor:pointer;color:var(--accent-2);font-size:.9rem}
+.qty-inp{width:38px;height:26px;background:transparent;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);text-align:center;font-size:.79rem;font-weight:700;-moz-appearance:textfield}
+.qty-inp::-webkit-outer-spin-button,.qty-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.legendary-mutual-notice{background:rgba(251,191,36,.15);border:1px solid #fbbf24;border-radius:8px;padding:5px 8px;font-size:.71rem;margin-top:6px;color:#fde68a;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.badge-counterpart{background:rgba(168,85,247,.2);color:#d8b4fe;border:1px solid rgba(168,85,247,.5);font-size:.7rem;padding:3px 8px;border-radius:6px;font-weight:700}
+.picker-trigger,.umbral-toggle{background:var(--bg-input);border:1px solid var(--border);border-radius:7px;padding:4px 9px;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text-muted);display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
+.picker-trigger.active-gold{background:var(--gold-soft);border-color:var(--prism-gold);color:#fde68a}
+.picker-trigger.active-emerald{background:rgba(16,185,129,.18);border-color:#34d399;color:#6ee7b7}
+.picker-trigger.active-sapphire{background:rgba(37,99,235,.22);border-color:#38bdf8;color:#93c5fd}
+.picker-trigger.active-amethyst{background:rgba(147,51,234,.22);border-color:#c084fc;color:#e9d5ff}
+.picker-trigger.active-topaz-shift{background:linear-gradient(90deg,rgba(147,51,234,.26),rgba(250,204,21,.24));border-color:#f59e0b;color:#fde68a}
+.picker-trigger.active-perfect{background:rgba(250,204,21,.22);border-color:#facc15;color:#fef08a}
+.umbral-toggle.active{background:var(--umbral-soft);border-color:var(--umbral);color:#f3e8ff}
+.diff-badge{font-size:.7rem;padding:2px 6px;border-radius:6px;font-weight:600}
+.diff-need{background:rgba(244,63,94,.16);color:#fda4af}
+.diff-ahead{background:rgba(52,211,153,.16);color:#6ee7b7}
+.diff-match{background:rgba(148,163,184,.12);color:#94a3b8}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--bg-panel);border:1px solid var(--accent-2);border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;padding:18px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+.close-btn{background:transparent;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)}
+.multi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px;margin-top:8px}
+.style-option{background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:9px;cursor:pointer;text-align:left;position:relative}
+.style-option.selected{background:var(--gold-soft);border-color:var(--prism-gold)}
+.style-option.sel-emerald{background:rgba(16,185,129,.2);border-color:#34d399}
+.style-option.sel-sapphire{background:rgba(37,99,235,.24);border-color:#38bdf8}
+.style-option.sel-amethyst{background:rgba(147,51,234,.24);border-color:#c084fc}
+.style-option.sel-topaz-shift{background:linear-gradient(90deg,rgba(147,51,234,.26),rgba(250,204,21,.22));border-color:#f59e0b}
+.style-option.selected-perfect{background:rgba(250,204,21,.24);border-color:#facc15}
+.style-option.selected::after,.style-option.sel-emerald::after,.style-option.sel-sapphire::after,.style-option.sel-amethyst::after,.style-option.sel-topaz-shift::after,.style-option.selected-perfect::after{content:"✓";position:absolute;top:6px;right:8px;color:#fef08a;font-weight:900;font-size:.82rem}
+.style-swatch{width:100%;height:7px;border-radius:4px;margin-bottom:6px}
+.style-name{font-size:.8rem;font-weight:700;color:#fff}
+.style-desc{font-size:.68rem;color:var(--text-muted);margin-top:2px}
+.form-group{margin-bottom:11px}
+.form-group label{display:block;font-size:.76rem;color:var(--text-muted);margin-bottom:4px;font-weight:600}
+.form-group input,.form-group textarea{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:.83rem}
+footer.fan-footer{background:var(--bg-input);border-top:1px solid var(--border);padding:13px 20px;text-align:center;font-size:.74rem;color:var(--text-muted)}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--bg-panel);border:1px solid var(--accent-2);color:#fff;padding:9px 15px;border-radius:9px;font-size:.82rem;font-weight:600;z-index:200;opacity:0;transform:translateY(10px);pointer-events:none;transition:all .2s}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body data-theme="prism">
+<div class="prism-bar"></div>
+<header>
+<div class="header-top">
+<div class="brand"><div class="brand-logo">✦</div><div><h1>Aniilog</h1><p>Unofficial Fan Tracker</p></div></div>
+<div class="header-actions">
+<select id="themeSelect" class="color-select-btn" onchange="changeColorTheme(this.value)">
+<option value="prism">🎨 Prism Blue</option>
+<option value="crimson">🎨 Crimson</option>
+<option value="emerald">🎨 Emerald</option>
+<option value="violet">🎨 Violet</option>
+<option value="amber">🎨 Amber</option>
+</select>
+<button class="btn btn-save host-only-btn" onclick="manualSave()">💾 Save</button>
+<button class="btn btn-gold" onclick="openShareModal()">🔗 Share</button>
+<button class="btn btn-discord" onclick="shareToDiscord()">💬 Share to Discord</button>
+<button class="btn" onclick="exportCSV()">⬇ Export CSV</button>
+</div>
+</div>
+</header>
+<div class="container">
+<div id="readOnlyBanner" class="lock-banner"><div><strong style="color:#e9d5ff;">🔒 Read-Only Mode:</strong> <span>Only the Host can edit.</span></div><button class="btn btn-gold" onclick="openShareModal()">🔗 Share / Compare</button></div>
+<div id="friendBanner" class="friend-banner"><div><strong style="color:#d8b4fe;">👥 Friend's List Loaded:</strong> <span>Comparing side-by-side.</span></div><div style="display:flex;gap:8px"><button class="btn btn-save host-only-btn" onclick="importFriendAsMine()">✓ Approve &amp; Apply</button><button class="btn" onclick="exitFriendCompare()">Exit</button></div></div>
+<div class="stats-bar" id="statsBar"></div>
+<div class="toolbar">
+<select id="regionSelect" class="region-choice" onchange="selectRegion(this.value)"><option value="ALL">All Regions</option></select>
+<div class="search-box"><input type="text" id="searchInput" placeholder="Search by NO.#, Aniimo, variant, element, role, or stage..." oninput="render()"/></div>
+<select id="filterRank" onchange="render()"><option value="ALL">All Ranks</option><option value="CAUGHT">Caught (Any Rank/Qty)</option><option value="Missing">Missing Only</option><option value="Perfect">Perfect Only</option><option value="Elite ✨">Elite ✨ Only</option><option value="Elite">Elite Only</option><option value="Good">Good Only</option><option value="Common">Common Only</option></select>
+<select id="filterSpecial" onchange="render()"><option value="ALL">All Forms</option><option value="SPARKLING">✨ Sparkling Only</option><option value="DAZZLING">🌟 Dazzling / Shadow</option><option value="UMBRAL">🌑 Umbral Coat Only</option><option value="DUPES">📦 Duplicates (Qty 2+)</option><option value="FRIEND_DIFF" id="optFriendDiff" style="display:none">👥 Friend Differences Only</option></select>
+<select id="filterElement" onchange="render()"><option value="ALL">All Elements</option></select>
+<select id="filterRole" onchange="render()"><option value="ALL">All Roles</option><option value="DPS">DPS</option><option value="Heal">Heal</option><option value="Support">Support</option><option value="BREAK">BREAK</option><option value="REGEN">REGEN</option></select>
+<select id="filterStage" onchange="render()"><option value="ALL">All Stages</option><option value="Lumin Stage">Lumin Stage</option><option value="Gamma Stage">Gamma Stage</option><option value="Nova Stage">Nova Stage</option></select>
+</div>
+<div id="mainContent"></div>
+</div>
+<footer class="fan-footer"><strong>Unofficial Fan Project:</strong> Aniilog is a free, non-commercial community collection tracker and is not affiliated with Pawprint Interactive Entertainment Pte. Ltd.</footer>
+<div class="modal-backdrop" id="rankModal"><div class="modal"><div class="modal-header"><h2 id="rankModalTitle">Innate Potential Ranks</h2><button class="close-btn" onclick="closeModal('rankModal')">&times;</button></div><p style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px;">Check all potential ranks you own for this variant. You can select multiple ranks.</p><div class="multi-grid" id="rankGrid"></div><div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="clearRanks()">Clear All (Missing)</button><button class="btn btn-save" onclick="closeModal('rankModal')">Done</button></div></div></div>
+<div class="modal-backdrop" id="sparklingModal"><div class="modal"><div class="modal-header"><h2 id="sparklingModalTitle">✨ Sparkling Switch Forms</h2><button class="close-btn" onclick="closeModal('sparklingModal')">&times;</button></div><p style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px;">Check all Sparkling color styles unlocked for this variant. You can select multiple styles.</p><div class="multi-grid" id="sparklingGrid"></div><div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="clearSparklings()">Clear All (Normal)</button><button class="btn btn-save" onclick="closeModal('sparklingModal')">Done</button></div></div></div>
+<div class="modal-backdrop" id="shareModal"><div class="modal"><div class="modal-header"><h2>🔗 Share Aniilog</h2><button class="close-btn" onclick="closeModal('shareModal')">&times;</button></div><div id="hostLinksSection" class="form-group"><label style="color:#fde68a;">👑 Host Link (Private — Keep This to Yourself)</label><div style="display:flex;gap:8px;"><input type="text" id="hostUrlInput" readonly/><button class="btn btn-gold" onclick="copyText('hostUrlInput')">Copy</button></div></div><div class="form-group"><label style="color:#5eead4;">🔒 Everyone Link (Read-Only)</label><div style="display:flex;gap:8px;"><input type="text" id="viewUrlInput" readonly/><button class="btn btn-save" onclick="copyText('viewUrlInput')">Copy</button></div></div><div class="form-group"><label>Discord Share Message</label><textarea id="discordPostText" rows="4" readonly></textarea><div style="margin-top:8px;display:flex;justify-content:flex-end;"><button class="btn btn-discord" onclick="copyText('discordPostText')">💬 Copy for Discord</button></div></div><hr style="border:none;border-top:1px solid var(--border);margin:14px 0;"/><div class="form-group"><label>Compare / Paste Change Proposal</label><textarea id="friendPasteInput" rows="2" placeholder="Paste a friend's share code or link here..."></textarea></div><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="closeModal('shareModal')">Close</button><button class="btn" onclick="loadFriendFromInput()">Compare</button><button class="btn btn-save host-only-btn" onclick="approvePastedProposalDirect()">✓ Approve &amp; Apply</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const RANK_OPTIONS = [
+{id:"Common",label:"Common",desc:"Emerald",swatch:"linear-gradient(90deg,#059669,#34d399)"},
+{id:"Good",label:"Good",desc:"Sapphire",swatch:"linear-gradient(90deg,#1d4ed8,#38bdf8)"},
+{id:"Elite",label:"Elite",desc:"Amethyst",swatch:"linear-gradient(90deg,#7e22ce,#c084fc)"},
+{id:"Elite ✨",label:"Elite ✨",desc:"Amethyst → Topaz",swatch:"linear-gradient(90deg,#9333ea,#c084fc 48%,#f59e0b 78%,#facc15)"},
+{id:"Perfect",label:"Perfect",desc:"Topaz",swatch:"linear-gradient(90deg,#d97706,#facc15,#fef08a)"}
+];
+const SPARKLING_STYLES = [
+{id:"Type I",label:"Type I ✨",desc:"Sunlit Gold-Amber",swatch:"linear-gradient(90deg,#f59e0b,#fde047)"},
+{id:"Type II",label:"Type II ✨",desc:"Crimson Flare",swatch:"linear-gradient(90deg,#ef4444,#fb7185)"},
+{id:"Type III",label:"Type III ✨",desc:"Cerulean Tide",swatch:"linear-gradient(90deg,#0284c7,#38bdf8)"},
+{id:"Type IV",label:"Type IV ✨",desc:"Verdant Jade",swatch:"linear-gradient(90deg,#10b981,#6ee7b7)"},
+{id:"Type V",label:"Type V ✨",desc:"Amethyst Dusk",swatch:"linear-gradient(90deg,#8b5cf6,#c4b5fd)"},
+{id:"Type VI",label:"Type VI ✨",desc:"Sakura Rose",swatch:"linear-gradient(90deg,#ec4899,#f9a8d4)"},
+{id:"Type VII",label:"Type VII ✨",desc:"Glacial Frost",swatch:"linear-gradient(90deg,#06b6d4,#cffafe)"},
+{id:"Type VIII",label:"Type VIII ✨",desc:"Copper-Bronze",swatch:"linear-gradient(90deg,#b45309,#fdba74)"},
+{id:"Type IX",label:"Type IX ✨",desc:"Albino Pearl",swatch:"linear-gradient(90deg,#cbd5e1,#fff)"},
+{id:"Type X",label:"Type X ✨",desc:"Obsidian Ember",swatch:"linear-gradient(90deg,#1e293b,#f97316)"},
+{id:"Dazzling",label:"Dazzling 🌟",desc:"Style 11 • Prismatic",swatch:"linear-gradient(90deg,#fde047,#38bdf8,#f472b6)"},
+{id:"Shadow",label:"Shadow 🌑✨",desc:"Style 12 • Eclipse",swatch:"linear-gradient(90deg,#312e81,#a855f7,#090d16)"}
+];
+const RANK_ORDER = ["Common","Good","Elite","Elite ✨","Perfect"];
+const BLANCO_ROSTER = [
+["bp-001","NO.001","Breezy Plains","Emberpup","Fire","DPS","Lumin Stage",["Basic",{n:"Highland",e:"Fire / Rock"},"Timberline"]],
+["bp-002","NO.002","Breezy Plains","Flameruff","Fire","DPS","Gamma Stage",["Basic",{n:"Highland",e:"Fire / Rock"},"Timberline"]],
+["bp-003","NO.003","Breezy Plains","Scorchhowl","Fire","DPS","Nova Stage",["Basic",{n:"Highland",e:"Fire / Rock"},"Thunderstorm","Prismana","Timberline"]],
+["bp-004","NO.004","Breezy Plains","Inferlupa","Fire","DPS","Nova Stage",["Basic"]],
+["s1-inferlupa","NO.004","S1 Keepsake","Inferlupa","Fire","DPS","Nova Stage",["Prismana"]],
+["bp-005","NO.005","Breezy Plains","Celestis","Light","Support","Lumin Stage",["Basic"]],
+["bp-006","NO.006","Breezy Plains","Stellarys","Light","Support","Nova Stage",["Basic","Rainfall","Prismana"]],
+["bp-007","NO.007","Breezy Plains","Chirpi","Wind","DPS","Lumin Stage",["Basic","Beach","Highland"]],
+["bp-008","NO.008","Breezy Plains","Tromber","Wind","DPS","Gamma Stage",["Basic","Beach","Highland"]],
+["bp-009","NO.009","Breezy Plains","Cornet","Wind","DPS","Nova Stage",["Basic","Beach","Prismana","Highland"]],
+["bp-010","NO.010","Breezy Plains","Tubster","Wind","BREAK","Nova Stage",["Basic","Beach","Highland"]],
+["bp-011","NO.011","Breezy Plains","Iris","Grass","Heal","Lumin Stage",["Basic","Highland","Forest","Grassland","Prismana","Plateau","Timberline"]],
+["bp-012","NO.012","Breezy Plains","Irisal","Grass","Heal","Gamma Stage",["Basic","Highland","Forest","Grassland","Prismana","Plateau","Timberline"]],
+["bp-013","NO.013","Breezy Plains","Skippy","Ice","DPS","Lumin Stage",["Basic","Flowerfield","Snowfield"]],
+["bp-014","NO.014","Breezy Plains","Pranky","Ice","DPS","Gamma Stage",["Basic","Flowerfield","Snowfield"]],
+["bp-015","NO.015","Breezy Plains","Glacy","Ice","DPS","Nova Stage",["Basic","Flowerfield","Snowfield","Prismana"]],
+["bp-016","NO.016","Breezy Plains","Leafy","Grass","REGEN","Lumin Stage",["Basic"]],
+["bp-017","NO.017","Breezy Plains","Nimbi","Wind","Support","Lumin Stage",["Basic","Rainfall","Cloudmist","Plateau"]],
+["bp-018","NO.018","Breezy Plains","Turbo","Wind","DPS","Nova Stage",["Basic","Rainfall","Cloudmist","Prismana","Plateau"]],
+["bp-019","NO.019","Breezy Plains","Dreaple","Grass","Support","Lumin Stage",["Basic"]],
+["bp-020","NO.020","Breezy Plains","Hummin","Wind","DPS","Lumin Stage",["Basic","Mountain"]],
+["bp-021","NO.021","Breezy Plains","Hexxin","Dark","DPS","Nova Stage",["Basic","Mountain","Prismana"]],
+["bp-022","NO.022","Breezy Plains","Tuckin","Rock","BREAK","Lumin Stage",["Basic","Mountain"]],
+["bp-023","NO.023","Breezy Plains","Budclaw","Grass","BREAK","Lumin Stage",["Basic","Mudflat","Beach","Bay"]],
+["bp-024","NO.024","Breezy Plains","Shrubclaw","Grass","BREAK","Gamma Stage",["Basic","Mudflat","Beach","Bay"]],
+["bp-025","NO.025","Breezy Plains","Geoclaw","Rock","BREAK","Nova Stage",["Basic"]],
+["bp-026","NO.026","Breezy Plains","Sparki","Lightning","DPS","Lumin Stage",["Basic","Highland","Forest","Flowerfield"]],
+["bp-027","NO.027","Breezy Plains","Flamerion","Fire","DPS","Nova Stage",["Basic","Highland","Forest","Flowerfield"]],
+["bp-028","NO.028","Breezy Plains","Flutternym","Grass","Heal","Lumin Stage",["Basic","Flowerfield","Nightime","Timberline"]],
+["bp-029","NO.029","Breezy Plains","Gracewing","Light","Heal","Gamma Stage",["Basic","Flowerfield","Nightime","Timberline"]],
+["bp-030","NO.030","Breezy Plains","Somniwing","Dark","Support","Nova Stage",["Prismana"]],
+["bp-031","NO.031","Breezy Plains","Eko","Wind","Support","Lumin Stage",["Basic"]],
+["wi-031","NO.031","Whisperwake Isles","Eko","Wind","Support","Lumin Stage",["Snowfield","Coastal"]],
+["bp-032","NO.032","Breezy Plains","Eklue","Wind","Support","Nova Stage",["Basic"]],
+["wi-032","NO.032","Whisperwake Isles","Eklue","Wind","Support","Nova Stage",["Snowfield","Coastal","Prismana"]],
+["bp-033","NO.033","Breezy Plains","Budsquire","Grass","DPS","Lumin Stage",["Basic","Towerwood"]],
+["bp-034","NO.034","Breezy Plains","Thornblade","Grass","DPS","Nova Stage",["Basic","Thunderstorm","Prismana","Towerwood"]],
+["bp-035","NO.035","Breezy Plains","Melloblum","Grass","Heal","Nova Stage",["Basic"]],
+["s1-melloblum","NO.035","S1 Keepsake","Melloblum","Grass","Heal","Nova Stage",["Prismana"]],
+["bp-036","NO.036","Breezy Plains","Pomegg","Grass","REGEN","Lumin Stage",["Basic","Snowfield","Highland","Flowerfield"]],
+["bp-037","NO.037","Breezy Plains","Pomawk","Wind","DPS","Nova Stage",["Basic","Snowfield","Highland","Flowerfield"]],
+["bp-038","NO.038","Breezy Plains","Dewy","Water","Heal","Lumin Stage",["Basic"]],
+["bp-039","NO.039","Breezy Plains","Fragrancier","Grass","Heal","Nova Stage",["Basic"]],
+["bp-040","NO.040","Breezy Plains","Wisptis","Fire","DPS","Lumin Stage",["Basic","Forest","Highland"]],
+["bp-041","NO.041","Breezy Plains","Ignitis","Fire","DPS","Nova Stage",["Basic","Forest","Prismana","Highland"]],
+["bp-042","NO.042","Breezy Plains","Bonesky","Dark","DPS","Lumin Stage",["Basic","Nightime"]],
+["bp-043","NO.043","Breezy Plains","Fenrier","Dark","DPS","Gamma Stage",["Basic","Nightime"]],
+["bp-044","NO.044","Breezy Plains","Glynsera","Dark","DPS","Nova Stage",["Basic","Nightime"]],
+["s1-glynsera","NO.044","S1 Keepsake","Glynsera","Dark","DPS","Nova Stage",["Prismana"]],
+["bp-045","NO.045","Breezy Plains","Bolty","Lightning","DPS","Lumin Stage",["Basic","Timberline"]],
+["bp-046","NO.046","Breezy Plains","Blazen","Fire","DPS","Nova Stage",["Basic","Prismana","Timberline"]],
+["bp-047","NO.047","Breezy Plains","Squarrel","Fire","BREAK","Lumin Stage",["Basic"]],
+["wi-047","NO.047","Whisperwake Isles","Squarrel","Fire","BREAK","Lumin Stage",["Valley"]],
+["bp-048","NO.048","Breezy Plains","Squashel","Fire","BREAK","Nova Stage",["Basic"]],
+["wi-048","NO.048","Whisperwake Isles","Squashel","Fire","BREAK","Nova Stage",["Valley","Prismana"]],
+["bp-049","NO.049","Breezy Plains","Susuta","Dark","Support","Lumin Stage",["Basic","Nightime"]],
+["bp-050","NO.050","Breezy Plains","Popota","Dark","Support","Gamma Stage",["Basic","Nightime"]],
+["bp-051","NO.051","Breezy Plains","Piopiota","Dark","Support","Gamma Stage",["Basic","Nightime"]],
+["bp-052","NO.052","Breezy Plains","Panpanta","Dark","Support","Nova Stage",["Basic","Nightime","Prismana"]],
+["bp-053","NO.053","Breezy Plains","Shelly","Rock","BREAK","Lumin Stage",["Basic"]],
+["bp-054","NO.054","Breezy Plains","Sheldon","Rock","BREAK","Gamma Stage",["Basic"]],
+["bp-055","NO.055","Breezy Plains","Sherro","Rock","BREAK","Nova Stage",["Basic","Thunderstorm","Prismana"]],
+["bp-056","NO.056","Breezy Plains","Baleetle","Rock","BREAK","Lumin Stage",["Basic","Snowfield"]],
+["bp-057","NO.057","Breezy Plains","Waleetle","Rock","BREAK","Nova Stage",["Basic","Snowfield"]],
+["s1-waleetle","NO.057","S1 Keepsake","Waleetle","Rock","BREAK","Nova Stage",["Prismana"]],
+["bp-058","NO.058","Breezy Plains","Bouldus","Rock","BREAK","Nova Stage",["Basic","Snowfield"]],
+["bp-059","NO.059","Breezy Plains","Fentuft","Ice","DPS","Lumin Stage",["Basic"]],
+["bp-060","NO.060","Breezy Plains","Fenmane","Ice","DPS","Nova Stage",["Basic","Prismana"]],
+["bp-061","NO.061","Breezy Plains","Helmut","Rock","BREAK","Lumin Stage",["Basic","Snowfield","Timberline"]],
+["bp-062","NO.062","Breezy Plains","Pawney","Rock","BREAK","Gamma Stage",["Basic","Snowfield","Timberline","Prismana"]],
+["bp-063","NO.063","Breezy Plains","Rookey","Rock","BREAK","Nova Stage",["Basic","Snowfield","Timberline"]],
+["bp-064","NO.064","Breezy Plains","Jawling","Rock","DPS","Lumin Stage",["Basic","Timberline"]],
+["bp-065","NO.065","Breezy Plains","Helmwhelp","Rock","DPS","Gamma Stage",["Basic","Mountain"]],
+["bp-066","NO.066","Breezy Plains","Helgon","Rock","DPS","Nova Stage",["Basic","Mountain"]],
+["bp-067","NO.067","Breezy Plains","Infergon","Fire","DPS","Nova Stage",["Basic"]],
+["s1-infergon","NO.067","S1 Keepsake","Infergon","Fire","DPS","Nova Stage",["Prismana"]],
+["bp-068","NO.068","Breezy Plains","Cubbo","Rock","BREAK","Lumin Stage",["Basic"]],
+["bp-069","NO.069","Breezy Plains","Grizbo","Rock","BREAK","Nova Stage",["Basic","Prismana"]],
+["bp-070","NO.070","Breezy Plains","Pebbling","Rock","DPS","Lumin Stage",["Basic"]],
+["bp-071","NO.071","Breezy Plains","Lavazar","Fire","DPS","Gamma Stage",["Basic"]],
+["bp-072","NO.072","Breezy Plains","Magmarex","Fire","DPS","Nova Stage",["Basic","Prismana"]],
+["bp-073","NO.073","Breezy Plains","Geodeback","Rock","REGEN","Lumin Stage",["Basic"]],
+["bp-074","NO.074","Breezy Plains","Minespine","Rock","REGEN","Nova Stage",["Basic"]],
+["bp-075","NO.075","Breezy Plains","Cozite","Light","Support","Lumin Stage",["Basic"]],
+["bp-076","NO.076","Breezy Plains","Bailite","Light","Support","Nova Stage",["Basic"]],
+["bp-077","NO.077","Breezy Plains","Bulbly","Water","Heal","Lumin Stage",["Basic"]],
+["bp-078","NO.078","Breezy Plains","Veilfloat","Water","Heal","Gamma Stage",["Basic"]],
+["bp-079","NO.079","Breezy Plains","Luminelle","Light","Heal","Nova Stage",["Basic","Rainfall","Prismana"]],
+["bp-080","NO.080","Breezy Plains","Fahloo","Grass","Support","Lumin Stage",["Basic"]],
+["bp-081","NO.081","Breezy Plains","Erlath","Rock","Support","Gamma Stage",["Basic"]],
+["bp-082","NO.082","Breezy Plains","Besauce","Light","Support","Nova Stage",["Basic"]],
+["wi-083","NO.083","Whisperwake Isles","Reefish","Water","DPS","Lumin Stage",["Basic","Grotto","Rainfall"]],
+["wi-084","NO.084","Whisperwake Isles","Coraliz","Water","DPS","Nova Stage",["Basic","Grotto","Rainfall"]],
+["wi-085","NO.085","Whisperwake Isles","Hypnowl","Dark","Support","Lumin Stage",["Basic"]],
+["wi-086","NO.086","Whisperwake Isles","Mesmerowl","Dark","Support","Nova Stage",["Basic"]],
+["wi-087","NO.087","Whisperwake Isles","Dewlop","Water","Heal","Lumin Stage",["Basic","Waterfall","Coastal"]],
+["wi-088","NO.088","Whisperwake Isles","Dewple","Water","Heal","Nova Stage",["Basic","Waterfall"]],
+["wi-089","NO.089","Whisperwake Isles","Coinwisp","Light","Support","Lumin Stage",["Basic","Coraldune","Snowfield"]],
+["wi-090","NO.090","Whisperwake Isles","Pouchwisp","Dark","Support","Nova Stage",["Basic"]],
+["s1-pouchwisp","NO.090","S1 Keepsake","Pouchwisp","Dark","Support","Nova Stage",["Prismana"]],
+["wi-091","NO.091","Whisperwake Isles","Bubbeep","Water","Heal","Lumin Stage",["Basic"]],
+["wi-092","NO.092","Whisperwake Isles","Glameep","Light","Heal","Nova Stage",["Basic","Tempest"]],
+["s1-glameep","NO.092","S1 Keepsake","Glameep","Light","Heal","Nova Stage",["Prismana"]],
+["wi-093","NO.093","Whisperwake Isles","Popapus","Water","DPS","Lumin Stage",["Basic","Coastal"]],
+["wi-094","NO.094","Whisperwake Isles","Gachapus","Water","DPS","Nova Stage",["Basic","Coastal","Prismana"]],
+["wi-095","NO.095","Whisperwake Isles","Sugarfish","Water","Heal","Lumin Stage",["Basic","Mountain"]],
+["wi-096","NO.096","Whisperwake Isles","Sugarslime","Water","Heal","Gamma Stage",["Basic","Mountain"]],
+["wi-097","NO.097","Whisperwake Isles","Sugartini","Water","Heal","Nova Stage",["Basic","Prismana"]],
+["wi-098","NO.098","Whisperwake Isles","Lilipole","Grass","REGEN","Lumin Stage",["Basic"]],
+["wi-099","NO.099","Whisperwake Isles","Scrubbit","Grass","REGEN","Nova Stage",["Basic","Rainfall"]],
+["wi-100","NO.100","Whisperwake Isles","Salabask","Fire","DPS","Lumin Stage",["Basic"]],
+["wi-101","NO.101","Whisperwake Isles","Crocobask","Fire","DPS","Nova Stage",["Basic"]],
+["wi-102","NO.102","Whisperwake Isles","Puffby","Water","Support","Lumin Stage",["Basic","Valley"]],
+["wi-103","NO.103","Whisperwake Isles","Buffby","Water","Support","Gamma Stage",["Basic"]],
+["wi-104","NO.104","Whisperwake Isles","Royalby","Water","Support","Nova Stage",["Basic"]],
+["s1-royalby","NO.104","S1 Keepsake","Royalby","Water","Support","Nova Stage",["Prismana"]],
+["wi-105","NO.105","Whisperwake Isles","Saws","Water","DPS","Lumin Stage",["Basic"]],
+["wi-106","NO.106","Whisperwake Isles","Whirlbite","Water","DPS","Nova Stage",["Basic","Prismana"]],
+["wi-107","NO.107","Whisperwake Isles","Prawnch","Water","BREAK","Lumin Stage",["Basic"]],
+["wi-108","NO.108","Whisperwake Isles","Jabster","Water","BREAK","Nova Stage",["Basic","Prismana","Rainfall"]],
+["wi-109","NO.109","Whisperwake Isles","Jeglid","Lightning","DPS","Lumin Stage",["Basic","Tempest"]],
+["wi-110","NO.110","Whisperwake Isles","Jeburst","Lightning","DPS","Nova Stage",["Basic","Tempest"]],
+["s1-jeburst","NO.110","S1 Keepsake","Jeburst","Lightning","DPS","Nova Stage",["Prismana"]],
+["wi-111","NO.111","Whisperwake Isles","Ekrim","Dark","DPS","Lumin Stage",["Basic"]],
+["s1-ekrim","NO.111","S1 Keepsake","Ekrim","Dark","DPS","Lumin Stage",["Prismana"]],
+["wi-112","NO.112","Whisperwake Isles","Malangel","Light","Support","Gamma Stage",["Basic"]],
+["wi-113","NO.113","Whisperwake Isles","Malevsera","Dark","DPS","Nova Stage",["Basic"]],
+["wi-114","NO.114","Whisperwake Isles","Cheekie","Wind","Support","Lumin Stage",["Basic","Tempest"]],
+["wi-115","NO.115","Whisperwake Isles","Wavwal","Water","Support","Gamma Stage",["Basic","Tempest"]],
+["wi-116","NO.116","Whisperwake Isles","Tempecho","Wind","DPS","Nova Stage",["Basic"]],
+["wi-117","NO.117","Whisperwake Isles","Tempelody","Wind","Support","Nova Stage",["Basic"]],
+["wi-118","NO.118","Whisperwake Isles","Jarley","Rock","BREAK","Lumin Stage",["Basic","Snowfield"]],
+["wi-119","NO.119","Whisperwake Isles","Jargoyle","Rock","BREAK","Gamma Stage",["Basic"]],
+["wi-120","NO.120","Whisperwake Isles","Jartillary","Fire","DPS","Nova Stage",["Basic"]],
+["wi-121","NO.121","Whisperwake Isles","Stroop","Water","DPS","Lumin Stage",["Basic"]],
+["wi-122","NO.122","Whisperwake Isles","Streap","Water","DPS","Gamma Stage",["Basic"]],
+["wi-123","NO.123","Whisperwake Isles","Stromp","Water","DPS","Nova Stage",["Basic"]],
+["wi-124","NO.124","Whisperwake Isles","Tressix","Dark","DPS","Lumin Stage",["Basic","Coraldune","Nighttime"]],
+["wi-125","NO.125","Whisperwake Isles","Stashix","Dark","DPS","Nova Stage",["Basic","Nighttime"]],
+["s1-irisalis","NO.10001","S1 Keepsake","Irisalis","Grass","Heal","Nova Stage",["Prismana"]],
+["s1-dazmand","NO.10002","S1 Keepsake","Dazmand","Light","Support","Lumin Stage",["Basic"]],
+["s1-fulmintis","NO.10003","S1 Keepsake","Fulmintis","Lightning","DPS","Nova Stage",["Basic","Prismana"]],
+["s1-hoptail","NO.10004","S1 Keepsake","Hoptail","Grass","REGEN","Lumin Stage",["Basic"]],
+["s1-hypnyto","NO.10006","S1 Keepsake","Hypnyto","Dark","Support","Nova Stage",["Basic","Prismana"]],
+["s1-jaguaraun","NO.10007","S1 Keepsake","Jaguaraun","Rock","BREAK","Nova Stage",["Basic"]],
+["s2-frostwingel","NO.10008","S2 Keepsake","Frostwingel","Ice","DPS","Nova Stage",["Basic","Prismana"]],
+["s2-conchkid","NO.10009","S2 Keepsake","Conchkid","Water","REGEN","Lumin Stage",["Basic","Prismana"]],
+["s2-tempestra","NO.10010","S2 Keepsake","Tempestra","Wind","DPS","Nova Stage",["Basic","Prismana"]],
+["s1-sparkelf","NO.11001","S1 Keepsake","Sparkelf","Lightning","Support","Lumin Stage",["Basic","Prismana"]],
+["sp-99996","NO.99996","Whisperwake Isles","Lunara","Dark","Support","Nova Stage",["Basic"],"sp-99998"],
+["sp-99998","NO.99998","Breezy Plains","Helion","Light","DPS","Nova Stage",["Basic"],"sp-99996"]
+];
+const STORAGE_KEY="aniilog_dex_compact_v4",THEME_STORAGE_KEY="aniilog_theme_v1",HOST_KEY_STORAGE="aniilog_host_secret_v1";
+let speciesList=[],friendSpeciesList=null,currentRegion="ALL",activeTarget=null,isHost=true,hostSecret="";
+function normalizeVariant(v){let ranks=Array.isArray(v.ranks)?v.ranks.filter(r=>RANK_ORDER.includes(r)):(v.rank&&v.rank!=="Missing"&&RANK_ORDER.includes(v.rank)?[v.rank]:[]);let sparklings=Array.isArray(v.sparklings)?v.sparklings.filter(s=>s&&s!=="Normal"):(v.sparkling&&v.sparkling!=="Normal"?[v.sparkling]:[]);let umbral=Boolean(v.umbral);let qty=Number.isFinite(Number(v.qty))?Math.max(0,Math.floor(Number(v.qty))):0;if(qty===0&&(ranks.length||sparklings.length||umbral))qty=1;return{name:v.name,...(v.element?{element:v.element}:{}),qty,ranks,sparklings,umbral}}
+function isCaught(v){return v.qty>0||v.ranks.length>0||v.sparklings.length>0||v.umbral}
+function getOrCreateHostSecret(){try{let k=localStorage.getItem(HOST_KEY_STORAGE);if(!k){k="host_"+Math.random().toString(36).slice(2,10)+"_"+Date.now().toString(36);localStorage.setItem(HOST_KEY_STORAGE,k)}return k}catch(e){return"host_default_key"}}
+function parseDexNumber(d){const m=String(d||"").match(/(\d+)/);return m?parseInt(m[1],10):9999999}
+function sortByDexNumber(l){const o={"Breezy Plains":1,"Whisperwake Isles":2,"S1 Keepsake":3,"S2 Keepsake":4};return l.sort((a,b)=>{const na=parseDexNumber(a.dex),nb=parseDexNumber(b.dex);if(na!==nb)return na-nb;const ra=o[a.region]||99,rb=o[b.region]||99;return ra!==rb?ra-rb:String(a.name).localeCompare(String(b.name))})}
+function buildFreshData(){return sortByDexNumber(BLANCO_ROSTER.map(r=>({id:r[0],dex:r[1],region:r[2],name:r[3],element:r[4],role:r[5],stage:r[6],exclusiveWith:r[8]||null,variants:r[7].map(v=>typeof v==="object"?{name:v.n,element:v.e,qty:0,ranks:[],sparklings:[],umbral:false}:{name:v,qty:0,ranks:[],sparklings:[],umbral:false})}))))}
+function syncMeta(l){const m=new Map(BLANCO_ROSTER.map(r=>[r[0],r[8]||null]));l.forEach(sp=>{const ex=m.get(sp.id);if(ex)sp.exclusiveWith=ex;sp.variants=sp.variants.map(normalizeVariant)});return l}
+function getPrimaryElement(e){return String(e||"Light").split("/")[0].trim()}
+function changeColorTheme(t){document.body.setAttribute("data-theme",t);try{localStorage.setItem(THEME_STORAGE_KEY,t)}catch(e){}}
+function applyRoleUI(){const ro=document.getElementById("readOnlyBanner"),hs=document.getElementById("hostLinksSection");ro.classList.toggle("active",!isHost);if(hs)hs.style.display=isHost?"block":"none";document.querySelectorAll(".host-only-btn").forEach(e=>e.disabled=!isHost)}
+function init(){hostSecret=getOrCreateHostSecret();try{const t=localStorage.getItem(THEME_STORAGE_KEY);if(t){document.body.setAttribute("data-theme",t);document.getElementById("themeSelect").value=t}}catch(e){}const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("aniilog_dex_compact_v3")||localStorage.getItem("aniilog_dex_compact_v2")||localStorage.getItem("aniilog_dex_compact_v1");if(saved){try{speciesList=syncMeta(sortByDexNumber(JSON.parse(saved)))}catch(e){speciesList=buildFreshData()}}else{speciesList=buildFreshData()}const hash=window.location.hash||"";if(hash.startsWith("#view=")){isHost=false;const p=decodeSharePayload(hash.slice(6));if(p)speciesList=syncMeta(sortByDexNumber(p))}else if(hash.startsWith("#host=")){const pts=hash.slice(6).split("&dex=");isHost=(pts[0]===hostSecret);if(pts[1]){const p=decodeSharePayload(pts[1]);if(p){speciesList=syncMeta(sortByDexNumber(p));if(isHost)saveState()}}}else if(hash.startsWith("#dex=")){const p=decodeSharePayload(hash.slice(5));if(p){friendSpeciesList=syncMeta(sortByDexNumber(p));document.getElementById("friendBanner").classList.add("active");document.getElementById("optFriendDiff").style.display="block"}}populateElementFilter();render();applyRoleUI()}
+function saveState(){if(!isHost)return;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(speciesList))}catch(e){showToast("Storage full—export CSV.")}}
+function manualSave(){if(requireHost("save changes")){saveState();showToast("💾 Aniilog saved!")}}
+function showToast(m){const e=document.getElementById("toast");e.textContent=m;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
+function requireHost(l){if(!isHost){showToast(`🔒 Read-Only: Only the Host can ${l}.`);return false}return true}
+function getCounterpart(sp){return sp.exclusiveWith?speciesList.find(s=>s.id===sp.exclusiveWith)||null:null}
+function isCounterpartChosen(sp){const o=getCounterpart(sp);return o?o.variants.some(isCaught):false}
+function clearVariant(v){v.qty=0;v.ranks=[];v.sparklings=[];v.umbral=false}
+function clearOtherExclusive(sp){const o=getCounterpart(sp);if(o)o.variants.forEach(clearVariant)}
+function switchExclusiveChoice(id){if(!requireHost("switch Lunara / Helion"))return;const sp=speciesList.find(s=>s.id===id),other=sp&&getCounterpart(sp);if(!other)return;const mine=sp.variants.find(isCaught),theirs=other.variants.find(isCaught);if(mine&&!theirs){Object.assign(other.variants[0],{qty:mine.qty||1,ranks:[...mine.ranks],sparklings:[...mine.sparklings],umbral:mine.umbral});sp.variants.forEach(clearVariant);showToast(`🌓 Switched choice to ${other.name}!`)}else if(theirs&&!mine){Object.assign(sp.variants[0],{qty:theirs.qty||1,ranks:[...theirs.ranks],sparklings:[...theirs.sparklings],umbral:theirs.umbral});other.variants.forEach(clearVariant);showToast(`🌓 Switched choice to ${sp.name}!`)}else{sp.variants[0].qty=1;sp.variants[0].ranks=["Common"];other.variants.forEach(clearVariant);showToast(`🌓 Selected ${sp.name}!`)}saveState();render();applyRoleUI()}
+function populateElementFilter(){const els=new Set(["Light","Fire","Ice","Dark","Lightning","Grass","Water","Rock","Wind"]);speciesList.forEach(s=>{if(s.element)els.add(s.element)});document.getElementById("filterElement").innerHTML=`<option value="ALL">All Elements</option>`+Array.from(els).map(e=>`<option value="${e}">${e}</option>`).join("")}
+function getCollectionSummary(){let totalVariants=0,caughtVariants=0,totalOwned=0,eliteStarCount=0,perfectCount=0,sparklingCount=0,umbralCount=0;const seenPairs=new Set();speciesList.forEach(sp=>{const pk=sp.exclusiveWith?[sp.id,sp.exclusiveWith].sort().join("::"):null;if(pk){if(!seenPairs.has(pk)){seenPairs.add(pk);totalVariants+=1}}else{totalVariants+=sp.variants.length}sp.variants.forEach(v=>{if(isCaught(v))caughtVariants++;totalOwned+=(v.qty||0);if(v.ranks.includes("Elite ✨"))eliteStarCount++;if(v.ranks.includes("Perfect"))perfectCount++;sparklingCount+=v.sparklings.length;if(v.umbral)umbralCount++})});return{totalVariants,caughtVariants,totalOwned,eliteStarCount,perfectCount,sparklingCount,umbralCount,pct:totalVariants?Math.round((caughtVariants/totalVariants)*100):0}}
+function renderStats(){const s=getCollectionSummary();document.getElementById("statsBar").innerHTML=`<div class="stat-card"><div class="stat-label">Entries</div><div class="stat-val">${speciesList.length}</div><div class="stat-sub">Lunara/Helion = 1 slot</div></div><div class="stat-card emerald"><div class="stat-label">Caught</div><div class="stat-val">${s.caughtVariants} / ${s.totalVariants}</div><div class="stat-sub">${s.pct}% complete</div></div><div class="stat-card"><div class="stat-label">Total Owned</div><div class="stat-val">${s.totalOwned}</div><div class="stat-sub">All copies (Qty)</div></div><div class="stat-card elitestar" style="cursor:pointer;" onclick="quickFilterEliteStar()"><div class="stat-label">Elite ✨</div><div class="stat-val" style="background:linear-gradient(90deg,#c084fc,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${s.eliteStarCount}</div><div class="stat-sub">Ready for Perfect</div></div><div class="stat-card gold"><div class="stat-label">Perfect</div><div class="stat-val" style="color:#facc15;">${s.perfectCount}</div><div class="stat-sub">Max innate rank</div></div><div class="stat-card gold"><div class="stat-label">✨ Sparkling</div><div class="stat-val">${s.sparklingCount}</div><div class="stat-sub">Styles checked</div></div><div class="stat-card umbral"><div class="stat-label">🌑 Umbral</div><div class="stat-val">${s.umbralCount}</div><div class="stat-sub">Perfect coat</div></div>`}
+function quickFilterEliteStar(){const s=document.getElementById("filterRank");s.value=s.value==="Elite ✨"?"ALL":"Elite ✨";render();applyRoleUI()}
+function renderRegionChoice(){const regs=Array.from(new Set(["Breezy Plains","Whisperwake Isles","S1 Keepsake","S2 Keepsake",...speciesList.map(s=>s.region)]));document.getElementById("regionSelect").innerHTML=`<option value="ALL" ${currentRegion==="ALL"?"selected":""}>All Regions (${speciesList.length})</option>`+regs.map(r=>`<option value="${escapeHtml(r)}" ${currentRegion===r?"selected":""}>${escapeHtml(r)} (${speciesList.filter(s=>s.region===r).length})</option>`).join("")}
+function selectRegion(reg){currentRegion=reg;render();applyRoleUI()}
+function findFriendVariant(sid,vname){if(!friendSpeciesList)return null;const sp=friendSpeciesList.find(s=>s.id===sid);return sp?sp.variants.find(v=>v.name===vname)||null:null}
+function getComparisonBadge(myV,fV){if(!friendSpeciesList)return"";if(!fV||!isCaught(fV))return isCaught(myV)?`<span class="diff-badge diff-ahead">You have (x${myV.qty}) • Friend missing</span>`:`<span class="diff-badge diff-match">Both missing</span>`;if(!isCaught(myV))return`<span class="diff-badge diff-need">Friend has x${fV.qty}</span>`;if(myV.qty!==fV.qty)return myV.qty>fV.qty?`<span class="diff-badge diff-ahead">You x${myV.qty} vs Friend x${fV.qty}</span>`:`<span class="diff-badge diff-need">Friend x${fV.qty} vs You x${myV.qty}</span>`;return`<span class="diff-badge diff-match">Matched (x${fV.qty})</span>`}
+function getFilteredSpecies(){const q=document.getElementById("searchInput").value.trim().toLowerCase(),rf=document.getElementById("filterRank").value,sf=document.getElementById("filterSpecial").value,ef=document.getElementById("filterElement").value,rlf=document.getElementById("filterRole").value,stf=document.getElementById("filterStage").value;return sortByDexNumber([...speciesList]).map(sp=>{if(currentRegion!=="ALL"&&sp.region!==currentRegion)return null;if(ef!=="ALL"&&!(sp.element||"").includes(ef))return null;if(rlf!=="ALL"&&sp.role!==rlf)return null;if(stf!=="ALL"&&sp.stage!==stf)return null;const mv=sp.variants.filter(v=>{if(rf==="CAUGHT"&&!isCaught(v))return false;if(rf==="Missing"&&isCaught(v))return false;if(rf!=="ALL"&&rf!=="CAUGHT"&&rf!=="Missing"&&!v.ranks.includes(rf))return false;if(sf==="SPARKLING"&&v.sparklings.length===0)return false;if(sf==="DAZZLING"&&!v.sparklings.includes("Dazzling")&&!v.sparklings.includes("Shadow"))return false;if(sf==="UMBRAL"&&!v.umbral)return false;if(sf==="DUPES"&&v.qty<2)return false;if(sf==="FRIEND_DIFF"&&friendSpeciesList){const fv=findFriendVariant(sp.id,v.name);if(fv&&fv.qty===v.qty&&fv.umbral===v.umbral&&fv.ranks.join("|")===v.ranks.join("|")&&fv.sparklings.join("|")===v.sparklings.join("|"))return false}if(q){const hay=`${sp.dex} ${sp.name} ${sp.region} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${v.sparklings.join(" ")} ${v.umbral?"umbral":""}`.toLowerCase();if(!hay.includes(q))return false}return true});return mv.length?{...sp,visibleVariants:mv}:null}).filter(Boolean)}
+function rankButtonClass(v){if(!v.ranks.length)return"";const highest=v.ranks[v.ranks.length-1];if(highest==="Perfect")return"active-perfect";if(highest==="Elite ✨")return"active-topaz-shift";if(highest==="Elite")return"active-amethyst";if(highest==="Good")return"active-sapphire";return"active-emerald"}
+function render(){renderStats();renderRegionChoice();const filtered=getFilteredSpecies(),container=document.getElementById("mainContent");if(!filtered.length){container.innerHTML=`<div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;padding:32px;text-align:center;color:var(--text-muted);">No Aniimo or variants match your current filters.</div>`;return}const dis=isHost?"":"disabled";let rowsHtml="";filtered.forEach(sp=>{const primaryEl=getPrimaryElement(sp.element),cp=getCounterpart(sp),blocked=isCounterpartChosen(sp);const exHtml=sp.exclusiveWith?(blocked?`<div class="legendary-mutual-notice"><span>🌓 <strong>${escapeHtml(cp?cp.name:"Other")}</strong> chosen</span><button class="btn host-only-btn" ${dis} style="padding:2px 7px;font-size:.68rem;" onclick="switchExclusiveChoice('${sp.id}')">Swap</button></div>`:`<div class="legendary-mutual-notice"><span>🌓 Exclusive w/ <strong>${escapeHtml(cp?cp.name:"Other")}</strong> (1 slot)</span></div>`):"";sp.visibleVariants.forEach((v,idx)=>{const ri=sp.variants.findIndex(o=>o.name===v.name),fv=findFriendVariant(sp.id,v.name),rowBlocked=blocked&&!isCaught(v),rankLabel=v.ranks.length?escapeHtml(v.ranks.join(", ")):"Missing",sparkLabel=v.sparklings.length?escapeHtml(v.sparklings.join(", ")):"Normal";rowsHtml+=`<tr class="variant-row ${idx===0?"species-start":""}">`;if(idx===0){rowsHtml+=`<td class="species-cell" rowspan="${sp.visibleVariants.length}"><div class="dex-num">${escapeHtml(sp.dex)}</div><div class="species-title">${escapeHtml(sp.name)}</div><div class="meta-pills"><span class="pill pill-region">${escapeHtml(sp.region)}</span><span class="el-badge el-${escapeHtml(primaryEl)}">${escapeHtml(sp.element)}</span>${sp.role?`<span class="pill pill-role">${escapeHtml(sp.role)}</span>`:""}<span class="pill">${escapeHtml(sp.stage)}</span></div>${exHtml}</td>`}rowsHtml+=`<td><span class="variant-badge">${escapeHtml(v.name)} ${v.element?`<span class="variant-el">${escapeHtml(v.element)}</span>`:""}</span>${friendSpeciesList?`<div style="margin-top:4px;">${getComparisonBadge(v,fv)}</div>`:""}</td><td>${rowBlocked?`<span class="badge-counterpart">🌓 Unchosen</span>`:`<div class="qty-wrap"><button class="qty-btn host-only-btn" ${dis} onclick="adjustQty('${sp.id}',${ri},-1)">−</button><input class="qty-inp host-only-btn" type="number" min="0" value="${v.qty}" ${dis} onchange="setQty('${sp.id}',${ri},this.value)"/><button class="qty-btn host-only-btn" ${dis} onclick="adjustQty('${sp.id}',${ri},1)">+</button></div>`}</td><td>${rowBlocked?`<span class="badge-counterpart">—</span>`:`<button class="picker-trigger ${rankButtonClass(v)} host-only-btn" ${dis} onclick="openRankModal('${sp.id}',${ri})">${rankLabel}</button>`}</td><td><button class="picker-trigger ${v.sparklings.length?"active-gold":""} host-only-btn" ${dis} onclick="openSparklingModal('${sp.id}',${ri})">✨ ${sparkLabel}</button></td><td><button class="umbral-toggle ${v.umbral?"active":""} host-only-btn" ${dis} onclick="toggleUmbral('${sp.id}',${ri})">🌑 ${v.umbral?"Umbral":"Standard"}</button></td></tr>`})});container.innerHTML=`<div class="sheet-wrap"><table><thead><tr><th>Aniimo</th><th>Variant Form</th><th>Qty</th><th>Innate Potential Ranks</th><th>Sparkling Switch Forms</th><th>Umbral Coat</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`}
+function adjustQty(sid,vi,delta){if(!requireHost("change quantities"))return;const sp=speciesList.find(s=>s.id===sid);if(!sp)return;const v=sp.variants[vi];v.qty=Math.max(0,(v.qty||0)+delta);if(v.qty>0&&sp.exclusiveWith)clearOtherExclusive(sp);saveState();render();applyRoleUI()}
+function setQty(sid,vi,val){if(!requireHost("change quantities"))return;const sp=speciesList.find(s=>s.id===sid);if(!sp)return;const v=sp.variants[vi];v.qty=Math.max(0,Math.floor(Number(val)||0));if(v.qty>0&&sp.exclusiveWith)clearOtherExclusive(sp);saveState();render();applyRoleUI()}
+function toggleUmbral(sid,vi){if(!requireHost("change Umbral coat"))return;const sp=speciesList.find(s=>s.id===sid);if(!sp)return;const v=sp.variants[vi];v.umbral=!v.umbral;if(v.umbral){if(!v.ranks.includes("Perfect"))v.ranks.push("Perfect");if(v.qty===0)v.qty=1;if(sp.exclusiveWith)clearOtherExclusive(sp);showToast("🌑 Umbral Coat enabled — added Perfect!")}saveState();render();applyRoleUI()}
+function openRankModal(sid,vi){if(!requireHost("change ranks"))return;const sp=speciesList.find(s=>s.id===sid);if(!sp)return;activeTarget={sid,vi};document.getElementById("rankModalTitle").textContent=`${sp.name} (${sp.variants[vi].name}) — Potential Ranks`;renderRankGrid();document.getElementById("rankModal").classList.add("open")}
+function renderRankGrid(){if(!activeTarget)return;const sp=speciesList.find(s=>s.id===activeTarget.sid),v=sp.variants[activeTarget.vi];const clsMap={"Common":"sel-emerald","Good":"sel-sapphire","Elite":"sel-amethyst","Elite ✨":"sel-topaz-shift","Perfect":"selected-perfect"};const nameColorMap={"Common":"#6ee7b7","Good":"#93c5fd","Elite":"#e9d5ff","Elite ✨":"#fde68a","Perfect":"#fef08a"};document.getElementById("rankGrid").innerHTML=RANK_OPTIONS.map(opt=>{const sel=v.ranks.includes(opt.id);return`<button class="style-option ${sel?(clsMap[opt.id]||"selected"):""}" onclick="toggleRankOption('${opt.id}')"><div class="style-swatch" style="background:${opt.swatch};"></div><div class="style-name" style="color:${nameColorMap[opt.id]||"#fff"};">${opt.label}</div><div class="style-desc">${opt.desc}</div></button>`}).join("")}
+function toggleRankOption(rankId){if(!requireHost("change ranks")||!activeTarget)return;const sp=speciesList.find(s=>s.id===activeTarget.sid),v=sp.variants[activeTarget.vi],idx=v.ranks.indexOf(rankId);if(idx>=0)v.ranks.splice(idx,1);else{v.ranks.push(rankId);v.ranks.sort((a,b)=>RANK_ORDER.indexOf(a)-RANK_ORDER.indexOf(b));if(v.qty===0)v.qty=1;if(sp.exclusiveWith)clearOtherExclusive(sp)}saveState();renderRankGrid();render();applyRoleUI()}
+function clearRanks(){if(!requireHost("change ranks")||!activeTarget)return;const sp=speciesList.find(s=>s.id===activeTarget.sid);sp.variants[activeTarget.vi].ranks=[];saveState();renderRankGrid();render();applyRoleUI()}
+function openSparklingModal(sid,vi){if(!requireHost("change Sparkling styles"))return;const sp=speciesList.find(s=>s.id===sid);if(!sp)return;activeTarget={sid,vi};document.getElementById("sparklingModalTitle").textContent=`✨ ${sp.name} (${sp.variants[vi].name}) — Sparkling Forms`;renderSparklingGrid();document.getElementById("sparklingModal").classList.add("open")}
+function renderSparklingGrid(){if(!activeTarget)return;const sp=speciesList.find(s=>s.id===activeTarget.sid),v=sp.variants[activeTarget.vi];document.getElementById("sparklingGrid").innerHTML=SPARKLING_STYLES.map(st=>`<button class="style-option ${v.sparklings.includes(st.id)?"selected":""}" onclick="toggleSparklingOption('${st.id}')"><div class="style-swatch" style="background:${st.swatch};"></div><div class="style-name">${st.label}</div><div class="style-desc">${st.desc}</div></button>`).join("")}
+function toggleSparklingOption(styleId){if(!requireHost("change Sparkling styles")||!activeTarget)return;const sp=speciesList.find(s=>s.id===activeTarget.sid),v=sp.variants[activeTarget.vi],idx=v.sparklings.indexOf(styleId);if(idx>=0)v.sparklings.splice(idx,1);else{v.sparklings.push(styleId);if(v.qty===0)v.qty=1;if(sp.exclusiveWith)clearOtherExclusive(sp)}saveState();renderSparklingGrid();render();applyRoleUI()}
+function clearSparklings(){if(!requireHost("change Sparkling styles")||!activeTarget)return;const sp=speciesList.find(s=>s.id===activeTarget.sid);sp.variants[activeTarget.vi].sparklings=[];saveState();renderSparklingGrid();render();applyRoleUI()}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.qty||0,v.ranks,v.sparklings,v.umbral?1:0,v.element||""])}))))))}
+function decodeSharePayload(code){try{let raw=code.trim();if(raw.includes("#view="))raw=raw.split("#view=")[1];else if(raw.includes("#dex="))raw=raw.split("#dex=")[1];else if(raw.includes("&dex="))raw=raw.split("&dex=")[1];return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>Array.isArray(a[2])?{name:a[0],qty:a[1]||0,ranks:a[2],sparklings:a[3]||[],umbral:Boolean(a[4]),...(a[5]?{element:a[5]}:{})}:{name:a[0],rank:["Missing",...RANK_ORDER][a[1]]||"Missing",sparkling:a[2]||"Normal",umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{})})}))}catch(e){return null}}
+function buildDiscordShareMessage(code,viewUrl){const s=getCollectionSummary();return `**Aniilog Progress Update** (${s.caughtVariants}/${s.totalVariants} forms • ${s.pct}% | ${s.totalOwned} total owned)
+Elite ✨: **${s.eliteStarCount}** | Perfect: **${s.perfectCount}** | ✨ Sparkling: **${s.sparklingCount}** | 🌑 Umbral: **${s.umbralCount}**
+View Link: ${viewUrl}
+Snapshot Code: \`${code}\``}
+function openShareModal(){const code=encodeSharePayload(speciesList),base=window.location.href.split("#")[0],viewUrl=`${base}#view=${code}`;document.getElementById("hostUrlInput").value=`${base}#host=${hostSecret}&dex=${code}`;document.getElementById("viewUrlInput").value=viewUrl;document.getElementById("discordPostText").value=buildDiscordShareMessage(code,viewUrl);document.getElementById("shareModal").classList.add("open");applyRoleUI()}
+function shareToDiscord(){const code=encodeSharePayload(speciesList),viewUrl=`${window.location.href.split("#")[0]}#view=${code}`;navigator.clipboard.writeText(buildDiscordShareMessage(code,viewUrl)).then(()=>showToast("💬 Discord share post copied!")).catch(()=>openShareModal())}
+function copyText(id){const el=document.getElementById(id);el.select();navigator.clipboard.writeText(el.value);showToast("Copied to clipboard!")}
+function loadFriendFromInput(){const p=decodeSharePayload(document.getElementById("friendPasteInput").value);if(!p){showToast("Invalid share link or code.");return}friendSpeciesList=syncMeta(sortByDexNumber(p));document.getElementById("friendBanner").classList.add("active");document.getElementById("optFriendDiff").style.display="block";closeModal("shareModal");render();applyRoleUI();showToast("Loaded list for comparison!")}
+function approvePastedProposalDirect(){if(!requireHost("approve changes"))return;const p=decodeSharePayload(document.getElementById("friendPasteInput").value);if(!p){showToast("Invalid share link or code.");return}speciesList=syncMeta(sortByDexNumber(p));saveState();exitFriendCompare();closeModal("shareModal");render();applyRoleUI();showToast("✓ Approved and applied!")}
+function exitFriendCompare(){friendSpeciesList=null;document.getElementById("friendBanner").classList.remove("active");document.getElementById("optFriendDiff").style.display="none";if(document.getElementById("filterSpecial").value==="FRIEND_DIFF")document.getElementById("filterSpecial").value="ALL";render();applyRoleUI()}
+function importFriendAsMine(){if(!requireHost("apply changes")||!friendSpeciesList)return;speciesList=syncMeta(sortByDexNumber(JSON.parse(JSON.stringify(friendSpeciesList))));saveState();exitFriendCompare();showToast("✓ Applied to your Aniilog!")}
+function exportCSV(){const lines=[["WikiNo","Region","Species","Element","Role","Stage","Variant","VariantElement","Qty","Ranks","SparklingStyles","UmbralCoat"].join(",")];sortByDexNumber([...speciesList]).forEach(sp=>sp.variants.forEach(v=>lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.element||sp.element}"`,v.qty||0,`"${v.ranks.length?v.ranks.join(" | "):"Missing"}"`,`"${v.sparklings.length?v.sparklings.join(" | "):"Normal"}"`,v.umbral?"Yes":"No"].join(","))));const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"}));a.download="aniilog_export.csv";a.click();showToast("Exported CSV!")}
+function escapeHtml(str){return String(str??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+init();
+</script>
+</body>
+</html>
