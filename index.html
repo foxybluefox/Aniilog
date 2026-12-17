@@ -322,9 +322,18 @@ function buildFreshData() {
 }
 
 function syncMeta(list) {
-  const map = new Map(BLANCO_ROSTER.map(r => [r[0], r[8] || null]));
+  const map = new Map(BLANCO_ROSTER.map(r => [r[0], r]));
   list.forEach(sp => {
-    const ex = map.get(sp.id); if (ex) sp.exclusiveWith = ex;
+    const row = map.get(sp.id);
+    if (row) {
+      sp.dex = row[1];
+      sp.region = row[2];
+      sp.name = row[3];
+      sp.element = row[4];
+      sp.role = row[5];
+      sp.stage = row[6];
+      if (row[8]) sp.exclusiveWith = row[8];
+    }
     sp.variants = sp.variants.map(normalizeVariant);
   });
   return list;
