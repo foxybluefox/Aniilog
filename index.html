@@ -1068,8 +1068,8 @@ function render(){
       const mapBtn=mapped?"":`<button type="button" class="picker-trigger host-only-btn" ${dis} onclick="event.stopPropagation();openAbilityModal('${sp.id}',${ri})">+ Map</button>`;
       const regPill=`<span class="pill-var-region ${regionTagClass(vReg)}">${escapeHtml(vReg)}</span>`;
       const countVal=v.easyOrDupe?Math.max(1,Number(v.dupeCount)||1):0;
-      const sparkVal=v.easyOrDupe?Math.max(0,Math.min(countVal,Number(v.sparklingCount)||0)):0;
-      const sparkRoman=sparkVal>0?`✨ ${toRoman(sparkVal)}`:"✨ 0";
+      const sparkMarks=Array.isArray(v.sparklingMarks)?v.sparklingMarks:[];
+      const sparkRoman=sparkMarks.length?`✨ ${escapeHtml(sparkMarks.join(", "))}`:"✨ 0/12";
       const umbralVal=v.umbral?Math.max(1,Number(v.umbralCount)||1):0;
       const tierBadge=isPris?(isEvPris
         ?`<span class="pill pill-tier3" title="Event Prismana excluded from auto-assign">Event Prismana</span>`
@@ -1080,7 +1080,7 @@ function render(){
                 <span>#</span>
                 <input type="number" min="1" max="999" class="host-only-btn" ${dis} value="${countVal}" onchange="setDupeCount('${sp.id}',${ri},this.value)"/>
               </label>
-              <button type="button" class="sparkle-toggle ${sparkVal>0?"active":""} host-only-btn" ${dis} onclick="cycleSparklingCount('${sp.id}',${ri})" title="Click to cycle how many are Sparkling (up to your dupe count)">${sparkRoman}</button>
+              <button type="button" class="sparkle-toggle ${sparkMarks.length?"active":""} host-only-btn" ${dis} onclick="openSparklingModal('${sp.id}',${ri})" title="Click to cycle how many are Sparkling (up to your dupe count)">${sparkRoman}</button>
             `:""}
           </div>`):"";
       const umbralCell=blocked?`—`:`<div class="umbral-wrap" onclick="event.stopPropagation()">
@@ -1154,18 +1154,49 @@ function setDupeCount(sid,vi,raw){
   v.sparkling=v.sparklingCount>0;
   saveState();render();applyRoleUI();
 }
-function cycleSparklingCount(sid,vi){
-  if(!requireHost("toggle sparkling"))return;
+function openSparklingModal(sid,vi){
+  if(!requireHost("edit sparkling"))return;
   const sp=speciesList.find(s=>s.id===sid);if(!sp||isExclusiveLockedOut(sp))return;
-  const v=sp.variants[vi];
-  const maxCount=Math.max(1,Math.floor(Number(v.dupeCount)||1));
+  const v=sp.variants[vi];if(!v)return;
   v.easyOrDupe=true;
-  v.dupeCount=maxCount;
-  const cur=Math.max(0,Math.min(maxCount,Math.floor(Number(v.sparklingCount)||0)));
-  const next=cur>=maxCount?0:cur+1;
-  v.sparklingCount=next;
-  v.sparkling=next>0;
-  saveState();render();applyRoleUI();
+  if(!Number(v.dupeCount)||Number(v.dupeCount)<1)v.dupeCount=1;
+  activeTarget={sid,vi};
+  document.getElementById("sparklingModalTitle").textContent=`${sp.name} (${v.name}) — Sparkling`;
+  renderSparklingGrid();
+  document.getElementById("sparklingModal").classList.add("open");
+}
+function renderSparklingGrid(){
+  if(!activeTarget)return;
+  const v=speciesList.find(s=>s.id===activeTarget.sid).variants[activeTarget.vi];
+  const marks=Array.isArray(v.sparklingMarks)?v.sparklingMarks:[];
+  const cap=Math.max(1,Number(v.dupeCount)||1);
+  document.getElementById("sparklingModalHint").textContent=`Selected ${marks.length} / ${cap} (Roman I–X, Dazzling, Shadow).`;
+  document.getElementById("sparklingGrid").innerHTML=SPARKLING_OPTIONS.map(opt=>{
+    const active=marks.includes(opt);
+    return `<button type="button" class="style-option ${active?"selected-perfect active-rank":""}" onclick="toggleSparklingMark('${opt}')"><div class="style-name">✨ ${escapeHtml(opt)}</div><div class="style-desc">${opt==="Dazzling"||opt==="Shadow"?"Special form":"Roman tier"}</div></button>`;
+  }).join("");
+}
+function toggleSparklingMark(opt){
+  if(!requireHost("edit sparkling")||!activeTarget)return;
+  const v=speciesList.find(s=>s.id===activeTarget.sid).variants[activeTarget.vi];
+  const cap=Math.max(1,Number(v.dupeCount)||1);
+  const marks=Array.isArray(v.sparklingMarks)?[...v.sparklingMarks]:[];
+  const idx=marks.indexOf(opt);
+  if(idx>=0)marks.splice(idx,1);
+  else{
+    if(marks.length>=cap){showToast(`Increase # dupe count above ${cap} to add more.`);return;}
+    marks.push(opt);
+  }
+  v.sparklingMarks=SPARKLING_OPTIONS.filter(o=>marks.includes(o));
+  v.sparklingCount=v.sparklingMarks.length;
+  v.sparkling=v.sparklingMarks.length>0;
+  saveState();renderSparklingGrid();render();applyRoleUI();
+}
+function clearSparklingMarks(){
+  if(!requireHost("edit sparkling")||!activeTarget)return;
+  const v=speciesList.find(s=>s.id===activeTarget.sid).variants[activeTarget.vi];
+  v.sparklingMarks=[];v.sparklingCount=0;v.sparkling=false;
+  saveState();renderSparklingGrid();render();applyRoleUI();
 }
 function toggleUmbral(sid,vi){
   if(!requireHost("change Umbral coat"))return;
