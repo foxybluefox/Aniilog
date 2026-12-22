@@ -792,13 +792,14 @@ function normalizeVariant(v,fallbackRegion="Breezy Plains"){
   const easyOrDupe=Boolean(v.easyOrDupe);
   const rawCount=Math.floor(Number(v.dupeCount));
   const dupeCount=easyOrDupe?(Number.isFinite(rawCount)&&rawCount>0?rawCount:1):0;
-  const rawSpark=Math.floor(Number(v.sparklingCount ?? (v.sparkling?1:0)));
-  const sparklingCount=easyOrDupe?Math.max(0,Math.min(dupeCount,Number.isFinite(rawSpark)?rawSpark:0)):0;
-  const sparkling=sparklingCount>0;
+  const rawMarks = Array.isArray(v.sparklingMarks) ? v.sparklingMarks.filter(o => SPARKLING_OPTIONS.includes(o)) : [];
+  const sparklingMarks = easyOrDupe ? SPARKLING_OPTIONS.filter(o => rawMarks.includes(o)).slice(0, dupeCount) : [];
+  const sparklingCount = sparklingMarks.length;
+  const sparkling = sparklingCount > 0;
   const eventPrismana=Boolean(v.eventPrismana);
   const region=String(v.region||fallbackRegion);
   const caught=Boolean(v.caught)||ranks.length>0||umbral||Object.keys(abilities).length>0||(Number(v.qty)||0)>0;
-  return { name:v.name, region, ...(v.element?{element:mapRockToEarth(v.element)}:{}), caught, ranks, umbral, umbralCount, abilities, easyOrDupe, dupeCount, sparklingCount, sparkling, ...(eventPrismana?{eventPrismana:true}:{}) };
+  return { name:v.name, region, ...(v.element?{element:mapRockToEarth(v.element)}:{}), caught, ranks, umbral, umbralCount, abilities, easyOrDupe, dupeCount, sparklingMarks, sparklingCount, sparkling, ...(eventPrismana?{eventPrismana:true}:{}) };
 }
 function mergeVariantProgress(base,extra){
   if(!extra)return base;
