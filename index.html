@@ -448,7 +448,9 @@
 <div class="modal-backdrop" id="exclusiveModal"><div class="modal"><div class="modal-header"><h2>🌓 Choose Your Exclusive</h2></div><p style="font-size:.83rem;color:var(--text-muted);margin-bottom:10px;">Pick either <strong>Lunara</strong> or <strong>Helion</strong> for your collection. Your choice is <strong>locked until you click Reset</strong>.</p><div class="exclusive-grid"><div class="exclusive-card" onclick="chooseExclusive('sp-99996')"><h3>Lunara ✨</h3><p>NO.99996 • Whisperwake Isles • Support</p><button type="button" class="btn btn-save">Choose Lunara</button></div><div class="exclusive-card" onclick="chooseExclusive('sp-99998')"><h3>Helion ✨</h3><p>NO.99998 • Breezy Plains • DPS</p><button type="button" class="btn btn-gold">Choose Helion</button></div></div></div></div>
 
 <div class="modal-backdrop" id="rankModal"><div class="modal"><div class="modal-header"><h2 id="rankModalTitle">Innate Potential Ranks</h2><button class="close-btn" onclick="closeModal('rankModal')">&times;</button></div><p style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px;">Check every rank you have discovered/logged for this variant.</p><div class="multi-grid" id="rankGrid"></div><div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="clearRanks()">Clear Ranks</button><button class="btn btn-save" onclick="closeModal('rankModal')">Done</button></div></div></div>
+
 <div class="modal-backdrop" id="sparklingModal"><div class="modal"><div class="modal-header"><h2 id="sparklingModalTitle">Sparkling Types</h2><button class="close-btn" onclick="closeModal('sparklingModal')">&times;</button></div><p id="sparklingModalHint" style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px;">Select up to your dupe count.</p><div class="multi-grid" id="sparklingGrid"></div><div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="clearSparklingMarks()">Clear Sparkling</button><button class="btn btn-save" onclick="closeModal('sparklingModal')">Done</button></div></div></div>
+
 <div class="modal-backdrop" id="abilityModal"><div class="modal"><div class="modal-header"><h2 id="abilityModalTitle">Variant Abilities (Lvl 1–4)</h2><button class="close-btn" onclick="closeModal('abilityModal')">&times;</button></div><p style="font-size:.8rem;color:var(--text-muted);margin-bottom:6px;">Select the ability level (<strong>1–4</strong>) for each category this variant has. Click an active level again to clear it.</p><div class="ab-grid" id="abilityGrid"></div><div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="clearAbilities()">Clear All</button><button class="btn btn-save" onclick="closeModal('abilityModal')">Done</button></div></div></div>
 
 <div class="modal-backdrop" id="bulkModal"><div class="modal"><div class="modal-header"><h2>📋 Paste Abilities (Bulk Import)</h2><button class="close-btn" onclick="closeModal('bulkModal')">&times;</button></div><p style="font-size:.8rem;color:var(--text-muted);margin-bottom:8px;">One variant per line. Example:</p><pre style="background:rgba(8,14,32,.8);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.75rem;color:#fde68a;margin-bottom:10px;overflow-x:auto;">Emberpup (Basic): Fire 1, Hauling 1
@@ -618,8 +620,8 @@ const BLANCO_ROSTER = [
 ["bp-044","NO.044","Breezy Plains","Glynsera","Dark","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
 ["bp-045","NO.045","Breezy Plains","Bolty","Lightning","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
 ["bp-046","NO.046","Breezy Plains","Blazen","Fire","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
-["bp-047","NO.047","Breezy Plains","Squarrel","Fire","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Valley",r:"Whisperwake Isles"}]],
-["bp-048","NO.048","Breezy Plains","Squashel","Fire","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Valley",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
+["bp-047","NO.047","Breezy Plains","Squarrel","Fire","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Valley",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"}]],
+["bp-048","NO.048","Breezy Plains","Squashel","Fire","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Valley",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
 ["bp-049","NO.049","Breezy Plains","Susuta","Dark","Support","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"}]],
 ["bp-050","NO.050","Breezy Plains","Popota","Dark","Support","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"}]],
 ["bp-051","NO.051","Breezy Plains","Piopiota","Dark","Support","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"}]],
@@ -658,19 +660,19 @@ const BLANCO_ROSTER = [
 ["wi-084","NO.084","Whisperwake Isles","Coraliz","Water","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Grotto",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"}]],
 ["wi-085","NO.085","Whisperwake Isles","Hypnowl","Dark","Support","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
 ["wi-086","NO.086","Whisperwake Isles","Mesmerowl","Dark","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
-["wi-087","NO.087","Whisperwake Isles","Dewlop","Water","Heal","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Waterfall",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"}]],
-["wi-088","NO.088","Whisperwake Isles","Dewple","Water","Heal","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Waterfall",r:"Whisperwake Isles"}]],
+["wi-087","NO.087","Whisperwake Isles","Dewlop","Water","Heal","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Waterfall",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"},{n:"Snowfield",r:"Whisperwake Isles"}]],
+["wi-088","NO.088","Whisperwake Isles","Dewple","Water","Heal","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Waterfall",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"},{n:"Snowfield",r:"Whisperwake Isles"}]],
 ["wi-089","NO.089","Whisperwake Isles","Coinwisp","Light","Support","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coraldune",r:"Whisperwake Isles"},{n:"Snowfield",r:"Whisperwake Isles"}]],
-["wi-090","NO.090","Whisperwake Isles","Pouchwisp","Dark","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["wi-090","NO.090","Whisperwake Isles","Pouchwisp","Dark","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coraldune",r:"Whisperwake Isles"},{n:"Snowfield",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
 ["wi-091","NO.091","Whisperwake Isles","Bubbeep","Water","Heal","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
 ["wi-092","NO.092","Whisperwake Isles","Glameep","Light","Heal","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
 ["wi-093","NO.093","Whisperwake Isles","Popapus","Water","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"}]],
 ["wi-094","NO.094","Whisperwake Isles","Gachapus","Water","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
-["wi-095","NO.095","Whisperwake Isles","Sugarfish","Water","Heal","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Mountain",r:"Whisperwake Isles"}]],
-["wi-096","NO.096","Whisperwake Isles","Sugarslime","Water","Heal","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Mountain",r:"Whisperwake Isles"}]],
+["wi-095","NO.095","Whisperwake Isles","Sugarfish","Water","Heal","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Mountain",r:"Whisperwake Isles"},{n:"Springwater",r:"Whisperwake Isles"}]],
+["wi-096","NO.096","Whisperwake Isles","Sugarslime","Water","Heal","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Mountain",r:"Whisperwake Isles"},{n:"Springwater",r:"Whisperwake Isles"}]],
 ["wi-097","NO.097","Whisperwake Isles","Sugartini","Water","Heal","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
 ["wi-098","NO.098","Whisperwake Isles","Lilipole","Grass","REGEN","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
-["wi-099","NO.099","Whisperwake Isles","Scrubbit","Grass","REGEN","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"}]],
+["wi-099","NO.099","Whisperwake Isles","Scrubbit","Grass","REGEN","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
 ["wi-100","NO.100","Whisperwake Isles","Salabask","Fire","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
 ["wi-101","NO.101","Whisperwake Isles","Crocobask","Fire","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
 ["wi-102","NO.102","Whisperwake Isles","Puffby","Water","Support","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Valley",r:"Whisperwake Isles"},{n:"Springwater",r:"Whisperwake Isles"}]],
@@ -678,25 +680,25 @@ const BLANCO_ROSTER = [
 ["wi-104","NO.104","Whisperwake Isles","Royalby","Water","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
 ["wi-105","NO.105","Whisperwake Isles","Saws","Water","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
 ["wi-106","NO.106","Whisperwake Isles","Whirlbite","Water","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
-["wi-107","NO.107","Whisperwake Isles","Prawnch","Water","BREAK","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
-["wi-108","NO.108","Whisperwake Isles","Jabster","Water","BREAK","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"}]],
+["wi-107","NO.107","Whisperwake Isles","Prawnch","Water","BREAK","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Reefspire",r:"Whisperwake Isles"}]],
+["wi-108","NO.108","Whisperwake Isles","Jabster","Water","BREAK","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Reefspire",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"}]],
 ["wi-109","NO.109","Whisperwake Isles","Jeglid","Lightning","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"}]],
 ["wi-110","NO.110","Whisperwake Isles","Jeburst","Lightning","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
 ["wi-111","NO.111","Whisperwake Isles","Ekrim","Dark","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
-["wi-112","NO.112","Whisperwake Isles","Malangel","Light","Support","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
-["wi-113","NO.113","Whisperwake Isles","Malevsera","Dark","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-112","NO.112","Whisperwake Isles","Malangel","Light","Support","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Seacliff",r:"Whisperwake Isles"}]],
+["wi-113","NO.113","Whisperwake Isles","Malevsera","Dark","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Seacliff",r:"Whisperwake Isles"}]],
 ["wi-114","NO.114","Whisperwake Isles","Cheekie","Wind","Support","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"}]],
-["wi-115","NO.115","Whisperwake Isles","Wavwal","Water","Support","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"}]],
-["wi-116","NO.116","Whisperwake Isles","Tempecho","Wind","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
-["wi-117","NO.117","Whisperwake Isles","Tempelody","Wind","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-115","NO.115","Whisperwake Isles","Wavwal","Water","Support","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
+["wi-116","NO.116","Whisperwake Isles","Tempecho","Wind","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coraldune",r:"Whisperwake Isles"}]],
+["wi-117","NO.117","Whisperwake Isles","Tempelody","Wind","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coraldune",r:"Whisperwake Isles"}]],
 ["wi-118","NO.118","Whisperwake Isles","Jarley","Earth","BREAK","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Snowfield",r:"Whisperwake Isles"}]],
-["wi-119","NO.119","Whisperwake Isles","Jargoyle","Earth","BREAK","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
-["wi-120","NO.120","Whisperwake Isles","Jartillary","Fire","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-119","NO.119","Whisperwake Isles","Jargoyle","Earth","BREAK","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Snowfield",r:"Whisperwake Isles"}]],
+["wi-120","NO.120","Whisperwake Isles","Jartillary","Fire","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
 ["wi-121","NO.121","Whisperwake Isles","Stroop","Water","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
-["wi-122","NO.122","Whisperwake Isles","Streap","Water","DPS","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-122","NO.122","Whisperwake Isles","Streap","Water","DPS","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
 ["wi-123","NO.123","Whisperwake Isles","Stromp","Water","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
 ["wi-124","NO.124","Whisperwake Isles","Tressix","Dark","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coraldune",r:"Whisperwake Isles"},{n:"Nighttime",r:"Whisperwake Isles"}]],
-["wi-125","NO.125","Whisperwake Isles","Stashix","Dark","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Nighttime",r:"Whisperwake Isles"}]],
+["wi-125","NO.125","Whisperwake Isles","Stashix","Dark","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coraldune",r:"Whisperwake Isles"},{n:"Nighttime",r:"Whisperwake Isles"}]],
 ["s1-irisalis","NO.10001","S1 Keepsake","Irisalis","Grass","Heal","Nova Stage",[{n:"Prismana",r:"S1 Keepsake",ev:true}]],
 ["s1-dazmand","NO.10002","S1 Keepsake","Dazmand","Light","Support","Lumin Stage",[{n:"Basic",r:"S1 Keepsake"}]],
 ["s1-fulmintis","NO.10003","S1 Keepsake","Fulmintis","Lightning","DPS","Nova Stage",[{n:"Basic",r:"S1 Keepsake"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
@@ -726,15 +728,6 @@ function safeGet(k,fb){try{return window.localStorage.getItem(k)}catch(e){return
 function safeSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){if(k===STORAGE_KEY)memFallback=v;else if(k===HOME_STORAGE_KEY)memHome=v;else if(k===THEME_STORAGE_KEY)memTheme=v;else if(k===HOST_KEY_STORAGE)memHostKey=v;else if(k===EXCLUSIVE_CHOICE_KEY)memExclusive=v}}
 function escapeHtml(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function mapRockToEarth(el){return String(el||"").replace(/\bRock\b/g,"Earth")}
-
-function toRoman(n){
-  const num=Math.floor(Number(n)||0);
-  if(num<=0)return "";
-  const map=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
-  let rem=num,out="";
-  for(const [val,sym] of map){while(rem>=val){out+=sym;rem-=val;}}
-  return out;
-}
 
 function getDexDigits(dex){const m=String(dex||"").match(/(\d+)/);return m?m[1]:"000"}
 function getPortraitCode(sp,vi){return `${getDexDigits(sp.dex)}.${vi+1}`}
@@ -792,10 +785,10 @@ function normalizeVariant(v,fallbackRegion="Breezy Plains"){
   const easyOrDupe=Boolean(v.easyOrDupe);
   const rawCount=Math.floor(Number(v.dupeCount));
   const dupeCount=easyOrDupe?(Number.isFinite(rawCount)&&rawCount>0?rawCount:1):0;
-  const rawMarks = Array.isArray(v.sparklingMarks) ? v.sparklingMarks.filter(o => SPARKLING_OPTIONS.includes(o)) : [];
-  const sparklingMarks = easyOrDupe ? SPARKLING_OPTIONS.filter(o => rawMarks.includes(o)).slice(0, dupeCount) : [];
-  const sparklingCount = sparklingMarks.length;
-  const sparkling = sparklingCount > 0;
+  const rawMarks=Array.isArray(v.sparklingMarks)?v.sparklingMarks.filter(o=>SPARKLING_OPTIONS.includes(o)):[];
+  const sparklingMarks=easyOrDupe?SPARKLING_OPTIONS.filter(o=>rawMarks.includes(o)).slice(0,dupeCount):[];
+  const sparklingCount=sparklingMarks.length;
+  const sparkling=sparklingCount>0;
   const eventPrismana=Boolean(v.eventPrismana);
   const region=String(v.region||fallbackRegion);
   const caught=Boolean(v.caught)||ranks.length>0||umbral||Object.keys(abilities).length>0||(Number(v.qty)||0)>0;
@@ -807,7 +800,9 @@ function mergeVariantProgress(base,extra){
   const abilities={...normalizeAbilities(extra.abilities),...normalizeAbilities(base.abilities)};
   const easyOrDupe=Boolean(base.easyOrDupe||extra.easyOrDupe);
   const dupeCount=easyOrDupe?Math.max(1,Number(base.dupeCount||0),Number(extra.dupeCount||0)):0;
-  const sparklingCount=easyOrDupe?Math.min(dupeCount,Math.max(Number(base.sparklingCount||0),Number(extra.sparklingCount||0))):0;
+  const mergedMarks=SPARKLING_OPTIONS.filter(o=>(base.sparklingMarks||[]).includes(o)||(extra.sparklingMarks||[]).includes(o));
+  const sparklingMarks=easyOrDupe?mergedMarks.slice(0,dupeCount):[];
+  const sparklingCount=sparklingMarks.length;
   const umbral=Boolean(base.umbral||extra.umbral);
   const umbralCount=umbral?Math.max(1,Number(base.umbralCount||0),Number(extra.umbralCount||0)):0;
   return {
@@ -819,6 +814,7 @@ function mergeVariantProgress(base,extra){
     abilities,
     easyOrDupe,
     dupeCount,
+    sparklingMarks,
     sparklingCount,
     sparkling:sparklingCount>0,
     eventPrismana:Boolean(base.eventPrismana||extra.eventPrismana)
@@ -841,7 +837,7 @@ function sortByDexNumber(list){
 function buildFreshData(){
   return sortByDexNumber(BLANCO_ROSTER.map(r=>({
     id:r[0],dex:r[1],region:r[2],name:r[3],element:r[4],role:r[5],stage:r[6],exclusiveWith:r[8]||null,
-    variants:r[7].map(v=>({name:v.n,region:v.r||r[2],...(v.e?{element:v.e}:{}),caught:false,ranks:[],umbral:false,umbralCount:0,abilities:{},easyOrDupe:false,dupeCount:0,sparklingCount:0,sparkling:false,...(v.ev?{eventPrismana:true}:{})}))
+    variants:r[7].map(v=>({name:v.n,region:v.r||r[2],...(v.e?{element:v.e}:{}),caught:false,ranks:[],umbral:false,umbralCount:0,abilities:{},easyOrDupe:false,dupeCount:0,sparklingMarks:[],sparklingCount:0,sparkling:false,...(v.ev?{eventPrismana:true}:{})}))
   })));
 }
 function syncMeta(list){
@@ -867,7 +863,7 @@ function syncMeta(list){
       const vName=rv.n,vRegion=rv.r||row[2],vEl=rv.e?mapRockToEarth(rv.e):undefined,isEv=Boolean(rv.ev);
       let prev=existingList.find(x=>x.name===vName&&x.region===vRegion)||existingList.find(x=>x.name===vName);
       if(prev) prev=vEl?{...prev,element:vEl}:prev;
-      else prev={name:vName,region:vRegion,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,umbralCount:0,abilities:{},easyOrDupe:false,dupeCount:0,sparklingCount:0,sparkling:false};
+      else prev={name:vName,region:vRegion,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,umbralCount:0,abilities:{},easyOrDupe:false,dupeCount:0,sparklingMarks:[],sparklingCount:0,sparkling:false};
       prev.region=vRegion;
       if(isEv)prev.eventPrismana=true;
       const extraMatch=extraList.find(x=>x.name===vName&&x.region===vRegion)||extraList.find(x=>x.name===vName);
@@ -931,7 +927,7 @@ function getCounterpart(sp){return sp.exclusiveWith?speciesList.find(s=>s.id===s
 function isExclusiveLockedOut(sp){return Boolean(sp.exclusiveWith&&lockedExclusive&&sp.id!==lockedExclusive)}
 function setLockedExclusive(id){lockedExclusive=id;memExclusive=id;safeSet(EXCLUSIVE_CHOICE_KEY,id)}
 function openExclusiveModal(){document.getElementById("exclusiveModal").classList.add("open")}
-function clearVariant(v){v.caught=false;v.ranks=[];v.umbral=false;v.umbralCount=0;v.abilities={};v.easyOrDupe=false;v.dupeCount=0;v.sparklingCount=0;v.sparkling=false}
+function clearVariant(v){v.caught=false;v.ranks=[];v.umbral=false;v.umbralCount=0;v.abilities={};v.easyOrDupe=false;v.dupeCount=0;v.sparklingMarks=[];v.sparklingCount=0;v.sparkling=false}
 function chooseExclusive(id){
   if(!requireHost("choose Lunara or Helion"))return;
   const chosen=speciesList.find(s=>s.id===id);if(!chosen)return;
@@ -1012,7 +1008,8 @@ function getFilteredSpecies(){
       }
       if(q){
         const abTxt=abKeys.map(k=>`${k} ${v.abilities[k]}`).join(" ");
-        const hay=`${sp.dex} ${sp.name} ${sp.region} ${vReg} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${abTxt} ${v.umbral?"umbral":""} ${(Number(v.sparklingCount)||0)>0?"sparkling":""} ${v.eventPrismana?"event prismana":""}`.toLowerCase();
+        const sparkTxt=(v.sparklingMarks||[]).join(" ");
+        const hay=`${sp.dex} ${sp.name} ${sp.region} ${vReg} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${abTxt} ${v.umbral?"umbral":""} ${sparkTxt} ${(Number(v.sparklingCount)||0)>0?"sparkling":""} ${v.eventPrismana?"event prismana":""}`.toLowerCase();
         if(!hay.includes(q))return false;
       }
       return true;
@@ -1081,7 +1078,7 @@ function render(){
                 <span>#</span>
                 <input type="number" min="1" max="999" class="host-only-btn" ${dis} value="${countVal}" onchange="setDupeCount('${sp.id}',${ri},this.value)"/>
               </label>
-              <button type="button" class="sparkle-toggle ${sparkMarks.length?"active":""} host-only-btn" ${dis} onclick="openSparklingModal('${sp.id}',${ri})" title="Click to cycle how many are Sparkling (up to your dupe count)">${sparkRoman}</button>
+              <button type="button" class="sparkle-toggle ${sparkMarks.length?"active":""} host-only-btn" ${dis} onclick="openSparklingModal('${sp.id}',${ri})" title="Click to choose Sparkling forms (I–X, Dazzling, Shadow)">${sparkRoman}</button>
             `:""}
           </div>`):"";
       const umbralCell=blocked?`—`:`<div class="umbral-wrap" onclick="event.stopPropagation()">
@@ -1140,7 +1137,7 @@ function toggleDupe(sid,vi){
   const v=sp.variants[vi];
   v.easyOrDupe=!v.easyOrDupe;
   if(v.easyOrDupe){if(!Number(v.dupeCount)||Number(v.dupeCount)<1)v.dupeCount=1;}
-  else{v.dupeCount=0;v.sparklingCount=0;v.sparkling=false;}
+  else{v.dupeCount=0;v.sparklingMarks=[];v.sparklingCount=0;v.sparkling=false;}
   saveState();render();applyRoleUI();
 }
 function setDupeCount(sid,vi,raw){
@@ -1150,8 +1147,8 @@ function setDupeCount(sid,vi,raw){
   const n=Math.max(1,Math.min(999,Math.floor(Number(raw)||1)));
   v.easyOrDupe=true;
   v.dupeCount=n;
-  const curSpark=Math.max(0,Math.floor(Number(v.sparklingCount)||0));
-  v.sparklingCount=Math.min(n,curSpark);
+  v.sparklingMarks=(Array.isArray(v.sparklingMarks)?v.sparklingMarks:[]).filter(o=>SPARKLING_OPTIONS.includes(o)).slice(0,n);
+  v.sparklingCount=v.sparklingMarks.length;
   v.sparkling=v.sparklingCount>0;
   saveState();render();applyRoleUI();
 }
@@ -1378,10 +1375,10 @@ function renderHome(){
   document.getElementById("homeContent").innerHTML=list.length?`<div class="sheet-wrap"><table><thead><tr><th>Workstation</th><th>Required</th><th>Level</th><th>Assigned Aniimo</th><th>Personality</th><th>Notes</th><th>Lock</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="sheet-wrap" style="padding:32px;text-align:center;color:var(--text-muted)">No workstations match your filter.</div>`;
 }
 
-function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0,v.region||s.region,Number(v.dupeCount)||0,Number(v.sparklingCount)||0,Number(v.umbralCount)||0])}))))))}
+function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0,v.region||s.region,Number(v.dupeCount)||0,Array.isArray(v.sparklingMarks)?v.sparklingMarks:[],Number(v.umbralCount)||0])}))))))}
 function decodeSharePayload(code){
   try{let raw=code.trim();if(raw.includes("#view="))raw=raw.split("#view=")[1];else if(raw.includes("#dex="))raw=raw.split("#dex=")[1];else if(raw.includes("&dex="))raw=raw.split("&dex=")[1];
-    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>{const sc=Number(a[10])||0;return{name:a[0],caught:Boolean(a[1]),ranks:Array.isArray(a[2])?a[2]:[],umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),abilities:a[5]||{},easyOrDupe:Boolean(a[6]),...(a[7]?{eventPrismana:true}:{}),region:a[8]||s.r,dupeCount:Number(a[9])||0,sparklingCount:sc,sparkling:sc>0,umbralCount:Number(a[11])||0}})}));
+    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>{const sm=Array.isArray(a[10])?a[10].filter(o=>SPARKLING_OPTIONS.includes(o)):[];return{name:a[0],caught:Boolean(a[1]),ranks:Array.isArray(a[2])?a[2]:[],umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),abilities:a[5]||{},easyOrDupe:Boolean(a[6]),...(a[7]?{eventPrismana:true}:{}),region:a[8]||s.r,dupeCount:Number(a[9])||0,sparklingMarks:sm,sparklingCount:sm.length,sparkling:sm.length>0,umbralCount:Number(a[11])||0}})}));
   }catch(e){return null}
 }
 function buildDiscordShareMessage(code,viewUrl){const s=getCollectionSummary();return `**Aniilog Progress Update** (${s.caught}/${s.total} logged • ${s.pct}%)\nMapped Abilities: **${s.mapped}/${s.caught}** | Perfect 8/9/10: **${s.p8}/${s.p9}/${s.p10}** | 🌑 Umbral: **${s.umbral}** (${s.umbralTotal})\nView Link: ${viewUrl}`}
@@ -1394,10 +1391,11 @@ function exitFriendCompare(){friendSpeciesList=null;document.getElementById("fri
 function importFriendAsMine(){if(!requireHost("apply")||!friendSpeciesList)return;speciesList=syncMeta(sortByDexNumber(JSON.parse(JSON.stringify(friendSpeciesList))));saveState();exitFriendCompare();showToast("✓ Applied!")}
 
 function exportCSV(){
-  const lines=[["WikiNo","SpeciesRegion","Species","Element","Role","Stage","Variant","VariantRegion","Caught","Ranks","Abilities","Umbral","UmbralCount","EasyOrDupe","DupeCount","SparklingCount","EventPrismana"].join(",")];
+  const lines=[["WikiNo","SpeciesRegion","Species","Element","Role","Stage","Variant","VariantRegion","Caught","Ranks","Abilities","Umbral","UmbralCount","EasyOrDupe","DupeCount","SparklingMarks","EventPrismana"].join(",")];
   sortByDexNumber([...speciesList]).forEach(sp=>sp.variants.forEach(v=>{
     const ab=Object.entries(v.abilities||{}).map(([k,l])=>`${k} ${l}`).join(" | ");
-    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.region||sp.region}"`,v.caught?"Yes":"No",`"${v.ranks.join(" | ")}"`,`"${ab}"`,v.umbral?"Yes":"No",v.umbral?(Number(v.umbralCount)||1):0,v.easyOrDupe?"Yes":"No",v.easyOrDupe?(Number(v.dupeCount)||1):0,v.easyOrDupe?(Number(v.sparklingCount)||0):0,v.eventPrismana?"Yes":"No"].join(","));
+    const sm=v.easyOrDupe?(v.sparklingMarks||[]).join(" | "):"";
+    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.region||sp.region}"`,v.caught?"Yes":"No",`"${v.ranks.join(" | ")}"`,`"${ab}"`,v.umbral?"Yes":"No",v.umbral?(Number(v.umbralCount)||1):0,v.easyOrDupe?"Yes":"No",v.easyOrDupe?(Number(v.dupeCount)||1):0,`"${sm}"`,v.eventPrismana?"Yes":"No"].join(","));
   }));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"}));a.download="aniilog_export.csv";a.click();showToast("Exported CSV!");
 }
