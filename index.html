@@ -206,7 +206,7 @@
   .card-right{display:flex;flex-direction:column;justify-content:center}
   .var-row{
     display:grid;
-    grid-template-columns:minmax(180px,1.4fr) auto auto minmax(160px,1.4fr) auto;
+    grid-template-columns:minmax(190px,1.45fr) auto auto minmax(160px,1.35fr) auto;
     align-items:center;
     gap:10px;
     padding:10px 16px;
@@ -218,6 +218,26 @@
   .var-row:hover{background:rgba(255,255,255,.03)}
   .var-row.previewing{background:linear-gradient(90deg,color-mix(in srgb,var(--el-glow) 16%,transparent),transparent 70%)}
   .variant-badge{font-weight:800;font-size:.86rem;color:#f1f5f9;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .dupe-extra{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .dupe-count-box{
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--bg-input);border:1px solid rgba(56,189,248,.48);
+    border-radius:8px;padding:2px 6px;font-size:.69rem;color:#bae6fd;font-weight:800;
+  }
+  .dupe-count-box input{
+    width:44px;background:transparent;border:none;color:#fff;font-size:.73rem;
+    font-weight:800;text-align:center;outline:none;padding:1px 0;
+  }
+  .sparkle-toggle{
+    background:var(--bg-input);border:1px solid var(--border);border-radius:8px;
+    padding:3px 8px;font-size:.69rem;font-weight:800;cursor:pointer;color:var(--text-muted);
+    display:inline-flex;align-items:center;gap:3px;transition:all .15s;
+  }
+  .sparkle-toggle:hover:not(:disabled){border-color:#facc15;color:#fef08a}
+  .sparkle-toggle.active{
+    background:rgba(250,204,21,.2);border-color:#facc15;color:#fef08a;
+    box-shadow:0 0 10px rgba(250,204,21,.22);
+  }
 
   .caught-btn{background:var(--bg-input);border:1px solid var(--border);border-radius:999px;padding:5px 13px;font-size:.73rem;font-weight:800;cursor:pointer;color:var(--text-muted);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:all .15s}
   .caught-btn.active{background:rgba(16,185,129,.22);border-color:#34d399;color:#a7f3d0;box-shadow:0 0 12px rgba(16,185,129,.26)}
@@ -523,9 +543,6 @@ const DEFAULT_HOME_STATIONS = [
   { id:"st-pickling-jar", name:"Pickling jar", group:"Workstation", level:"", reqElement:"Dark", reqTrait:"P", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:null,p3:null,p4:"P"} }
 ];
 
-// Entries that share a Dex number with a base Aniimo are merged onto that base
-// card so their .X portrait numbers don't collide and each variant keeps its
-// own region label (e.g. Breezy Plains vs Whisperwake Isles vs S1/S2 Keepsake).
 const MERGED_ENTRIES_BY_ID = {
   "s1-inferlupa": { targetId: "bp-004", region: "S1 Keepsake", forcePrismana: true },
   "wi-031": { targetId: "bp-031", region: "Whisperwake Isles" },
@@ -543,7 +560,6 @@ const MERGED_ENTRIES_BY_ID = {
   "s1-ekrim": { targetId: "wi-111", region: "S1 Keepsake", forcePrismana: true }
 };
 
-// Variant shape: { n: name, r: region, e?: element, ev?: eventPrismana }
 const BLANCO_ROSTER = [
 ["bp-001","NO.001","Breezy Plains","Emberpup","Fire","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains",e:"Fire / Earth"},{n:"Timberline",r:"Breezy Plains"}]],
 ["bp-002","NO.002","Breezy Plains","Flameruff","Fire","DPS","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains",e:"Fire / Earth"},{n:"Timberline",r:"Breezy Plains"}]],
@@ -752,22 +768,29 @@ function normalizeVariant(v,fallbackRegion="Breezy Plains"){
   const umbral=Boolean(v.umbral);
   const abilities=normalizeAbilities(v.abilities);
   const easyOrDupe=Boolean(v.easyOrDupe);
+  const rawCount=Math.floor(Number(v.dupeCount));
+  const dupeCount=easyOrDupe?(Number.isFinite(rawCount)&&rawCount>0?rawCount:1):0;
+  const sparkling=easyOrDupe?Boolean(v.sparkling):false;
   const eventPrismana=Boolean(v.eventPrismana);
   const region=String(v.region||fallbackRegion);
   const caught=Boolean(v.caught)||ranks.length>0||umbral||Object.keys(abilities).length>0||(Number(v.qty)||0)>0;
-  return { name:v.name, region, ...(v.element?{element:mapRockToEarth(v.element)}:{}), caught, ranks, umbral, abilities, easyOrDupe, ...(eventPrismana?{eventPrismana:true}:{}) };
+  return { name:v.name, region, ...(v.element?{element:mapRockToEarth(v.element)}:{}), caught, ranks, umbral, abilities, easyOrDupe, dupeCount, sparkling, ...(eventPrismana?{eventPrismana:true}:{}) };
 }
 function mergeVariantProgress(base,extra){
   if(!extra)return base;
   const ranks=RANK_ORDER.filter(r=>(base.ranks||[]).includes(r)||(extra.ranks||[]).includes(r));
   const abilities={...normalizeAbilities(extra.abilities),...normalizeAbilities(base.abilities)};
+  const easyOrDupe=Boolean(base.easyOrDupe||extra.easyOrDupe);
+  const dupeCount=easyOrDupe?Math.max(1,Number(base.dupeCount||0),Number(extra.dupeCount||0)):0;
   return {
     ...base,
     caught:Boolean(base.caught||extra.caught),
     ranks,
     umbral:Boolean(base.umbral||extra.umbral),
     abilities,
-    easyOrDupe:Boolean(base.easyOrDupe||extra.easyOrDupe),
+    easyOrDupe,
+    dupeCount,
+    sparkling:easyOrDupe?Boolean(base.sparkling||extra.sparkling):false,
     eventPrismana:Boolean(base.eventPrismana||extra.eventPrismana)
   };
 }
@@ -788,7 +811,7 @@ function sortByDexNumber(list){
 function buildFreshData(){
   return sortByDexNumber(BLANCO_ROSTER.map(r=>({
     id:r[0],dex:r[1],region:r[2],name:r[3],element:r[4],role:r[5],stage:r[6],exclusiveWith:r[8]||null,
-    variants:r[7].map(v=>({name:v.n,region:v.r||r[2],...(v.e?{element:v.e}:{}),caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false,...(v.ev?{eventPrismana:true}:{})}))
+    variants:r[7].map(v=>({name:v.n,region:v.r||r[2],...(v.e?{element:v.e}:{}),caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false,dupeCount:0,sparkling:false,...(v.ev?{eventPrismana:true}:{})}))
   })));
 }
 function syncMeta(list){
@@ -814,7 +837,7 @@ function syncMeta(list){
       const vName=rv.n,vRegion=rv.r||row[2],vEl=rv.e?mapRockToEarth(rv.e):undefined,isEv=Boolean(rv.ev);
       let prev=existingList.find(x=>x.name===vName&&x.region===vRegion)||existingList.find(x=>x.name===vName);
       if(prev) prev=vEl?{...prev,element:vEl}:prev;
-      else prev={name:vName,region:vRegion,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false};
+      else prev={name:vName,region:vRegion,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false,dupeCount:0,sparkling:false};
       prev.region=vRegion;
       if(isEv)prev.eventPrismana=true;
       const extraMatch=extraList.find(x=>x.name===vName&&x.region===vRegion)||extraList.find(x=>x.name===vName);
@@ -878,7 +901,7 @@ function getCounterpart(sp){return sp.exclusiveWith?speciesList.find(s=>s.id===s
 function isExclusiveLockedOut(sp){return Boolean(sp.exclusiveWith&&lockedExclusive&&sp.id!==lockedExclusive)}
 function setLockedExclusive(id){lockedExclusive=id;memExclusive=id;safeSet(EXCLUSIVE_CHOICE_KEY,id)}
 function openExclusiveModal(){document.getElementById("exclusiveModal").classList.add("open")}
-function clearVariant(v){v.caught=false;v.ranks=[];v.umbral=false;v.abilities={};v.easyOrDupe=false}
+function clearVariant(v){v.caught=false;v.ranks=[];v.umbral=false;v.abilities={};v.easyOrDupe=false;v.dupeCount=0;v.sparkling=false}
 function chooseExclusive(id){
   if(!requireHost("choose Lunara or Helion"))return;
   const chosen=speciesList.find(s=>s.id===id);if(!chosen)return;
@@ -959,7 +982,7 @@ function getFilteredSpecies(){
       }
       if(q){
         const abTxt=abKeys.map(k=>`${k} ${v.abilities[k]}`).join(" ");
-        const hay=`${sp.dex} ${sp.name} ${sp.region} ${vReg} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${abTxt} ${v.umbral?"umbral":""} ${v.eventPrismana?"event prismana":""}`.toLowerCase();
+        const hay=`${sp.dex} ${sp.name} ${sp.region} ${vReg} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${abTxt} ${v.umbral?"umbral":""} ${v.sparkling?"sparkling":""} ${v.eventPrismana?"event prismana":""}`.toLowerCase();
         if(!hay.includes(q))return false;
       }
       return true;
@@ -1010,15 +1033,29 @@ function render(){
       const vReg=v.region||sp.region;
       const isPris=String(v.name||"").toLowerCase()==="prismana";
       const isEvPris=isPris&&isEventPrismanaVariant(sp,v);
+      const mapped=hasAbilities(v);
       const abEntries=Object.entries(v.abilities||{});
       const abHtml=abEntries.length?abEntries.map(([k,lv])=>`<span class="el-badge el-${escapeHtml(k)}">${ELEMENT_ICONS[k]||""} ${escapeHtml(k)} ${lv}</span>`).join(" "):`<span style="color:var(--text-dim);font-size:.72rem;">Not mapped</span>`;
+      const mapBtn=mapped?"":`<button type="button" class="picker-trigger host-only-btn" ${dis} onclick="event.stopPropagation();openAbilityModal('${sp.id}',${ri})">+ Map</button>`;
       const regPill=`<span class="pill-var-region ${regionTagClass(vReg)}">${escapeHtml(vReg)}</span>`;
-      const tierBadge=isPris?(isEvPris?`<span class="pill pill-tier3" title="Event Prismana excluded from auto-assign">Event Prismana</span>`:`<button type="button" class="dupe-toggle ${v.easyOrDupe?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleDupe('${sp.id}',${ri})" title="Mark if easy to get or dupe so optimizer can use it">${v.easyOrDupe?"✓ Easy/Dupe":"Mark Easy/Dupe"}</button>`):"";
+      const countVal=v.easyOrDupe?Math.max(1,Number(v.dupeCount)||1):0;
+      const tierBadge=isPris?(isEvPris
+        ?`<span class="pill pill-tier3" title="Event Prismana excluded from auto-assign">Event Prismana</span>`
+        :`<div class="dupe-extra" onclick="event.stopPropagation()">
+            <button type="button" class="dupe-toggle ${v.easyOrDupe?"active":""} host-only-btn" ${dis} onclick="toggleDupe('${sp.id}',${ri})" title="Mark if easy to get or dupe so optimizer can use it">${v.easyOrDupe?"✓ Easy/Dupe":"Mark Easy/Dupe"}</button>
+            ${v.easyOrDupe?`
+              <label class="dupe-count-box" title="How many of this Prismana you have">
+                <span>#</span>
+                <input type="number" min="1" max="999" class="host-only-btn" ${dis} value="${countVal}" onchange="setDupeCount('${sp.id}',${ri},this.value)"/>
+              </label>
+              <button type="button" class="sparkle-toggle ${v.sparkling?"active":""} host-only-btn" ${dis} onclick="toggleSparkling('${sp.id}',${ri})" title="Mark whether you have a Sparkling version">${v.sparkling?"✨ Sparkling":"✨ No Sparkle"}</button>
+            `:""}
+          </div>`):"";
       return `<div class="var-row ${ri===activeVi?"previewing":""}" onclick="setCardVariant('${sp.id}',${ri})">
         <div class="variant-badge">${escapeHtml(v.name)} ${regPill} ${v.element?renderElementIcons(v.element):""} ${tierBadge}</div>
         <div>${blocked?`<span class="badge-counterpart">🔒 Locked</span>`:`<button type="button" class="caught-btn ${v.caught?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleCaught('${sp.id}',${ri})">${v.caught?"✓ Caught":"Mark Caught"}</button>`}</div>
         <div>${blocked?`—`:`<button type="button" class="picker-trigger ${rankButtonClass(v)} host-only-btn" ${dis} onclick="event.stopPropagation();openRankModal('${sp.id}',${ri})">${v.ranks.length?escapeHtml(v.ranks.join(", ")):"Set Rank"}</button>`}</div>
-        <div class="ab-cell">${blocked?`—`:`${abHtml} <button type="button" class="picker-trigger host-only-btn" ${dis} onclick="event.stopPropagation();openAbilityModal('${sp.id}',${ri})">+ Map</button>`}</div>
+        <div class="ab-cell">${blocked?`—`:`${abHtml} ${mapBtn}`}</div>
         <div>${blocked?`—`:`<button type="button" class="umbral-toggle ${v.umbral?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleUmbral('${sp.id}',${ri})">🌑 ${v.umbral?"Umbral":"Standard"}</button>`}</div>
       </div>`;
     }).join("");
@@ -1056,7 +1093,29 @@ function toggleCaught(sid,vi){
 function toggleDupe(sid,vi){
   if(!requireHost("mark Prismana"))return;
   const sp=speciesList.find(s=>s.id===sid);if(!sp||isExclusiveLockedOut(sp))return;
-  sp.variants[vi].easyOrDupe=!sp.variants[vi].easyOrDupe;saveState();render();applyRoleUI();
+  const v=sp.variants[vi];
+  v.easyOrDupe=!v.easyOrDupe;
+  if(v.easyOrDupe){if(!Number(v.dupeCount)||Number(v.dupeCount)<1)v.dupeCount=1;}
+  else{v.dupeCount=0;v.sparkling=false;}
+  saveState();render();applyRoleUI();
+}
+function setDupeCount(sid,vi,raw){
+  if(!requireHost("update dupe count"))return;
+  const sp=speciesList.find(s=>s.id===sid);if(!sp||isExclusiveLockedOut(sp))return;
+  const v=sp.variants[vi];
+  const n=Math.max(1,Math.min(999,Math.floor(Number(raw)||1)));
+  v.easyOrDupe=true;
+  v.dupeCount=n;
+  saveState();render();applyRoleUI();
+}
+function toggleSparkling(sid,vi){
+  if(!requireHost("toggle sparkling"))return;
+  const sp=speciesList.find(s=>s.id===sid);if(!sp||isExclusiveLockedOut(sp))return;
+  const v=sp.variants[vi];
+  v.easyOrDupe=true;
+  if(!Number(v.dupeCount)||Number(v.dupeCount)<1)v.dupeCount=1;
+  v.sparkling=!v.sparkling;
+  saveState();render();applyRoleUI();
 }
 function toggleUmbral(sid,vi){
   if(!requireHost("change Umbral coat"))return;
@@ -1091,7 +1150,8 @@ function clearRanks(){
 function openAbilityModal(sid,vi){
   if(!requireHost("map abilities"))return;
   const sp=speciesList.find(s=>s.id===sid);if(!sp||isExclusiveLockedOut(sp))return;
-  activeTarget={sid,vi};document.getElementById("abilityModalTitle").textContent=`${sp.name} (${sp.variants[vi].name}) — Abilities (Lvl 1–4)`;
+  const v=sp.variants[vi];if(!v||hasAbilities(v))return;
+  activeTarget={sid,vi};document.getElementById("abilityModalTitle").textContent=`${sp.name} (${v.name}) — Abilities (Lvl 1–4)`;
   renderAbilityGrid();document.getElementById("abilityModal").classList.add("open");
 }
 function renderAbilityGrid(){
@@ -1224,10 +1284,10 @@ function renderHome(){
   document.getElementById("homeContent").innerHTML=list.length?`<div class="sheet-wrap"><table><thead><tr><th>Workstation</th><th>Required</th><th>Level</th><th>Assigned Aniimo</th><th>Personality</th><th>Notes</th><th>Lock</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="sheet-wrap" style="padding:32px;text-align:center;color:var(--text-muted)">No workstations match your filter.</div>`;
 }
 
-function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0,v.region||s.region])}))))))}
+function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0,v.region||s.region,Number(v.dupeCount)||0,v.sparkling?1:0])}))))))}
 function decodeSharePayload(code){
   try{let raw=code.trim();if(raw.includes("#view="))raw=raw.split("#view=")[1];else if(raw.includes("#dex="))raw=raw.split("#dex=")[1];else if(raw.includes("&dex="))raw=raw.split("&dex=")[1];
-    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>({name:a[0],caught:Boolean(a[1]),ranks:Array.isArray(a[2])?a[2]:[],umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),abilities:a[5]||{},easyOrDupe:Boolean(a[6]),...(a[7]?{eventPrismana:true}:{}),region:a[8]||s.r}))}));
+    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>({name:a[0],caught:Boolean(a[1]),ranks:Array.isArray(a[2])?a[2]:[],umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),abilities:a[5]||{},easyOrDupe:Boolean(a[6]),...(a[7]?{eventPrismana:true}:{}),region:a[8]||s.r,dupeCount:Number(a[9])||0,sparkling:Boolean(a[10])}))}));
   }catch(e){return null}
 }
 function buildDiscordShareMessage(code,viewUrl){const s=getCollectionSummary();return `**Aniilog Progress Update** (${s.caught}/${s.total} logged • ${s.pct}%)\nMapped Abilities: **${s.mapped}/${s.caught}** | Perfect 8/9/10: **${s.p8}/${s.p9}/${s.p10}** | 🌑 Umbral: **${s.umbral}**\nView Link: ${viewUrl}`}
@@ -1240,10 +1300,10 @@ function exitFriendCompare(){friendSpeciesList=null;document.getElementById("fri
 function importFriendAsMine(){if(!requireHost("apply")||!friendSpeciesList)return;speciesList=syncMeta(sortByDexNumber(JSON.parse(JSON.stringify(friendSpeciesList))));saveState();exitFriendCompare();showToast("✓ Applied!")}
 
 function exportCSV(){
-  const lines=[["WikiNo","SpeciesRegion","Species","Element","Role","Stage","Variant","VariantRegion","Caught","Ranks","Abilities","Umbral","EasyOrDupe","EventPrismana"].join(",")];
+  const lines=[["WikiNo","SpeciesRegion","Species","Element","Role","Stage","Variant","VariantRegion","Caught","Ranks","Abilities","Umbral","EasyOrDupe","DupeCount","Sparkling","EventPrismana"].join(",")];
   sortByDexNumber([...speciesList]).forEach(sp=>sp.variants.forEach(v=>{
     const ab=Object.entries(v.abilities||{}).map(([k,l])=>`${k} ${l}`).join(" | ");
-    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.region||sp.region}"`,v.caught?"Yes":"No",`"${v.ranks.join(" | ")}"`,`"${ab}"`,v.umbral?"Yes":"No",v.easyOrDupe?"Yes":"No",v.eventPrismana?"Yes":"No"].join(","));
+    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.region||sp.region}"`,v.caught?"Yes":"No",`"${v.ranks.join(" | ")}"`,`"${ab}"`,v.umbral?"Yes":"No",v.easyOrDupe?"Yes":"No",v.easyOrDupe?(Number(v.dupeCount)||1):0,v.sparkling?"Yes":"No",v.eventPrismana?"Yes":"No"].join(","));
   }));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"}));a.download="aniilog_export.csv";a.click();showToast("Exported CSV!");
 }
