@@ -175,6 +175,10 @@
   .pill-region{color:var(--accent-2);background:rgba(56,189,248,.12)}
   .pill-role{color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.28)}
   .pill-tier3{color:#fda4af;background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.38)}
+  .pill-var-region{font-size:.64rem;padding:1px 7px;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.12);color:var(--text-muted);background:rgba(255,255,255,.05)}
+  .pill-var-region.reg-bp{color:#86efac;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3)}
+  .pill-var-region.reg-wi{color:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.3)}
+  .pill-var-region.reg-ev{color:#fde68a;background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.35)}
 
   /* Portrait Frame + Multi-Appearance Switcher */
   .portrait-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 96px}
@@ -189,6 +193,8 @@
   .portrait-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:var(--text-muted);font-size:.63rem;font-weight:800;padding:4px}
   .portrait-fallback .pf-icon{font-size:1.75rem;filter:drop-shadow(0 0 8px var(--el-glow))}
   .portrait-code{position:absolute;bottom:3px;right:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.57rem;color:rgba(255,255,255,.68);background:rgba(4,8,20,.72);padding:1px 4px;border-radius:4px}
+  .portrait-caption{font-size:.62rem;color:var(--text-muted);font-weight:700;text-align:center;line-height:1.15}
+  .portrait-caption span{display:block;font-size:.58rem;color:var(--accent-2);font-weight:600}
   .portrait-switcher{display:flex;align-items:center;justify-content:center;gap:4px;width:100%}
   .p-nav-btn{width:20px;height:20px;border-radius:6px;border:1px solid var(--border);background:rgba(8,14,32,.85);color:#e2e8f0;font-size:.75rem;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
   .p-nav-btn:hover{border-color:var(--el-glow);color:#fff}
@@ -200,7 +206,7 @@
   .card-right{display:flex;flex-direction:column;justify-content:center}
   .var-row{
     display:grid;
-    grid-template-columns:minmax(150px,1.25fr) auto auto minmax(160px,1.4fr) auto;
+    grid-template-columns:minmax(180px,1.4fr) auto auto minmax(160px,1.4fr) auto;
     align-items:center;
     gap:10px;
     padding:10px 16px;
@@ -353,7 +359,7 @@
     <div class="stats-bar" id="statsBar"></div>
     <div class="toolbar">
       <select id="regionSelect" class="region-choice" onchange="selectRegion(this.value)"><option value="ALL">All Regions</option></select>
-      <div class="search-box"><input type="text" id="searchInput" placeholder="Search NO.#, Aniimo, variant, ability, or stage..." oninput="render()"/></div>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search NO.#, Aniimo, variant, region, ability, or stage..." oninput="render()"/></div>
       <select id="filterRank" onchange="render()">
         <option value="ALL">All Ranks</option>
         <option value="CAUGHT">Caught Only</option>
@@ -517,164 +523,165 @@ const DEFAULT_HOME_STATIONS = [
   { id:"st-pickling-jar", name:"Pickling jar", group:"Workstation", level:"", reqElement:"Dark", reqTrait:"P", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:null,p3:null,p4:"P"} }
 ];
 
-// S1 Keepsake Prismana entries sharing a Dex number with a base Aniimo are merged
-// onto that base entry as {n:"Prismana", eventPrismana:true} so their portraits
-// follow the base Dex number (e.g. 004.1.png, 004.2.png) while keeping Tier 3 rules.
-const MERGED_S1_PRISMANA_BY_ID = {
-  "s1-inferlupa": "bp-004",
-  "s1-melloblum": "bp-035",
-  "s1-glynsera": "bp-044",
-  "s1-waleetle": "bp-057",
-  "s1-infergon": "bp-067",
-  "s1-pouchwisp": "wi-090",
-  "s1-glameep": "wi-092",
-  "s1-royalby": "wi-104",
-  "s1-jeburst": "wi-110",
-  "s1-ekrim": "wi-111"
+// Entries that share a Dex number with a base Aniimo are merged onto that base
+// card so their .X portrait numbers don't collide and each variant keeps its
+// own region label (e.g. Breezy Plains vs Whisperwake Isles vs S1/S2 Keepsake).
+const MERGED_ENTRIES_BY_ID = {
+  "s1-inferlupa": { targetId: "bp-004", region: "S1 Keepsake", forcePrismana: true },
+  "wi-031": { targetId: "bp-031", region: "Whisperwake Isles" },
+  "wi-032": { targetId: "bp-032", region: "Whisperwake Isles" },
+  "s1-melloblum": { targetId: "bp-035", region: "S1 Keepsake", forcePrismana: true },
+  "s1-glynsera": { targetId: "bp-044", region: "S1 Keepsake", forcePrismana: true },
+  "wi-047": { targetId: "bp-047", region: "Whisperwake Isles" },
+  "wi-048": { targetId: "bp-048", region: "Whisperwake Isles" },
+  "s1-waleetle": { targetId: "bp-057", region: "S1 Keepsake", forcePrismana: true },
+  "s1-infergon": { targetId: "bp-067", region: "S1 Keepsake", forcePrismana: true },
+  "s1-pouchwisp": { targetId: "wi-090", region: "S1 Keepsake", forcePrismana: true },
+  "s1-glameep": { targetId: "wi-092", region: "S1 Keepsake", forcePrismana: true },
+  "s1-royalby": { targetId: "wi-104", region: "S1 Keepsake", forcePrismana: true },
+  "s1-jeburst": { targetId: "wi-110", region: "S1 Keepsake", forcePrismana: true },
+  "s1-ekrim": { targetId: "wi-111", region: "S1 Keepsake", forcePrismana: true }
 };
 
+// Variant shape: { n: name, r: region, e?: element, ev?: eventPrismana }
 const BLANCO_ROSTER = [
-["bp-001","NO.001","Breezy Plains","Emberpup","Fire","DPS","Lumin Stage",["Basic",{n:"Highland",e:"Fire / Earth"},"Timberline"]],
-["bp-002","NO.002","Breezy Plains","Flameruff","Fire","DPS","Gamma Stage",["Basic",{n:"Highland",e:"Fire / Earth"},"Timberline"]],
-["bp-003","NO.003","Breezy Plains","Scorchhowl","Fire","DPS","Nova Stage",["Basic",{n:"Highland",e:"Fire / Earth"},"Thunderstorm","Prismana","Timberline"]],
-["bp-004","NO.004","Breezy Plains","Inferlupa","Fire","DPS","Nova Stage",["Basic",{n:"Prismana",ev:true}]],
-["bp-005","NO.005","Breezy Plains","Celestis","Light","Support","Lumin Stage",["Basic"]],
-["bp-006","NO.006","Breezy Plains","Stellarys","Light","Support","Nova Stage",["Basic","Rainfall","Prismana"]],
-["bp-007","NO.007","Breezy Plains","Chirpi","Wind","DPS","Lumin Stage",["Basic","Beach","Highland"]],
-["bp-008","NO.008","Breezy Plains","Tromber","Wind","DPS","Gamma Stage",["Basic","Beach","Highland"]],
-["bp-009","NO.009","Breezy Plains","Cornet","Wind","DPS","Nova Stage",["Basic","Beach","Prismana","Highland"]],
-["bp-010","NO.010","Breezy Plains","Tubster","Wind","BREAK","Nova Stage",["Basic","Beach","Highland"]],
-["bp-011","NO.011","Breezy Plains","Iris","Grass","Heal","Lumin Stage",["Basic","Highland","Forest","Grassland","Prismana","Plateau","Timberline"]],
-["bp-012","NO.012","Breezy Plains","Irisal","Grass","Heal","Gamma Stage",["Basic","Highland","Forest","Grassland","Prismana","Plateau","Timberline"]],
-["bp-013","NO.013","Breezy Plains","Skippy","Ice","DPS","Lumin Stage",["Basic","Flowerfield","Snowfield"]],
-["bp-014","NO.014","Breezy Plains","Pranky","Ice","DPS","Gamma Stage",["Basic","Flowerfield","Snowfield"]],
-["bp-015","NO.015","Breezy Plains","Glacy","Ice","DPS","Nova Stage",["Basic","Flowerfield","Snowfield","Prismana"]],
-["bp-016","NO.016","Breezy Plains","Leafy","Grass","REGEN","Lumin Stage",["Basic"]],
-["bp-017","NO.017","Breezy Plains","Nimbi","Wind","Support","Lumin Stage",["Basic","Rainfall","Cloudmist","Plateau"]],
-["bp-018","NO.018","Breezy Plains","Turbo","Wind","DPS","Nova Stage",["Basic","Rainfall","Cloudmist","Prismana","Plateau"]],
-["bp-019","NO.019","Breezy Plains","Dreaple","Grass","Support","Lumin Stage",["Basic"]],
-["bp-020","NO.020","Breezy Plains","Hummin","Wind","DPS","Lumin Stage",["Basic","Mountain"]],
-["bp-021","NO.021","Breezy Plains","Hexxin","Dark","DPS","Nova Stage",["Basic","Mountain","Prismana"]],
-["bp-022","NO.022","Breezy Plains","Tuckin","Earth","BREAK","Lumin Stage",["Basic","Mountain"]],
-["bp-023","NO.023","Breezy Plains","Budclaw","Grass","BREAK","Lumin Stage",["Basic","Mudflat","Beach","Bay"]],
-["bp-024","NO.024","Breezy Plains","Shrubclaw","Grass","BREAK","Gamma Stage",["Basic","Mudflat","Beach","Bay"]],
-["bp-025","NO.025","Breezy Plains","Geoclaw","Earth","BREAK","Nova Stage",["Basic"]],
-["bp-026","NO.026","Breezy Plains","Sparki","Lightning","DPS","Lumin Stage",["Basic","Highland","Forest","Flowerfield"]],
-["bp-027","NO.027","Breezy Plains","Flamerion","Fire","DPS","Nova Stage",["Basic","Highland","Forest","Flowerfield"]],
-["bp-028","NO.028","Breezy Plains","Flutternym","Grass","Heal","Lumin Stage",["Basic","Flowerfield","Nightime","Timberline"]],
-["bp-029","NO.029","Breezy Plains","Gracewing","Light","Heal","Gamma Stage",["Basic","Flowerfield","Nightime","Timberline"]],
-["bp-030","NO.030","Breezy Plains","Somniwing","Dark","Support","Nova Stage",["Prismana"]],
-["bp-031","NO.031","Breezy Plains","Eko","Wind","Support","Lumin Stage",["Basic"]],
-["wi-031","NO.031","Whisperwake Isles","Eko","Wind","Support","Lumin Stage",["Snowfield","Coastal"]],
-["bp-032","NO.032","Breezy Plains","Eklue","Wind","Support","Nova Stage",["Basic"]],
-["wi-032","NO.032","Whisperwake Isles","Eklue","Wind","Support","Nova Stage",["Snowfield","Coastal","Prismana"]],
-["bp-033","NO.033","Breezy Plains","Budsquire","Grass","DPS","Lumin Stage",["Basic","Towerwood"]],
-["bp-034","NO.034","Breezy Plains","Thornblade","Grass","DPS","Nova Stage",["Basic","Thunderstorm","Prismana","Towerwood"]],
-["bp-035","NO.035","Breezy Plains","Melloblum","Grass","Heal","Nova Stage",["Basic",{n:"Prismana",ev:true}]],
-["bp-036","NO.036","Breezy Plains","Pomegg","Grass","REGEN","Lumin Stage",["Basic","Snowfield","Highland","Flowerfield"]],
-["bp-037","NO.037","Breezy Plains","Pomawk","Wind","DPS","Nova Stage",["Basic","Snowfield","Highland","Flowerfield"]],
-["bp-038","NO.038","Breezy Plains","Dewy","Water","Heal","Lumin Stage",["Basic"]],
-["bp-039","NO.039","Breezy Plains","Fragrancier","Grass","Heal","Nova Stage",["Basic"]],
-["bp-040","NO.040","Breezy Plains","Wisptis","Fire","DPS","Lumin Stage",["Basic","Forest","Highland"]],
-["bp-041","NO.041","Breezy Plains","Ignitis","Fire","DPS","Nova Stage",["Basic","Forest","Prismana","Highland"]],
-["bp-042","NO.042","Breezy Plains","Bonesky","Dark","DPS","Lumin Stage",["Basic","Nightime"]],
-["bp-043","NO.043","Breezy Plains","Fenrier","Dark","DPS","Gamma Stage",["Basic","Nightime"]],
-["bp-044","NO.044","Breezy Plains","Glynsera","Dark","DPS","Nova Stage",["Basic","Nightime",{n:"Prismana",ev:true}]],
-["bp-045","NO.045","Breezy Plains","Bolty","Lightning","DPS","Lumin Stage",["Basic","Timberline"]],
-["bp-046","NO.046","Breezy Plains","Blazen","Fire","DPS","Nova Stage",["Basic","Prismana","Timberline"]],
-["bp-047","NO.047","Breezy Plains","Squarrel","Fire","BREAK","Lumin Stage",["Basic"]],
-["wi-047","NO.047","Whisperwake Isles","Squarrel","Fire","BREAK","Lumin Stage",["Valley"]],
-["bp-048","NO.048","Breezy Plains","Squashel","Fire","BREAK","Nova Stage",["Basic"]],
-["wi-048","NO.048","Whisperwake Isles","Squashel","Fire","BREAK","Nova Stage",["Valley","Prismana"]],
-["bp-049","NO.049","Breezy Plains","Susuta","Dark","Support","Lumin Stage",["Basic","Nightime"]],
-["bp-050","NO.050","Breezy Plains","Popota","Dark","Support","Gamma Stage",["Basic","Nightime"]],
-["bp-051","NO.051","Breezy Plains","Piopiota","Dark","Support","Gamma Stage",["Basic","Nightime"]],
-["bp-052","NO.052","Breezy Plains","Panpanta","Dark","Support","Nova Stage",["Basic","Nightime","Prismana"]],
-["bp-053","NO.053","Breezy Plains","Shelly","Earth","BREAK","Lumin Stage",["Basic"]],
-["bp-054","NO.054","Breezy Plains","Sheldon","Earth","BREAK","Gamma Stage",["Basic"]],
-["bp-055","NO.055","Breezy Plains","Sherro","Earth","BREAK","Nova Stage",["Basic","Thunderstorm","Prismana"]],
-["bp-056","NO.056","Breezy Plains","Baleetle","Earth","BREAK","Lumin Stage",["Basic","Snowfield"]],
-["bp-057","NO.057","Breezy Plains","Waleetle","Earth","BREAK","Nova Stage",["Basic","Snowfield",{n:"Prismana",ev:true}]],
-["bp-058","NO.058","Breezy Plains","Bouldus","Earth","BREAK","Nova Stage",["Basic","Snowfield"]],
-["bp-059","NO.059","Breezy Plains","Fentuft","Ice","DPS","Lumin Stage",["Basic"]],
-["bp-060","NO.060","Breezy Plains","Fenmane","Ice","DPS","Nova Stage",["Basic","Prismana"]],
-["bp-061","NO.061","Breezy Plains","Helmut","Earth","BREAK","Lumin Stage",["Basic","Snowfield","Timberline"]],
-["bp-062","NO.062","Breezy Plains","Pawney","Earth","BREAK","Gamma Stage",["Basic","Snowfield","Timberline","Prismana"]],
-["bp-063","NO.063","Breezy Plains","Rookey","Earth","BREAK","Nova Stage",["Basic","Snowfield","Timberline"]],
-["bp-064","NO.064","Breezy Plains","Jawling","Earth","DPS","Lumin Stage",["Basic","Timberline"]],
-["bp-065","NO.065","Breezy Plains","Helmwhelp","Earth","DPS","Gamma Stage",["Basic","Mountain"]],
-["bp-066","NO.066","Breezy Plains","Helgon","Earth","DPS","Nova Stage",["Basic","Mountain"]],
-["bp-067","NO.067","Breezy Plains","Infergon","Fire","DPS","Nova Stage",["Basic",{n:"Prismana",ev:true}]],
-["bp-068","NO.068","Breezy Plains","Cubbo","Earth","BREAK","Lumin Stage",["Basic"]],
-["bp-069","NO.069","Breezy Plains","Grizbo","Earth","BREAK","Nova Stage",["Basic","Prismana"]],
-["bp-070","NO.070","Breezy Plains","Pebbling","Earth","DPS","Lumin Stage",["Basic"]],
-["bp-071","NO.071","Breezy Plains","Lavazar","Fire","DPS","Gamma Stage",["Basic"]],
-["bp-072","NO.072","Breezy Plains","Magmarex","Fire","DPS","Nova Stage",["Basic","Prismana"]],
-["bp-073","NO.073","Breezy Plains","Geodeback","Earth","REGEN","Lumin Stage",["Basic"]],
-["bp-074","NO.074","Breezy Plains","Minespine","Earth","REGEN","Nova Stage",["Basic"]],
-["bp-075","NO.075","Breezy Plains","Cozite","Light","Support","Lumin Stage",["Basic"]],
-["bp-076","NO.076","Breezy Plains","Bailite","Light","Support","Nova Stage",["Basic"]],
-["bp-077","NO.077","Breezy Plains","Bulbly","Water","Heal","Lumin Stage",["Basic"]],
-["bp-078","NO.078","Breezy Plains","Veilfloat","Water","Heal","Gamma Stage",["Basic"]],
-["bp-079","NO.079","Breezy Plains","Luminelle","Light","Heal","Nova Stage",["Basic","Rainfall","Prismana"]],
-["bp-080","NO.080","Breezy Plains","Fahloo","Grass","Support","Lumin Stage",["Basic"]],
-["bp-081","NO.081","Breezy Plains","Erlath","Earth","Support","Gamma Stage",["Basic"]],
-["bp-082","NO.082","Breezy Plains","Besauce","Light","Support","Nova Stage",["Basic"]],
-["wi-083","NO.083","Whisperwake Isles","Reefish","Water","DPS","Lumin Stage",["Basic","Grotto","Rainfall"]],
-["wi-084","NO.084","Whisperwake Isles","Coraliz","Water","DPS","Nova Stage",["Basic","Grotto","Rainfall"]],
-["wi-085","NO.085","Whisperwake Isles","Hypnowl","Dark","Support","Lumin Stage",["Basic"]],
-["wi-086","NO.086","Whisperwake Isles","Mesmerowl","Dark","Support","Nova Stage",["Basic"]],
-["wi-087","NO.087","Whisperwake Isles","Dewlop","Water","Heal","Lumin Stage",["Basic","Waterfall","Coastal"]],
-["wi-088","NO.088","Whisperwake Isles","Dewple","Water","Heal","Nova Stage",["Basic","Waterfall"]],
-["wi-089","NO.089","Whisperwake Isles","Coinwisp","Light","Support","Lumin Stage",["Basic","Coraldune","Snowfield"]],
-["wi-090","NO.090","Whisperwake Isles","Pouchwisp","Dark","Support","Nova Stage",["Basic",{n:"Prismana",ev:true}]],
-["wi-091","NO.091","Whisperwake Isles","Bubbeep","Water","Heal","Lumin Stage",["Basic"]],
-["wi-092","NO.092","Whisperwake Isles","Glameep","Light","Heal","Nova Stage",["Basic","Tempest",{n:"Prismana",ev:true}]],
-["wi-093","NO.093","Whisperwake Isles","Popapus","Water","DPS","Lumin Stage",["Basic","Coastal"]],
-["wi-094","NO.094","Whisperwake Isles","Gachapus","Water","DPS","Nova Stage",["Basic","Coastal","Prismana"]],
-["wi-095","NO.095","Whisperwake Isles","Sugarfish","Water","Heal","Lumin Stage",["Basic","Mountain"]],
-["wi-096","NO.096","Whisperwake Isles","Sugarslime","Water","Heal","Gamma Stage",["Basic","Mountain"]],
-["wi-097","NO.097","Whisperwake Isles","Sugartini","Water","Heal","Nova Stage",["Basic","Prismana"]],
-["wi-098","NO.098","Whisperwake Isles","Lilipole","Grass","REGEN","Lumin Stage",["Basic"]],
-["wi-099","NO.099","Whisperwake Isles","Scrubbit","Grass","REGEN","Nova Stage",["Basic","Rainfall"]],
-["wi-100","NO.100","Whisperwake Isles","Salabask","Fire","DPS","Lumin Stage",["Basic"]],
-["wi-101","NO.101","Whisperwake Isles","Crocobask","Fire","DPS","Nova Stage",["Basic"]],
-["wi-102","NO.102","Whisperwake Isles","Puffby","Water","Support","Lumin Stage",["Basic","Valley","Springwater"]],
-["wi-103","NO.103","Whisperwake Isles","Buffby","Water","Support","Gamma Stage",["Basic","Valley","Springwater"]],
-["wi-104","NO.104","Whisperwake Isles","Royalby","Water","Support","Nova Stage",["Basic",{n:"Prismana",ev:true}]],
-["wi-105","NO.105","Whisperwake Isles","Saws","Water","DPS","Lumin Stage",["Basic"]],
-["wi-106","NO.106","Whisperwake Isles","Whirlbite","Water","DPS","Nova Stage",["Basic","Prismana"]],
-["wi-107","NO.107","Whisperwake Isles","Prawnch","Water","BREAK","Lumin Stage",["Basic"]],
-["wi-108","NO.108","Whisperwake Isles","Jabster","Water","BREAK","Nova Stage",["Basic","Prismana","Rainfall"]],
-["wi-109","NO.109","Whisperwake Isles","Jeglid","Lightning","DPS","Lumin Stage",["Basic","Tempest"]],
-["wi-110","NO.110","Whisperwake Isles","Jeburst","Lightning","DPS","Nova Stage",["Basic","Tempest",{n:"Prismana",ev:true}]],
-["wi-111","NO.111","Whisperwake Isles","Ekrim","Dark","DPS","Lumin Stage",["Basic",{n:"Prismana",ev:true}]],
-["wi-112","NO.112","Whisperwake Isles","Malangel","Light","Support","Gamma Stage",["Basic"]],
-["wi-113","NO.113","Whisperwake Isles","Malevsera","Dark","DPS","Nova Stage",["Basic"]],
-["wi-114","NO.114","Whisperwake Isles","Cheekie","Wind","Support","Lumin Stage",["Basic","Tempest"]],
-["wi-115","NO.115","Whisperwake Isles","Wavwal","Water","Support","Gamma Stage",["Basic","Tempest"]],
-["wi-116","NO.116","Whisperwake Isles","Tempecho","Wind","DPS","Nova Stage",["Basic"]],
-["wi-117","NO.117","Whisperwake Isles","Tempelody","Wind","Support","Nova Stage",["Basic"]],
-["wi-118","NO.118","Whisperwake Isles","Jarley","Earth","BREAK","Lumin Stage",["Basic","Snowfield"]],
-["wi-119","NO.119","Whisperwake Isles","Jargoyle","Earth","BREAK","Gamma Stage",["Basic"]],
-["wi-120","NO.120","Whisperwake Isles","Jartillary","Fire","DPS","Nova Stage",["Basic"]],
-["wi-121","NO.121","Whisperwake Isles","Stroop","Water","DPS","Lumin Stage",["Basic"]],
-["wi-122","NO.122","Whisperwake Isles","Streap","Water","DPS","Gamma Stage",["Basic"]],
-["wi-123","NO.123","Whisperwake Isles","Stromp","Water","DPS","Nova Stage",["Basic"]],
-["wi-124","NO.124","Whisperwake Isles","Tressix","Dark","DPS","Lumin Stage",["Basic","Coraldune","Nighttime"]],
-["wi-125","NO.125","Whisperwake Isles","Stashix","Dark","DPS","Nova Stage",["Basic","Nighttime"]],
-["s1-irisalis","NO.10001","S1 Keepsake","Irisalis","Grass","Heal","Nova Stage",["Prismana"]],
-["s1-dazmand","NO.10002","S1 Keepsake","Dazmand","Light","Support","Lumin Stage",["Basic"]],
-["s1-fulmintis","NO.10003","S1 Keepsake","Fulmintis","Lightning","DPS","Nova Stage",["Basic","Prismana"]],
-["s1-hoptail","NO.10004","S1 Keepsake","Hoptail","Grass","REGEN","Lumin Stage",["Basic"]],
-["s1-hypnyto","NO.10006","S1 Keepsake","Hypnyto","Dark","Support","Nova Stage",["Basic","Prismana"]],
-["s1-jaguaraun","NO.10007","S1 Keepsake","Jaguaraun","Earth","BREAK","Nova Stage",["Basic"]],
-["s2-frostwingel","NO.10008","S2 Keepsake","Frostwingel","Ice","DPS","Nova Stage",["Basic","Prismana"]],
-["s2-conchkid","NO.10009","S2 Keepsake","Conchkid","Water","REGEN","Lumin Stage",["Basic","Prismana"]],
-["s2-tempestra","NO.10010","S2 Keepsake","Tempestra","Wind","DPS","Nova Stage",["Basic","Prismana"]],
-["s1-sparkelf","NO.11001","S1 Keepsake","Sparkelf","Lightning","Support","Lumin Stage",["Basic","Prismana"]],
-["sp-99996","NO.99996","Whisperwake Isles","Lunara","Light","Support","Nova Stage",["Basic"],"sp-99998"],
-["sp-99998","NO.99998","Breezy Plains","Helion","Light","DPS","Nova Stage",["Basic"],"sp-99996"]
+["bp-001","NO.001","Breezy Plains","Emberpup","Fire","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains",e:"Fire / Earth"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-002","NO.002","Breezy Plains","Flameruff","Fire","DPS","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains",e:"Fire / Earth"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-003","NO.003","Breezy Plains","Scorchhowl","Fire","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains",e:"Fire / Earth"},{n:"Thunderstorm",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-004","NO.004","Breezy Plains","Inferlupa","Fire","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["bp-005","NO.005","Breezy Plains","Celestis","Light","Support","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-006","NO.006","Breezy Plains","Stellarys","Light","Support","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Rainfall",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-007","NO.007","Breezy Plains","Chirpi","Wind","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Beach",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"}]],
+["bp-008","NO.008","Breezy Plains","Tromber","Wind","DPS","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Beach",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"}]],
+["bp-009","NO.009","Breezy Plains","Cornet","Wind","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Beach",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"}]],
+["bp-010","NO.010","Breezy Plains","Tubster","Wind","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Beach",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"}]],
+["bp-011","NO.011","Breezy Plains","Iris","Grass","Heal","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"},{n:"Forest",r:"Breezy Plains"},{n:"Grassland",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Plateau",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-012","NO.012","Breezy Plains","Irisal","Grass","Heal","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"},{n:"Forest",r:"Breezy Plains"},{n:"Grassland",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Plateau",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-013","NO.013","Breezy Plains","Skippy","Ice","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"}]],
+["bp-014","NO.014","Breezy Plains","Pranky","Ice","DPS","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"}]],
+["bp-015","NO.015","Breezy Plains","Glacy","Ice","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-016","NO.016","Breezy Plains","Leafy","Grass","REGEN","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-017","NO.017","Breezy Plains","Nimbi","Wind","Support","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Rainfall",r:"Breezy Plains"},{n:"Cloudmist",r:"Breezy Plains"},{n:"Plateau",r:"Breezy Plains"}]],
+["bp-018","NO.018","Breezy Plains","Turbo","Wind","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Rainfall",r:"Breezy Plains"},{n:"Cloudmist",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Plateau",r:"Breezy Plains"}]],
+["bp-019","NO.019","Breezy Plains","Dreaple","Grass","Support","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-020","NO.020","Breezy Plains","Hummin","Wind","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Mountain",r:"Breezy Plains"}]],
+["bp-021","NO.021","Breezy Plains","Hexxin","Dark","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Mountain",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-022","NO.022","Breezy Plains","Tuckin","Earth","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Mountain",r:"Breezy Plains"}]],
+["bp-023","NO.023","Breezy Plains","Budclaw","Grass","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Mudflat",r:"Breezy Plains"},{n:"Beach",r:"Breezy Plains"},{n:"Bay",r:"Breezy Plains"}]],
+["bp-024","NO.024","Breezy Plains","Shrubclaw","Grass","BREAK","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Mudflat",r:"Breezy Plains"},{n:"Beach",r:"Breezy Plains"},{n:"Bay",r:"Breezy Plains"}]],
+["bp-025","NO.025","Breezy Plains","Geoclaw","Earth","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-026","NO.026","Breezy Plains","Sparki","Lightning","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"},{n:"Forest",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"}]],
+["bp-027","NO.027","Breezy Plains","Flamerion","Fire","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"},{n:"Forest",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"}]],
+["bp-028","NO.028","Breezy Plains","Flutternym","Grass","Heal","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-029","NO.029","Breezy Plains","Gracewing","Light","Heal","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-030","NO.030","Breezy Plains","Somniwing","Dark","Support","Nova Stage",[{n:"Prismana",r:"Breezy Plains"}]],
+["bp-031","NO.031","Breezy Plains","Eko","Wind","Support","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"}]],
+["bp-032","NO.032","Breezy Plains","Eklue","Wind","Support","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
+["bp-033","NO.033","Breezy Plains","Budsquire","Grass","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Towerwood",r:"Breezy Plains"}]],
+["bp-034","NO.034","Breezy Plains","Thornblade","Grass","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Thunderstorm",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Towerwood",r:"Breezy Plains"}]],
+["bp-035","NO.035","Breezy Plains","Melloblum","Grass","Heal","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["bp-036","NO.036","Breezy Plains","Pomegg","Grass","REGEN","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"}]],
+["bp-037","NO.037","Breezy Plains","Pomawk","Wind","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"},{n:"Flowerfield",r:"Breezy Plains"}]],
+["bp-038","NO.038","Breezy Plains","Dewy","Water","Heal","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-039","NO.039","Breezy Plains","Fragrancier","Grass","Heal","Nova Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-040","NO.040","Breezy Plains","Wisptis","Fire","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Forest",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"}]],
+["bp-041","NO.041","Breezy Plains","Ignitis","Fire","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Forest",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Highland",r:"Breezy Plains"}]],
+["bp-042","NO.042","Breezy Plains","Bonesky","Dark","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"}]],
+["bp-043","NO.043","Breezy Plains","Fenrier","Dark","DPS","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"}]],
+["bp-044","NO.044","Breezy Plains","Glynsera","Dark","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["bp-045","NO.045","Breezy Plains","Bolty","Lightning","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-046","NO.046","Breezy Plains","Blazen","Fire","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-047","NO.047","Breezy Plains","Squarrel","Fire","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Valley",r:"Whisperwake Isles"}]],
+["bp-048","NO.048","Breezy Plains","Squashel","Fire","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Valley",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
+["bp-049","NO.049","Breezy Plains","Susuta","Dark","Support","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"}]],
+["bp-050","NO.050","Breezy Plains","Popota","Dark","Support","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"}]],
+["bp-051","NO.051","Breezy Plains","Piopiota","Dark","Support","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"}]],
+["bp-052","NO.052","Breezy Plains","Panpanta","Dark","Support","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Nightime",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-053","NO.053","Breezy Plains","Shelly","Earth","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-054","NO.054","Breezy Plains","Sheldon","Earth","BREAK","Gamma Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-055","NO.055","Breezy Plains","Sherro","Earth","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Thunderstorm",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-056","NO.056","Breezy Plains","Baleetle","Earth","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"}]],
+["bp-057","NO.057","Breezy Plains","Waleetle","Earth","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["bp-058","NO.058","Breezy Plains","Bouldus","Earth","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"}]],
+["bp-059","NO.059","Breezy Plains","Fentuft","Ice","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-060","NO.060","Breezy Plains","Fenmane","Ice","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-061","NO.061","Breezy Plains","Helmut","Earth","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-062","NO.062","Breezy Plains","Pawney","Earth","BREAK","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-063","NO.063","Breezy Plains","Rookey","Earth","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Snowfield",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-064","NO.064","Breezy Plains","Jawling","Earth","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Timberline",r:"Breezy Plains"}]],
+["bp-065","NO.065","Breezy Plains","Helmwhelp","Earth","DPS","Gamma Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Mountain",r:"Breezy Plains"}]],
+["bp-066","NO.066","Breezy Plains","Helgon","Earth","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Mountain",r:"Breezy Plains"}]],
+["bp-067","NO.067","Breezy Plains","Infergon","Fire","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["bp-068","NO.068","Breezy Plains","Cubbo","Earth","BREAK","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-069","NO.069","Breezy Plains","Grizbo","Earth","BREAK","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-070","NO.070","Breezy Plains","Pebbling","Earth","DPS","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-071","NO.071","Breezy Plains","Lavazar","Fire","DPS","Gamma Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-072","NO.072","Breezy Plains","Magmarex","Fire","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-073","NO.073","Breezy Plains","Geodeback","Earth","REGEN","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-074","NO.074","Breezy Plains","Minespine","Earth","REGEN","Nova Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-075","NO.075","Breezy Plains","Cozite","Light","Support","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-076","NO.076","Breezy Plains","Bailite","Light","Support","Nova Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-077","NO.077","Breezy Plains","Bulbly","Water","Heal","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-078","NO.078","Breezy Plains","Veilfloat","Water","Heal","Gamma Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-079","NO.079","Breezy Plains","Luminelle","Light","Heal","Nova Stage",[{n:"Basic",r:"Breezy Plains"},{n:"Rainfall",r:"Breezy Plains"},{n:"Prismana",r:"Breezy Plains"}]],
+["bp-080","NO.080","Breezy Plains","Fahloo","Grass","Support","Lumin Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-081","NO.081","Breezy Plains","Erlath","Earth","Support","Gamma Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["bp-082","NO.082","Breezy Plains","Besauce","Light","Support","Nova Stage",[{n:"Basic",r:"Breezy Plains"}]],
+["wi-083","NO.083","Whisperwake Isles","Reefish","Water","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Grotto",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"}]],
+["wi-084","NO.084","Whisperwake Isles","Coraliz","Water","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Grotto",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"}]],
+["wi-085","NO.085","Whisperwake Isles","Hypnowl","Dark","Support","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-086","NO.086","Whisperwake Isles","Mesmerowl","Dark","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-087","NO.087","Whisperwake Isles","Dewlop","Water","Heal","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Waterfall",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"}]],
+["wi-088","NO.088","Whisperwake Isles","Dewple","Water","Heal","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Waterfall",r:"Whisperwake Isles"}]],
+["wi-089","NO.089","Whisperwake Isles","Coinwisp","Light","Support","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coraldune",r:"Whisperwake Isles"},{n:"Snowfield",r:"Whisperwake Isles"}]],
+["wi-090","NO.090","Whisperwake Isles","Pouchwisp","Dark","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["wi-091","NO.091","Whisperwake Isles","Bubbeep","Water","Heal","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-092","NO.092","Whisperwake Isles","Glameep","Light","Heal","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["wi-093","NO.093","Whisperwake Isles","Popapus","Water","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"}]],
+["wi-094","NO.094","Whisperwake Isles","Gachapus","Water","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coastal",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
+["wi-095","NO.095","Whisperwake Isles","Sugarfish","Water","Heal","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Mountain",r:"Whisperwake Isles"}]],
+["wi-096","NO.096","Whisperwake Isles","Sugarslime","Water","Heal","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Mountain",r:"Whisperwake Isles"}]],
+["wi-097","NO.097","Whisperwake Isles","Sugartini","Water","Heal","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
+["wi-098","NO.098","Whisperwake Isles","Lilipole","Grass","REGEN","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-099","NO.099","Whisperwake Isles","Scrubbit","Grass","REGEN","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"}]],
+["wi-100","NO.100","Whisperwake Isles","Salabask","Fire","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-101","NO.101","Whisperwake Isles","Crocobask","Fire","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-102","NO.102","Whisperwake Isles","Puffby","Water","Support","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Valley",r:"Whisperwake Isles"},{n:"Springwater",r:"Whisperwake Isles"}]],
+["wi-103","NO.103","Whisperwake Isles","Buffby","Water","Support","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Valley",r:"Whisperwake Isles"},{n:"Springwater",r:"Whisperwake Isles"}]],
+["wi-104","NO.104","Whisperwake Isles","Royalby","Water","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["wi-105","NO.105","Whisperwake Isles","Saws","Water","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-106","NO.106","Whisperwake Isles","Whirlbite","Water","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"}]],
+["wi-107","NO.107","Whisperwake Isles","Prawnch","Water","BREAK","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-108","NO.108","Whisperwake Isles","Jabster","Water","BREAK","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"Whisperwake Isles"},{n:"Rainfall",r:"Whisperwake Isles"}]],
+["wi-109","NO.109","Whisperwake Isles","Jeglid","Lightning","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"}]],
+["wi-110","NO.110","Whisperwake Isles","Jeburst","Lightning","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["wi-111","NO.111","Whisperwake Isles","Ekrim","Dark","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["wi-112","NO.112","Whisperwake Isles","Malangel","Light","Support","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-113","NO.113","Whisperwake Isles","Malevsera","Dark","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-114","NO.114","Whisperwake Isles","Cheekie","Wind","Support","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"}]],
+["wi-115","NO.115","Whisperwake Isles","Wavwal","Water","Support","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Tempest",r:"Whisperwake Isles"}]],
+["wi-116","NO.116","Whisperwake Isles","Tempecho","Wind","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-117","NO.117","Whisperwake Isles","Tempelody","Wind","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-118","NO.118","Whisperwake Isles","Jarley","Earth","BREAK","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Snowfield",r:"Whisperwake Isles"}]],
+["wi-119","NO.119","Whisperwake Isles","Jargoyle","Earth","BREAK","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-120","NO.120","Whisperwake Isles","Jartillary","Fire","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-121","NO.121","Whisperwake Isles","Stroop","Water","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-122","NO.122","Whisperwake Isles","Streap","Water","DPS","Gamma Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-123","NO.123","Whisperwake Isles","Stromp","Water","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}]],
+["wi-124","NO.124","Whisperwake Isles","Tressix","Dark","DPS","Lumin Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Coraldune",r:"Whisperwake Isles"},{n:"Nighttime",r:"Whisperwake Isles"}]],
+["wi-125","NO.125","Whisperwake Isles","Stashix","Dark","DPS","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"},{n:"Nighttime",r:"Whisperwake Isles"}]],
+["s1-irisalis","NO.10001","S1 Keepsake","Irisalis","Grass","Heal","Nova Stage",[{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["s1-dazmand","NO.10002","S1 Keepsake","Dazmand","Light","Support","Lumin Stage",[{n:"Basic",r:"S1 Keepsake"}]],
+["s1-fulmintis","NO.10003","S1 Keepsake","Fulmintis","Lightning","DPS","Nova Stage",[{n:"Basic",r:"S1 Keepsake"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["s1-hoptail","NO.10004","S1 Keepsake","Hoptail","Grass","REGEN","Lumin Stage",[{n:"Basic",r:"S1 Keepsake"}]],
+["s1-hypnyto","NO.10006","S1 Keepsake","Hypnyto","Dark","Support","Nova Stage",[{n:"Basic",r:"S1 Keepsake"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["s1-jaguaraun","NO.10007","S1 Keepsake","Jaguaraun","Earth","BREAK","Nova Stage",[{n:"Basic",r:"S1 Keepsake"}]],
+["s2-frostwingel","NO.10008","S2 Keepsake","Frostwingel","Ice","DPS","Nova Stage",[{n:"Basic",r:"S2 Keepsake"},{n:"Prismana",r:"S2 Keepsake",ev:true}]],
+["s2-conchkid","NO.10009","S2 Keepsake","Conchkid","Water","REGEN","Lumin Stage",[{n:"Basic",r:"S2 Keepsake"},{n:"Prismana",r:"S2 Keepsake",ev:true}]],
+["s2-tempestra","NO.10010","S2 Keepsake","Tempestra","Wind","DPS","Nova Stage",[{n:"Basic",r:"S2 Keepsake"},{n:"Prismana",r:"S2 Keepsake",ev:true}]],
+["s1-sparkelf","NO.11001","S1 Keepsake","Sparkelf","Lightning","Support","Lumin Stage",[{n:"Basic",r:"S1 Keepsake"},{n:"Prismana",r:"S1 Keepsake",ev:true}]],
+["sp-99996","NO.99996","Whisperwake Isles","Lunara","Light","Support","Nova Stage",[{n:"Basic",r:"Whisperwake Isles"}],"sp-99998"],
+["sp-99998","NO.99998","Breezy Plains","Helion","Light","DPS","Nova Stage",[{n:"Basic",r:"Breezy Plains"}],"sp-99996"]
 ];
 
 const STORAGE_KEY = "aniilog_dex_v5";
@@ -710,7 +717,7 @@ function stepCardVariant(sid,delta,total){
 
 function isEventRegion(r){return r==="S1 Keepsake"||r==="S2 Keepsake"}
 function isEventPrismanaVariant(sp,v){
-  return Boolean(v && v.eventPrismana) || (String(v?.name||"").toLowerCase()==="prismana" && isEventRegion(sp.region));
+  return Boolean(v && v.eventPrismana) || (String(v?.name||"").toLowerCase()==="prismana" && (isEventRegion(v?.region)||isEventRegion(sp.region)));
 }
 function getWorkTier(sp,v){
   const isPris = String(v.name||"").toLowerCase()==="prismana";
@@ -719,6 +726,12 @@ function getWorkTier(sp,v){
   return v.easyOrDupe ? 2 : 3;
 }
 function isWorkEligible(sp,v){return getWorkTier(sp,v)<=2}
+function regionTagClass(reg){
+  if(reg==="Breezy Plains")return "reg-bp";
+  if(reg==="Whisperwake Isles")return "reg-wi";
+  if(isEventRegion(reg))return "reg-ev";
+  return "";
+}
 
 function normalizeAbilities(ab){
   const out={};
@@ -729,7 +742,7 @@ function normalizeAbilities(ab){
   });
   return out;
 }
-function normalizeVariant(v){
+function normalizeVariant(v,fallbackRegion="Breezy Plains"){
   let ranks=[];
   if(Array.isArray(v.ranks)) ranks=v.ranks.map(r=>r==="Perfect"?"Perfect 10":r).filter(r=>RANK_ORDER.includes(r));
   else if(v.rankCounts&&typeof v.rankCounts==="object"){
@@ -740,8 +753,9 @@ function normalizeVariant(v){
   const abilities=normalizeAbilities(v.abilities);
   const easyOrDupe=Boolean(v.easyOrDupe);
   const eventPrismana=Boolean(v.eventPrismana);
+  const region=String(v.region||fallbackRegion);
   const caught=Boolean(v.caught)||ranks.length>0||umbral||Object.keys(abilities).length>0||(Number(v.qty)||0)>0;
-  return { name:v.name, ...(v.element?{element:mapRockToEarth(v.element)}:{}), caught, ranks, umbral, abilities, easyOrDupe, ...(eventPrismana?{eventPrismana:true}:{}) };
+  return { name:v.name, region, ...(v.element?{element:mapRockToEarth(v.element)}:{}), caught, ranks, umbral, abilities, easyOrDupe, ...(eventPrismana?{eventPrismana:true}:{}) };
 }
 function mergeVariantProgress(base,extra){
   if(!extra)return base;
@@ -774,37 +788,37 @@ function sortByDexNumber(list){
 function buildFreshData(){
   return sortByDexNumber(BLANCO_ROSTER.map(r=>({
     id:r[0],dex:r[1],region:r[2],name:r[3],element:r[4],role:r[5],stage:r[6],exclusiveWith:r[8]||null,
-    variants:r[7].map(v=>typeof v==="object"?{name:v.n,element:v.e,caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false,...(v.ev?{eventPrismana:true}:{})}:{name:v,caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false})
+    variants:r[7].map(v=>({name:v.n,region:v.r||r[2],...(v.e?{element:v.e}:{}),caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false,...(v.ev?{eventPrismana:true}:{})}))
   })));
 }
 function syncMeta(list){
-  const map=new Map(BLANCO_ROSTER.map(r=>[r[0],r]));
   const spById=new Map((list||[]).map(sp=>[sp.id,sp]));
-  const mergedFromS1=new Map();
-  Object.entries(MERGED_S1_PRISMANA_BY_ID).forEach(([s1Id,targetId])=>{
-    const s1Sp=spById.get(s1Id);
-    if(s1Sp&&Array.isArray(s1Sp.variants)){
-      const pris=s1Sp.variants.find(v=>String(v.name||"").toLowerCase()==="prismana")||s1Sp.variants[0];
-      if(pris)mergedFromS1.set(targetId,normalizeVariant({...pris,name:"Prismana",eventPrismana:true}));
-    }
+  const mergedExtrasByTarget=new Map();
+  Object.entries(MERGED_ENTRIES_BY_ID).forEach(([srcId,cfg])=>{
+    const srcSp=spById.get(srcId);
+    if(!srcSp||!Array.isArray(srcSp.variants))return;
+    const arr=mergedExtrasByTarget.get(cfg.targetId)||[];
+    srcSp.variants.forEach(v=>{
+      const vName=cfg.forcePrismana?"Prismana":v.name;
+      arr.push(normalizeVariant({...v,name:vName,region:cfg.region,eventPrismana:cfg.forcePrismana?true:Boolean(v.eventPrismana)},cfg.region));
+    });
+    mergedExtrasByTarget.set(cfg.targetId,arr);
   });
   const synced=[];
   BLANCO_ROSTER.forEach(row=>{
     const sp=spById.get(row[0])||{id:row[0]};
     sp.dex=row[1];sp.region=row[2];sp.name=row[3];sp.element=row[4];sp.role=row[5];sp.stage=row[6];if(row[8])sp.exclusiveWith=row[8];
-    const existing=new Map((sp.variants||[]).map(v=>[v.name,normalizeVariant(v)]));
-    const s1Extra=mergedFromS1.get(row[0]);
+    const existingList=(sp.variants||[]).map(v=>normalizeVariant(v,row[2]));
+    const extraList=mergedExtrasByTarget.get(row[0])||[];
     sp.variants=row[7].map(rv=>{
-      const vName=typeof rv==="object"?rv.n:rv;
-      const vEl=typeof rv==="object"?mapRockToEarth(rv.e):undefined;
-      const isEv=Boolean(typeof rv==="object"&&rv.ev);
-      let prev=existing.get(vName);
+      const vName=rv.n,vRegion=rv.r||row[2],vEl=rv.e?mapRockToEarth(rv.e):undefined,isEv=Boolean(rv.ev);
+      let prev=existingList.find(x=>x.name===vName&&x.region===vRegion)||existingList.find(x=>x.name===vName);
       if(prev) prev=vEl?{...prev,element:vEl}:prev;
-      else prev={name:vName,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false};
-      if(isEv){
-        prev.eventPrismana=true;
-        if(s1Extra)prev=mergeVariantProgress(prev,s1Extra);
-      }
+      else prev={name:vName,region:vRegion,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false};
+      prev.region=vRegion;
+      if(isEv)prev.eventPrismana=true;
+      const extraMatch=extraList.find(x=>x.name===vName&&x.region===vRegion)||extraList.find(x=>x.name===vName);
+      if(extraMatch)prev=mergeVariantProgress(prev,extraMatch);
       return prev;
     });
     synced.push(sp);
@@ -919,7 +933,7 @@ function renderStats(){
 function renderRegionChoice(){
   const regs=Array.from(new Set(["Breezy Plains","Whisperwake Isles","S1 Keepsake","S2 Keepsake",...speciesList.map(s=>s.region)]));
   document.getElementById("regionSelect").innerHTML=`<option value="ALL" ${currentRegion==="ALL"?"selected":""}>All Regions (${speciesList.length})</option>`+
-    regs.map(r=>`<option value="${escapeHtml(r)}" ${currentRegion===r?"selected":""}>${escapeHtml(r)} (${speciesList.filter(s=>s.region===r).length})</option>`).join("");
+    regs.map(r=>`<option value="${escapeHtml(r)}" ${currentRegion===r?"selected":""}>${escapeHtml(r)} (${speciesList.filter(s=>s.region===r||s.variants.some(v=>v.region===r)).length})</option>`).join("");
 }
 function selectRegion(r){currentRegion=r;render();applyRoleUI()}
 
@@ -928,10 +942,11 @@ function getFilteredSpecies(){
   const rf=document.getElementById("filterRank").value,ef=document.getElementById("filterElement").value;
   const rlf=document.getElementById("filterRole").value,stf=document.getElementById("filterStage").value;
   return sortByDexNumber([...speciesList]).map(sp=>{
-    if(currentRegion!=="ALL"&&sp.region!==currentRegion)return null;
     if(rlf!=="ALL"&&sp.role!==rlf)return null;
     if(stf!=="ALL"&&sp.stage!==stf)return null;
     const mv=sp.variants.filter(v=>{
+      const vReg=v.region||sp.region;
+      if(currentRegion!=="ALL"&&vReg!==currentRegion&&sp.region!==currentRegion)return false;
       if(rf==="CAUGHT"&&!isCaught(v))return false;
       if(rf==="Missing"&&isCaught(v))return false;
       if(rf!=="ALL"&&rf!=="CAUGHT"&&rf!=="Missing"&&!v.ranks.includes(rf))return false;
@@ -944,7 +959,7 @@ function getFilteredSpecies(){
       }
       if(q){
         const abTxt=abKeys.map(k=>`${k} ${v.abilities[k]}`).join(" ");
-        const hay=`${sp.dex} ${sp.name} ${sp.region} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${abTxt} ${v.umbral?"umbral":""} ${v.eventPrismana?"s1 keepsake event prismana":""}`.toLowerCase();
+        const hay=`${sp.dex} ${sp.name} ${sp.region} ${vReg} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${abTxt} ${v.umbral?"umbral":""} ${v.eventPrismana?"event prismana":""}`.toLowerCase();
         if(!hay.includes(q))return false;
       }
       return true;
@@ -974,6 +989,7 @@ function render(){
     const rawIdx=selectedVariantIdx[sp.id];
     const activeVi=(typeof rawIdx==="number"&&rawIdx>=0&&rawIdx<totalVars)?rawIdx:0;
     const activeVar=sp.variants[activeVi]||sp.variants[0];
+    const activeReg=activeVar.region||sp.region;
     const pCode=getPortraitCode(sp,activeVi);
     const pUrl=getPortraitUrl(sp,activeVi);
     const primaryEl=mapRockToEarth(String(sp.element||"").split("/")[0].trim());
@@ -983,19 +999,23 @@ function render(){
     const switcherHtml=totalVars>1?`
       <div class="portrait-switcher">
         <button type="button" class="p-nav-btn" onclick="event.stopPropagation();stepCardVariant('${sp.id}',-1,${totalVars})" title="Previous appearance">‹</button>
-        <div class="p-dots">${sp.variants.map((vx,di)=>`<button type="button" class="p-dot ${di===activeVi?"active":""}" onclick="event.stopPropagation();setCardVariant('${sp.id}',${di})" title="${escapeHtml(vx.name)} (${getPortraitCode(sp,di)})"></button>`).join("")}</div>
+        <div class="p-dots">${sp.variants.map((vx,di)=>`<button type="button" class="p-dot ${di===activeVi?"active":""}" onclick="event.stopPropagation();setCardVariant('${sp.id}',${di})" title="${escapeHtml(vx.name)} • ${escapeHtml(vx.region||sp.region)} (${getPortraitCode(sp,di)})"></button>`).join("")}</div>
         <button type="button" class="p-nav-btn" onclick="event.stopPropagation();stepCardVariant('${sp.id}',1,${totalVars})" title="Next appearance">›</button>
-      </div>`:`<div style="font-size:.63rem;color:var(--text-dim);font-weight:700;">${escapeHtml(activeVar.name)}</div>`;
+      </div>`:`<div class="portrait-caption">${escapeHtml(activeVar.name)}<span>${escapeHtml(activeReg)}</span></div>`;
+
+    const captionHtml=totalVars>1?`<div class="portrait-caption">${escapeHtml(activeVar.name)}<span>${escapeHtml(activeReg)}</span></div>`:"";
 
     const varRows=sp.visibleVariants.map(v=>{
-      const ri=sp.variants.findIndex(o=>o.name===v.name);
+      const ri=sp.variants.findIndex(o=>o.name===v.name&&(o.region||sp.region)===(v.region||sp.region));
+      const vReg=v.region||sp.region;
       const isPris=String(v.name||"").toLowerCase()==="prismana";
       const isEvPris=isPris&&isEventPrismanaVariant(sp,v);
       const abEntries=Object.entries(v.abilities||{});
       const abHtml=abEntries.length?abEntries.map(([k,lv])=>`<span class="el-badge el-${escapeHtml(k)}">${ELEMENT_ICONS[k]||""} ${escapeHtml(k)} ${lv}</span>`).join(" "):`<span style="color:var(--text-dim);font-size:.72rem;">Not mapped</span>`;
-      const tierBadge=isPris?(isEvPris?`<span class="pill pill-tier3" title="S1 Keepsake / Event Prismana excluded from auto-assign">Event Prismana</span>`:`<button type="button" class="dupe-toggle ${v.easyOrDupe?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleDupe('${sp.id}',${ri})" title="Mark if easy to get or dupe so optimizer can use it">${v.easyOrDupe?"✓ Easy/Dupe":"Mark Easy/Dupe"}</button>`):"";
+      const regPill=`<span class="pill-var-region ${regionTagClass(vReg)}">${escapeHtml(vReg)}</span>`;
+      const tierBadge=isPris?(isEvPris?`<span class="pill pill-tier3" title="Event Prismana excluded from auto-assign">Event Prismana</span>`:`<button type="button" class="dupe-toggle ${v.easyOrDupe?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleDupe('${sp.id}',${ri})" title="Mark if easy to get or dupe so optimizer can use it">${v.easyOrDupe?"✓ Easy/Dupe":"Mark Easy/Dupe"}</button>`):"";
       return `<div class="var-row ${ri===activeVi?"previewing":""}" onclick="setCardVariant('${sp.id}',${ri})">
-        <div class="variant-badge">${escapeHtml(v.name)} ${v.element?renderElementIcons(v.element):""} ${tierBadge}</div>
+        <div class="variant-badge">${escapeHtml(v.name)} ${regPill} ${v.element?renderElementIcons(v.element):""} ${tierBadge}</div>
         <div>${blocked?`<span class="badge-counterpart">🔒 Locked</span>`:`<button type="button" class="caught-btn ${v.caught?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleCaught('${sp.id}',${ri})">${v.caught?"✓ Caught":"Mark Caught"}</button>`}</div>
         <div>${blocked?`—`:`<button type="button" class="picker-trigger ${rankButtonClass(v)} host-only-btn" ${dis} onclick="event.stopPropagation();openRankModal('${sp.id}',${ri})">${v.ranks.length?escapeHtml(v.ranks.join(", ")):"Set Rank"}</button>`}</div>
         <div class="ab-cell">${blocked?`—`:`${abHtml} <button type="button" class="picker-trigger host-only-btn" ${dis} onclick="event.stopPropagation();openAbilityModal('${sp.id}',${ri})">+ Map</button>`}</div>
@@ -1013,12 +1033,13 @@ function render(){
           ${exHtml}
         </div>
         <div class="portrait-col">
-          <div class="portrait-frame" title="${escapeHtml(sp.name)} (${escapeHtml(activeVar.name)}) — ${pUrl}">
+          <div class="portrait-frame" title="${escapeHtml(sp.name)} (${escapeHtml(activeVar.name)} • ${escapeHtml(activeReg)}) — ${pUrl}">
             <img src="${escapeHtml(pUrl)}" alt="${escapeHtml(sp.name)} ${escapeHtml(activeVar.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
             <div class="portrait-fallback" style="display:none;"><span class="pf-icon">${elIcon}</span><span>${escapeHtml(activeVar.name)}</span></div>
             <span class="portrait-code">${pCode}</span>
           </div>
           ${switcherHtml}
+          ${captionHtml}
         </div>
       </div>
       <div class="card-right">${varRows}</div>
@@ -1203,10 +1224,10 @@ function renderHome(){
   document.getElementById("homeContent").innerHTML=list.length?`<div class="sheet-wrap"><table><thead><tr><th>Workstation</th><th>Required</th><th>Level</th><th>Assigned Aniimo</th><th>Personality</th><th>Notes</th><th>Lock</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="sheet-wrap" style="padding:32px;text-align:center;color:var(--text-muted)">No workstations match your filter.</div>`;
 }
 
-function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0])}))))))}
+function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0,v.region||s.region])}))))))}
 function decodeSharePayload(code){
   try{let raw=code.trim();if(raw.includes("#view="))raw=raw.split("#view=")[1];else if(raw.includes("#dex="))raw=raw.split("#dex=")[1];else if(raw.includes("&dex="))raw=raw.split("&dex=")[1];
-    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>({name:a[0],caught:Boolean(a[1]),ranks:Array.isArray(a[2])?a[2]:[],umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),abilities:a[5]||{},easyOrDupe:Boolean(a[6]),...(a[7]?{eventPrismana:true}:{})}))}));
+    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>({name:a[0],caught:Boolean(a[1]),ranks:Array.isArray(a[2])?a[2]:[],umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),abilities:a[5]||{},easyOrDupe:Boolean(a[6]),...(a[7]?{eventPrismana:true}:{}),region:a[8]||s.r}))}));
   }catch(e){return null}
 }
 function buildDiscordShareMessage(code,viewUrl){const s=getCollectionSummary();return `**Aniilog Progress Update** (${s.caught}/${s.total} logged • ${s.pct}%)\nMapped Abilities: **${s.mapped}/${s.caught}** | Perfect 8/9/10: **${s.p8}/${s.p9}/${s.p10}** | 🌑 Umbral: **${s.umbral}**\nView Link: ${viewUrl}`}
@@ -1219,10 +1240,10 @@ function exitFriendCompare(){friendSpeciesList=null;document.getElementById("fri
 function importFriendAsMine(){if(!requireHost("apply")||!friendSpeciesList)return;speciesList=syncMeta(sortByDexNumber(JSON.parse(JSON.stringify(friendSpeciesList))));saveState();exitFriendCompare();showToast("✓ Applied!")}
 
 function exportCSV(){
-  const lines=[["WikiNo","Region","Species","Element","Role","Stage","Variant","Caught","Ranks","Abilities","Umbral","EasyOrDupe","EventPrismana"].join(",")];
+  const lines=[["WikiNo","SpeciesRegion","Species","Element","Role","Stage","Variant","VariantRegion","Caught","Ranks","Abilities","Umbral","EasyOrDupe","EventPrismana"].join(",")];
   sortByDexNumber([...speciesList]).forEach(sp=>sp.variants.forEach(v=>{
     const ab=Object.entries(v.abilities||{}).map(([k,l])=>`${k} ${l}`).join(" | ");
-    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,v.caught?"Yes":"No",`"${v.ranks.join(" | ")}"`,`"${ab}"`,v.umbral?"Yes":"No",v.easyOrDupe?"Yes":"No",v.eventPrismana?"Yes":"No"].join(","));
+    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.region||sp.region}"`,v.caught?"Yes":"No",`"${v.ranks.join(" | ")}"`,`"${ab}"`,v.umbral?"Yes":"No",v.easyOrDupe?"Yes":"No",v.eventPrismana?"Yes":"No"].join(","));
   }));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"}));a.download="aniilog_export.csv";a.click();showToast("Exported CSV!");
 }
