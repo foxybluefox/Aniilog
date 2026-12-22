@@ -8,38 +8,35 @@
   :root{
     --bg-deep:#060a18;
     --bg-panel:rgba(13,22,48,.78);
-    --bg-card:rgba(20,34,72,.82);
-    --bg-card-hover:rgba(29,48,99,.92);
-    --bg-input:rgba(8,14,32,.86);
+    --bg-card:rgba(16,28,60,.86);
+    --bg-card-hover:rgba(24,40,84,.94);
+    --bg-input:rgba(8,14,32,.88);
     --border:rgba(88,132,255,.26);
-    --border-bright:rgba(56,189,248,.55);
+    --border-bright:rgba(56,189,248,.58);
     --accent-1:#14b8a6;
     --accent-2:#38bdf8;
     --accent-3:#a855f7;
     --prism-gold:#fbbf24;
-    --gold-soft:rgba(251,191,36,.16);
     --umbral:#c084fc;
     --umbral-soft:rgba(192,132,252,.2);
-    --emerald:#34d399;
-    --rose:#fb7185;
-    --discord:#5865f2;
     --text-main:#f8fafc;
     --text-muted:#94a3b8;
     --text-dim:#64748b;
     --shadow:0 16px 40px rgba(2,6,23,.65);
-    --glow:0 0 28px rgba(56,189,248,.18);
+    --glow:0 0 28px rgba(56,189,248,.2);
   }
-  body[data-theme="crimson"]{--bg-deep:#12060c;--bg-panel:rgba(36,12,24,.78);--bg-card:rgba(51,17,34,.84);--bg-card-hover:rgba(69,22,46,.92);--bg-input:rgba(22,7,14,.86);--border:rgba(244,63,94,.28);--border-bright:rgba(251,113,133,.55);--accent-1:#f43f5e;--accent-2:#fb7185;--accent-3:#fb923c;--glow:0 0 28px rgba(244,63,94,.2)}
-  body[data-theme="emerald"]{--bg-deep:#05120f;--bg-panel:rgba(11,36,30,.78);--bg-card:rgba(16,51,43,.84);--bg-card-hover:rgba(22,69,58,.92);--bg-input:rgba(6,22,18,.86);--border:rgba(16,185,129,.28);--border-bright:rgba(52,211,153,.55);--accent-1:#10b981;--accent-2:#34d399;--accent-3:#2dd4bf;--glow:0 0 28px rgba(16,185,129,.2)}
-  body[data-theme="violet"]{--bg-deep:#0c0618;--bg-panel:rgba(25,13,48,.78);--bg-card:rgba(36,19,69,.84);--bg-card-hover:rgba(49,26,92,.92);--bg-input:rgba(16,8,32,.86);--border:rgba(168,85,247,.3);--border-bright:rgba(192,132,252,.55);--accent-1:#a855f7;--accent-2:#c084fc;--accent-3:#ec4899;--glow:0 0 28px rgba(168,85,247,.22)}
-  body[data-theme="amber"]{--bg-deep:#120c04;--bg-panel:rgba(36,25,9,.78);--bg-card:rgba(51,35,13,.84);--bg-card-hover:rgba(69,47,18,.92);--bg-input:rgba(22,14,5,.86);--border:rgba(245,158,11,.28);--border-bright:rgba(251,191,36,.55);--accent-1:#f59e0b;--accent-2:#fbbf24;--accent-3:#fb7185;--glow:0 0 28px rgba(245,158,11,.2)}
+  body[data-theme="crimson"]{--bg-deep:#12060c;--bg-panel:rgba(36,12,24,.78);--bg-card:rgba(48,16,32,.86);--bg-card-hover:rgba(66,22,44,.94);--bg-input:rgba(22,7,14,.88);--border:rgba(244,63,94,.28);--border-bright:rgba(251,113,133,.58);--accent-1:#f43f5e;--accent-2:#fb7185;--accent-3:#fb923c;--glow:0 0 28px rgba(244,63,94,.22)}
+  body[data-theme="emerald"]{--bg-deep:#05120f;--bg-panel:rgba(11,36,30,.78);--bg-card:rgba(14,48,40,.86);--bg-card-hover:rgba(20,66,55,.94);--bg-input:rgba(6,22,18,.88);--border:rgba(16,185,129,.28);--border-bright:rgba(52,211,153,.58);--accent-1:#10b981;--accent-2:#34d399;--accent-3:#2dd4bf;--glow:0 0 28px rgba(16,185,129,.22)}
+  body[data-theme="violet"]{--bg-deep:#0c0618;--bg-panel:rgba(25,13,48,.78);--bg-card:rgba(34,18,64,.86);--bg-card-hover:rgba(48,25,90,.94);--bg-input:rgba(16,8,32,.88);--border:rgba(168,85,247,.3);--border-bright:rgba(192,132,252,.58);--accent-1:#a855f7;--accent-2:#c084fc;--accent-3:#ec4899;--glow:0 0 28px rgba(168,85,247,.24)}
+  body[data-theme="amber"]{--bg-deep:#120c04;--bg-panel:rgba(36,25,9,.78);--bg-card:rgba(48,33,12,.86);--bg-card-hover:rgba(66,45,16,.94);--bg-input:rgba(22,14,5,.88);--border:rgba(245,158,11,.28);--border-bright:rgba(251,191,36,.58);--accent-1:#f59e0b;--accent-2:#fbbf24;--accent-3:#fb7185;--glow:0 0 28px rgba(245,158,11,.22)}
+
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
     background:
-      radial-gradient(circle at 12% 10%, rgba(56,189,248,.16), transparent 34%),
-      radial-gradient(circle at 88% 12%, rgba(168,85,247,.16), transparent 36%),
-      radial-gradient(circle at 50% 95%, rgba(20,184,166,.12), transparent 40%),
+      radial-gradient(circle at 12% 8%, rgba(56,189,248,.18), transparent 36%),
+      radial-gradient(circle at 86% 10%, rgba(168,85,247,.18), transparent 38%),
+      radial-gradient(circle at 50% 94%, rgba(20,184,166,.14), transparent 42%),
       var(--bg-deep);
     background-attachment:fixed;
     color:var(--text-main);
@@ -50,39 +47,66 @@
   }
   .prism-bar{height:4px;width:100%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2),var(--accent-3),var(--prism-gold),var(--accent-1));background-size:200% 100%;animation:shimmer 8s linear infinite}
   @keyframes shimmer{0%{background-position:0% 0}100%{background-position:200% 0}}
-  header{background:rgba(8,14,32,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40;padding:12px 22px}
+
+  header{background:rgba(8,14,32,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40;padding:12px 22px}
   .header-top{max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
   .brand{display:flex;align-items:center;gap:12px}
-  .brand-logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2) 55%,var(--accent-3));display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;box-shadow:0 6px 20px rgba(56,189,248,.35)}
-  .brand h1{font-size:1.35rem;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,var(--accent-2),#e9d5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .brand p{font-size:.75rem;color:var(--text-muted);font-weight:500}
+  .brand-logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2) 52%,var(--accent-3));display:grid;place-items:center;font-weight:900;font-size:21px;color:#fff;box-shadow:0 6px 22px rgba(56,189,248,.38);border:1px solid rgba(255,255,255,.22)}
+  .brand h1{font-size:1.38rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(90deg,#fff,var(--accent-2),#e9d5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .brand p{font-size:.73rem;color:var(--text-muted);font-weight:500}
   .header-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+
   button,select,input,textarea{font-family:inherit;color:var(--text-main)}
-  .btn{background:var(--bg-card);border:1px solid var(--border);padding:7px 12px;border-radius:10px;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .16s ease}
+  .btn{background:var(--bg-card);border:1px solid var(--border);padding:7px 12px;border-radius:10px;font-size:.77rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .16s ease}
   .btn:hover:not(:disabled){border-color:var(--border-bright);background:var(--bg-card-hover);transform:translateY(-1px)}
   .btn:disabled,select:disabled,input:disabled{opacity:.48;cursor:not-allowed;transform:none}
-  .btn-save{background:linear-gradient(135deg,var(--accent-1),#059669);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.25)}
-  .btn-gold{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.5);color:#fde68a}
-  .btn-discord{background:rgba(88,101,242,.25);border-color:rgba(114,137,218,.65);color:#e0e7ff}
+  .btn-save{background:linear-gradient(135deg,var(--accent-1),#059669);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.28)}
+  .btn-gold{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.52);color:#fde68a}
+  .btn-discord{background:rgba(88,101,242,.26);border-color:rgba(114,137,218,.65);color:#e0e7ff}
   .btn-danger{background:rgba(244,63,94,.18);border-color:rgba(244,63,94,.55);color:#fda4af}
-  .color-select-btn{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:.78rem;font-weight:700}
+  .color-select-btn{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:.77rem;font-weight:700}
   .color-select-btn option{background:#0e1936}
-  .container{max-width:1480px;width:100%;margin:0 auto;padding:18px 22px 42px;flex:1}
+
+  .container{max-width:1480px;width:100%;margin:0 auto;padding:18px 22px 44px;flex:1}
   .view-tabs{display:inline-flex;gap:6px;background:var(--bg-panel);backdrop-filter:blur(12px);border:1px solid var(--border);padding:5px;border-radius:14px;margin-bottom:16px;flex-wrap:wrap;box-shadow:var(--shadow)}
-  .tab-btn{background:transparent;border:none;color:var(--text-muted);padding:9px 18px;border-radius:10px;font-size:.86rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .16s}
+  .tab-btn{background:transparent;border:none;color:var(--text-muted);padding:9px 20px;border-radius:10px;font-size:.82rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .16s}
   .tab-btn:hover{color:#fff;background:rgba(255,255,255,.06)}
-  .tab-btn.active{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#04111d;box-shadow:0 4px 16px rgba(56,189,248,.3)}
+  .tab-btn.active{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#04111d;box-shadow:0 4px 16px rgba(56,189,248,.34)}
+
   .lock-banner,.friend-banner{display:none;border-radius:12px;padding:10px 15px;margin-bottom:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.81rem;backdrop-filter:blur(10px)}
   .lock-banner{background:rgba(168,85,247,.18);border:1px solid rgba(192,132,252,.55)}
   .friend-banner{background:rgba(20,184,166,.18);border:1px solid var(--accent-2)}
   .lock-banner.active,.friend-banner.active{display:flex}
-  .stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-bottom:14px}
-  .stat-card{background:var(--bg-panel);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:14px;padding:11px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-  .stat-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 60%);pointer-events:none}
-  .stat-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:3px;font-weight:700}
-  .stat-val{font-size:1.25rem;font-weight:900;color:#fff}
-  .stat-sub{font-size:.68rem;color:var(--text-dim);margin-top:2px}
-  .toolbar{background:var(--bg-panel);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:14px;padding:11px 13px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:var(--shadow)}
+
+  /* Ornate Gauge Stat Cards */
+  .stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+  .stat-card{
+    background:linear-gradient(145deg,rgba(16,28,60,.88),rgba(8,14,32,.9));
+    backdrop-filter:blur(12px);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:14px 16px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    position:relative;
+    overflow:hidden;
+  }
+  .stat-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 50%,rgba(56,189,248,.12),transparent 60%);pointer-events:none}
+  .stat-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:3px;font-weight:800}
+  .stat-val{font-size:1.36rem;font-weight:900;color:#fff;letter-spacing:-.01em}
+  .stat-sub{font-size:.69rem;color:var(--text-dim);margin-top:2px}
+  .stat-gauge{
+    width:52px;height:52px;border-radius:50%;flex:0 0 52px;
+    display:grid;place-items:center;font-size:1.2rem;
+    background:radial-gradient(circle,#080f24 60%,transparent 62%),conic-gradient(var(--gauge-c,var(--accent-2)) var(--pct,100%),rgba(255,255,255,.08) 0);
+    box-shadow:0 0 16px rgba(56,189,248,.18);
+    border:1px solid rgba(255,255,255,.12);
+  }
+
+  .toolbar{background:var(--bg-panel);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:14px;padding:11px 13px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:var(--shadow)}
   .search-box{flex:1 1 200px}
   .search-box input{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:10px;padding:7px 12px;font-size:.82rem}
   .toolbar select{background:var(--bg-input);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:.79rem;font-weight:600}
@@ -90,38 +114,108 @@
   .filter-chip{background:var(--bg-card);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;color:var(--text-muted);transition:all .15s}
   .filter-chip:hover{border-color:var(--border-bright);color:#fff}
   .filter-chip.active{background:rgba(56,189,248,.22);border-color:var(--accent-2);color:#e0f2fe;box-shadow:0 0 12px rgba(56,189,248,.25)}
-  .el-badge{font-size:.73rem;padding:2px 8px;border-radius:999px;font-weight:800;display:inline-flex;align-items:center;gap:4px;line-height:1.25;border:1px solid rgba(255,255,255,.08)}
-  .el-Fire{background:rgba(249,115,22,.22);color:#fdba74}
-  .el-Water{background:rgba(14,165,233,.22);color:#7dd3fc}
-  .el-Grass{background:rgba(34,197,94,.22);color:#86efac}
-  .el-Earth,.el-Rock{background:rgba(217,119,6,.24);color:#fcd34d}
-  .el-Lightning{background:rgba(234,179,8,.22);color:#fde047}
-  .el-Ice{background:rgba(103,232,249,.22);color:#a5f3fc}
-  .el-Wind{background:rgba(45,212,191,.22);color:#5eead4}
-  .el-Dark{background:rgba(168,85,247,.26);color:#d8b4fe}
-  .el-Light{background:rgba(254,240,138,.22);color:#fef08a}
-  .el-Hauling{background:rgba(251,146,60,.22);color:#fed7aa}
-  .el-Artisanship{background:rgba(251,191,36,.22);color:#fde68a}
-  .el-Leisure{background:rgba(99,102,241,.26);color:#c7d2fe}
-  .el-Perfumery{background:rgba(244,114,182,.22);color:#fbcfe8}
-  .sheet-wrap{background:var(--bg-panel);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;overflow-x:auto;box-shadow:var(--shadow)}
-  table{width:100%;border-collapse:collapse;min-width:980px}
-  th{background:rgba(6,11,26,.85);color:var(--accent-2);font-size:.69rem;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:12px 12px;border-bottom:1px solid var(--border);font-weight:800}
-  td{padding:10px 12px;border-bottom:1px solid rgba(88,132,255,.14);font-size:.82rem;vertical-align:middle}
-  tr.species-start td{border-top:1px solid rgba(88,132,255,.26)}
-  tbody tr:hover td{background:rgba(56,189,248,.04)}
-  .species-cell{background:rgba(6,11,26,.42);border-right:1px solid rgba(88,132,255,.18);vertical-align:top;padding-top:12px;width:238px}
-  .dex-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.71rem;color:var(--accent-2);font-weight:800;letter-spacing:.03em}
-  .species-title{font-size:.98rem;font-weight:800;color:#fff;margin-top:2px}
-  .meta-pills{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px}
-  .pill{font-size:.66rem;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-muted);font-weight:700}
+
+  /* Element Badges */
+  .el-badge{font-size:.71rem;padding:2px 8px;border-radius:999px;font-weight:800;display:inline-flex;align-items:center;gap:4px;line-height:1.25;border:1px solid rgba(255,255,255,.1)}
+  .el-Fire{background:rgba(249,115,22,.24);color:#fdba74;border-color:rgba(249,115,22,.4)}
+  .el-Water{background:rgba(14,165,233,.24);color:#7dd3fc;border-color:rgba(14,165,233,.4)}
+  .el-Grass{background:rgba(34,197,94,.24);color:#86efac;border-color:rgba(34,197,94,.4)}
+  .el-Earth,.el-Rock{background:rgba(217,119,6,.26);color:#fcd34d;border-color:rgba(217,119,6,.42)}
+  .el-Lightning{background:rgba(234,179,8,.24);color:#fde047;border-color:rgba(234,179,8,.42)}
+  .el-Ice{background:rgba(103,232,249,.24);color:#a5f3fc;border-color:rgba(103,232,249,.42)}
+  .el-Wind{background:rgba(45,212,191,.24);color:#5eead4;border-color:rgba(45,212,191,.42)}
+  .el-Dark{background:rgba(168,85,247,.28);color:#d8b4fe;border-color:rgba(168,85,247,.45)}
+  .el-Light{background:rgba(254,240,138,.24);color:#fef08a;border-color:rgba(254,240,138,.45)}
+  .el-Hauling{background:rgba(251,146,60,.24);color:#fed7aa}
+  .el-Artisanship{background:rgba(251,191,36,.24);color:#fde68a}
+  .el-Leisure{background:rgba(99,102,241,.28);color:#c7d2fe}
+  .el-Perfumery{background:rgba(244,114,182,.24);color:#fbcfe8}
+
+  /* Ornate Aniimo Archive Cards */
+  .archive-list{display:flex;flex-direction:column;gap:14px}
+  .aniimo-card{
+    --el-glow:rgba(56,189,248,.48);
+    --el-tint:rgba(56,189,248,.09);
+    background:linear-gradient(135deg,rgba(12,21,46,.92),rgba(8,14,32,.92));
+    backdrop-filter:blur(14px);
+    border:1.5px solid color-mix(in srgb,var(--el-glow) 60%,transparent);
+    border-radius:18px;
+    box-shadow:0 12px 34px rgba(2,6,23,.68),0 0 22px color-mix(in srgb,var(--el-glow) 22%,transparent);
+    display:grid;
+    grid-template-columns:288px 1fr;
+    overflow:hidden;
+    position:relative;
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .aniimo-card:hover{transform:translateY(-1px);box-shadow:0 16px 40px rgba(2,6,23,.78),0 0 28px color-mix(in srgb,var(--el-glow) 34%,transparent)}
+  .aniimo-card[data-el="Fire"]{--el-glow:#f97316;--el-tint:rgba(249,115,22,.13)}
+  .aniimo-card[data-el="Water"]{--el-glow:#38bdf8;--el-tint:rgba(56,189,248,.13)}
+  .aniimo-card[data-el="Grass"]{--el-glow:#22c55e;--el-tint:rgba(34,197,94,.13)}
+  .aniimo-card[data-el="Earth"],.aniimo-card[data-el="Rock"]{--el-glow:#f59e0b;--el-tint:rgba(245,158,11,.13)}
+  .aniimo-card[data-el="Lightning"]{--el-glow:#eab308;--el-tint:rgba(234,179,8,.13)}
+  .aniimo-card[data-el="Ice"]{--el-glow:#67e8f9;--el-tint:rgba(103,232,249,.13)}
+  .aniimo-card[data-el="Wind"]{--el-glow:#2dd4bf;--el-tint:rgba(45,212,191,.13)}
+  .aniimo-card[data-el="Dark"]{--el-glow:#a855f7;--el-tint:rgba(168,85,247,.16)}
+  .aniimo-card[data-el="Light"]{--el-glow:#fde047;--el-tint:rgba(253,224,71,.13)}
+
+  .card-left{
+    background:linear-gradient(160deg,var(--el-tint),rgba(6,11,26,.78) 70%);
+    border-right:1px solid color-mix(in srgb,var(--el-glow) 28%,transparent);
+    padding:14px 14px 14px 16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .card-meta{flex:1;min-width:0}
+  .dex-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.71rem;color:var(--el-glow);font-weight:900;letter-spacing:.05em}
+  .species-title{font-size:1.12rem;font-weight:900;color:#fff;margin:2px 0 3px;line-height:1.15}
+  .region-sub{font-size:.73rem;color:var(--text-muted);font-weight:600;margin-bottom:7px}
+  .meta-pills{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+  .pill{font-size:.65rem;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-muted);font-weight:700}
   .pill-region{color:var(--accent-2);background:rgba(56,189,248,.12)}
-  .pill-role{color:#fde68a;background:rgba(251,191,36,.12)}
-  .pill-tier3{color:#fda4af;background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.35)}
-  .variant-badge{font-weight:700;color:#f1f5f9;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .caught-btn{background:var(--bg-input);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:.74rem;font-weight:800;cursor:pointer;color:var(--text-muted);display:inline-flex;align-items:center;gap:5px;transition:all .15s}
-  .caught-btn.active{background:rgba(16,185,129,.22);border-color:#34d399;color:#a7f3d0;box-shadow:0 0 12px rgba(16,185,129,.25)}
-  .picker-trigger,.umbral-toggle,.dupe-toggle{background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:5px 9px;font-size:.74rem;font-weight:700;cursor:pointer;color:var(--text-muted);display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;transition:all .15s}
+  .pill-role{color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.28)}
+  .pill-tier3{color:#fda4af;background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.38)}
+
+  /* Portrait Frame + Multi-Appearance Switcher */
+  .portrait-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 96px}
+  .portrait-frame{
+    width:96px;height:112px;border-radius:12px;
+    background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--el-glow) 28%,transparent),rgba(6,11,26,.94) 76%);
+    border:1.5px solid color-mix(in srgb,var(--el-glow) 68%,rgba(255,255,255,.2));
+    box-shadow:inset 0 0 18px color-mix(in srgb,var(--el-glow) 20%,transparent),0 6px 16px rgba(0,0,0,.45);
+    display:grid;place-items:center;overflow:hidden;position:relative;padding:4px;
+  }
+  .portrait-frame img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+  .portrait-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:var(--text-muted);font-size:.63rem;font-weight:800;padding:4px}
+  .portrait-fallback .pf-icon{font-size:1.75rem;filter:drop-shadow(0 0 8px var(--el-glow))}
+  .portrait-code{position:absolute;bottom:3px;right:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.57rem;color:rgba(255,255,255,.68);background:rgba(4,8,20,.72);padding:1px 4px;border-radius:4px}
+  .portrait-switcher{display:flex;align-items:center;justify-content:center;gap:4px;width:100%}
+  .p-nav-btn{width:20px;height:20px;border-radius:6px;border:1px solid var(--border);background:rgba(8,14,32,.85);color:#e2e8f0;font-size:.75rem;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+  .p-nav-btn:hover{border-color:var(--el-glow);color:#fff}
+  .p-dots{display:flex;gap:3px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:48px}
+  .p-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);border:none;cursor:pointer;padding:0}
+  .p-dot.active{background:var(--el-glow);box-shadow:0 0 6px var(--el-glow);transform:scale(1.2)}
+
+  /* Right Variant Rows */
+  .card-right{display:flex;flex-direction:column;justify-content:center}
+  .var-row{
+    display:grid;
+    grid-template-columns:minmax(150px,1.25fr) auto auto minmax(160px,1.4fr) auto;
+    align-items:center;
+    gap:10px;
+    padding:10px 16px;
+    border-bottom:1px solid rgba(88,132,255,.14);
+    cursor:pointer;
+    transition:background .14s ease;
+  }
+  .var-row:last-child{border-bottom:none}
+  .var-row:hover{background:rgba(255,255,255,.03)}
+  .var-row.previewing{background:linear-gradient(90deg,color-mix(in srgb,var(--el-glow) 16%,transparent),transparent 70%)}
+  .variant-badge{font-weight:800;font-size:.86rem;color:#f1f5f9;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+  .caught-btn{background:var(--bg-input);border:1px solid var(--border);border-radius:999px;padding:5px 13px;font-size:.73rem;font-weight:800;cursor:pointer;color:var(--text-muted);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:all .15s}
+  .caught-btn.active{background:rgba(16,185,129,.22);border-color:#34d399;color:#a7f3d0;box-shadow:0 0 12px rgba(16,185,129,.26)}
+  .picker-trigger,.umbral-toggle,.dupe-toggle{background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:5px 9px;font-size:.73rem;font-weight:700;cursor:pointer;color:var(--text-muted);display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;white-space:nowrap;transition:all .15s}
   .picker-trigger:hover:not(:disabled),.umbral-toggle:hover:not(:disabled),.dupe-toggle:hover:not(:disabled){border-color:var(--border-bright);color:#fff}
   .picker-trigger.active-emerald{background:rgba(16,185,129,.18);border-color:#34d399;color:#6ee7b7}
   .picker-trigger.active-sapphire{background:rgba(37,99,235,.22);border-color:#38bdf8;color:#93c5fd}
@@ -130,8 +224,21 @@
   .picker-trigger.active-perfect{background:rgba(250,204,21,.22);border-color:#facc15;color:#fef08a;box-shadow:0 0 12px rgba(250,204,21,.18)}
   .umbral-toggle.active{background:var(--umbral-soft);border-color:var(--umbral);color:#f3e8ff}
   .dupe-toggle.active{background:rgba(56,189,248,.22);border-color:#38bdf8;color:#bae6fd}
-  .legendary-mutual-notice{background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.5);border-radius:8px;padding:5px 8px;font-size:.7rem;margin-top:6px;color:#fde68a}
+  .ab-cell{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .legendary-mutual-notice{background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.5);border-radius:8px;padding:4px 7px;font-size:.67rem;margin-top:6px;color:#fde68a}
   .badge-counterpart{background:rgba(168,85,247,.2);color:#d8b4fe;border:1px solid rgba(168,85,247,.45);font-size:.7rem;padding:3px 8px;border-radius:7px;font-weight:700}
+
+  @media (max-width:980px){
+    .aniimo-card{grid-template-columns:1fr}
+    .card-left{border-right:none;border-bottom:1px solid color-mix(in srgb,var(--el-glow) 28%,transparent)}
+    .var-row{grid-template-columns:1fr auto;row-gap:7px}
+  }
+
+  /* Workstations Table + Optimizer */
+  .sheet-wrap{background:var(--bg-panel);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;overflow-x:auto;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;min-width:920px}
+  th{background:rgba(6,11,26,.85);color:var(--accent-2);font-size:.69rem;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:12px 12px;border-bottom:1px solid var(--border);font-weight:800}
+  td{padding:10px 12px;border-bottom:1px solid rgba(88,132,255,.14);font-size:.82rem;vertical-align:middle}
   .pers-pairs{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
   .pers-pair{display:inline-flex;align-items:center;gap:2px;background:rgba(8,14,32,.7);border:1px solid rgba(88,132,255,.32);border-radius:999px;padding:2px}
   .pers-circle{width:23px;height:23px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-muted);font-size:.69rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1}
@@ -154,7 +261,8 @@
   .req-pink{background:rgba(244,114,182,.18);color:#fbcfe8;border:1px solid rgba(244,114,182,.4)}
   .lock-btn{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:.74rem;cursor:pointer;color:var(--text-muted)}
   .lock-btn.active{background:rgba(251,191,36,.18);border-color:#fbbf24;color:#fde68a}
-  .ab-cell{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+
+  /* Modals */
   .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
   .modal-backdrop.open{display:flex}
   .modal{background:rgba(13,22,48,.96);border:1px solid var(--border-bright);border-radius:16px;max-width:660px;width:100%;max-height:90vh;overflow-y:auto;padding:20px;box-shadow:var(--shadow),var(--glow)}
@@ -199,7 +307,7 @@
       <div class="brand-logo">✦</div>
       <div>
         <h1>Aniilog</h1>
-        <p>Unofficial Fan Tracker • Log &amp; Workstation Optimizer</p>
+        <p>Unofficial Fan Tracker • Creature Logs &amp; Workstation Optimizer</p>
       </div>
     </div>
     <div class="header-actions">
@@ -237,8 +345,8 @@
   </div>
 
   <div class="view-tabs">
-    <button type="button" class="tab-btn active" id="tabDex" onclick="switchTab('dex')">📘 Aniilog Collection</button>
-    <button type="button" class="tab-btn" id="tabHome" onclick="switchTab('home')">🏠 Home / Workstations</button>
+    <button type="button" class="tab-btn active" id="tabDex" onclick="switchTab('dex')">📘 Aniimo Archives</button>
+    <button type="button" class="tab-btn" id="tabHome" onclick="switchTab('home')">🏠 Workstations &amp; Bases</button>
   </div>
 
   <div id="dexSection">
@@ -408,6 +516,7 @@ const DEFAULT_HOME_STATIONS = [
   { id:"st-blazing-stove", name:"Blazing stove", group:"Workstation", level:"", reqElement:"Fire", reqTrait:"N", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:"N",p3:null,p4:null} },
   { id:"st-pickling-jar", name:"Pickling jar", group:"Workstation", level:"", reqElement:"Dark", reqTrait:"P", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:null,p3:null,p4:"P"} }
 ];
+
 const BLANCO_ROSTER = [
 ["bp-001","NO.001","Breezy Plains","Emberpup","Fire","DPS","Lumin Stage",["Basic",{n:"Highland",e:"Fire / Earth"},"Timberline"]],
 ["bp-002","NO.002","Breezy Plains","Flameruff","Fire","DPS","Gamma Stage",["Basic",{n:"Highland",e:"Fire / Earth"},"Timberline"]],
@@ -521,8 +630,8 @@ const BLANCO_ROSTER = [
 ["wi-099","NO.099","Whisperwake Isles","Scrubbit","Grass","REGEN","Nova Stage",["Basic","Rainfall"]],
 ["wi-100","NO.100","Whisperwake Isles","Salabask","Fire","DPS","Lumin Stage",["Basic"]],
 ["wi-101","NO.101","Whisperwake Isles","Crocobask","Fire","DPS","Nova Stage",["Basic"]],
-["wi-102","NO.102","Whisperwake Isles","Puffby","Water","Support","Lumin Stage",["Basic","Valley"]],
-["wi-103","NO.103","Whisperwake Isles","Buffby","Water","Support","Gamma Stage",["Basic"]],
+["wi-102","NO.102","Whisperwake Isles","Puffby","Water","Support","Lumin Stage",["Basic","Valley","Springwater"]],
+["wi-103","NO.103","Whisperwake Isles","Buffby","Water","Support","Gamma Stage",["Basic","Valley","Springwater"]],
 ["wi-104","NO.104","Whisperwake Isles","Royalby","Water","Support","Nova Stage",["Basic"]],
 ["s1-royalby","NO.104","S1 Keepsake","Royalby","Water","Support","Nova Stage",["Prismana"]],
 ["wi-105","NO.105","Whisperwake Isles","Saws","Water","DPS","Lumin Stage",["Basic"]],
@@ -570,6 +679,7 @@ const EXCLUSIVE_CHOICE_KEY = "aniilog_exclusive_choice_v1";
 let speciesList = [], homeStations = [], friendSpeciesList = null, currentRegion = "ALL", currentTab = "dex";
 let filterUnmapped = false, filterWorkEligible = false;
 let activeTarget = null, isHost = true, hostSecret = "", lockedExclusive = null;
+let selectedVariantIdx = {}; // sp.id -> variant index for card portrait preview
 let memFallback = null, memHome = null, memTheme = null, memHostKey = null, memExclusive = null;
 
 function safeGet(k,fb){try{return window.localStorage.getItem(k)}catch(e){return fb}}
@@ -577,11 +687,26 @@ function safeSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){if(k===STORA
 function escapeHtml(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function mapRockToEarth(el){return String(el||"").replace(/\bRock\b/g,"Earth")}
 
+function getDexDigits(dex){const m=String(dex||"").match(/(\d+)/);return m?m[1]:"000"}
+function getPortraitCode(sp,vi){return `${getDexDigits(sp.dex)}.${vi+1}`}
+function getPortraitUrl(sp,vi){return `images/${getPortraitCode(sp,vi)}.png`}
+function setCardVariant(sid,vi){
+  selectedVariantIdx[sid]=vi;
+  render();
+  applyRoleUI();
+}
+function stepCardVariant(sid,delta,total){
+  const cur=selectedVariantIdx[sid]||0;
+  selectedVariantIdx[sid]=(cur+delta+total)%total;
+  render();
+  applyRoleUI();
+}
+
 function isEventRegion(r){return r==="S1 Keepsake"||r==="S2 Keepsake"}
 function getWorkTier(sp,v){
   const isPris = String(v.name||"").toLowerCase()==="prismana";
-  if(!isPris) return 1; // Standard + Basic event Aniimo
-  if(isEventRegion(sp.region)) return 3; // Event Prismana excluded by default
+  if(!isPris) return 1;
+  if(isEventRegion(sp.region)) return 3;
   return v.easyOrDupe ? 2 : 3;
 }
 function isWorkEligible(sp,v){return getWorkTier(sp,v)<=2}
@@ -632,8 +757,19 @@ function syncMeta(list){
   const map=new Map(BLANCO_ROSTER.map(r=>[r[0],r]));
   list.forEach(sp=>{
     const row=map.get(sp.id);
-    if(row){sp.dex=row[1];sp.region=row[2];sp.name=row[3];sp.element=row[4];sp.role=row[5];sp.stage=row[6];if(row[8])sp.exclusiveWith=row[8]}
-    sp.variants=(sp.variants||[]).map(normalizeVariant);
+    if(row){
+      sp.dex=row[1];sp.region=row[2];sp.name=row[3];sp.element=row[4];sp.role=row[5];sp.stage=row[6];if(row[8])sp.exclusiveWith=row[8];
+      const existing=new Map((sp.variants||[]).map(v=>[v.name,normalizeVariant(v)]));
+      sp.variants=row[7].map(rv=>{
+        const vName=typeof rv==="object"?rv.n:rv;
+        const vEl=typeof rv==="object"?mapRockToEarth(rv.e):undefined;
+        const prev=existing.get(vName);
+        if(prev) return vEl?{...prev,element:vEl}:prev;
+        return {name:vName,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,abilities:{},easyOrDupe:false};
+      });
+    } else {
+      sp.variants=(sp.variants||[]).map(normalizeVariant);
+    }
   });
   return list;
 }
@@ -730,16 +866,17 @@ function getCollectionSummary(){
       if(v.umbral)umbral++;
     });
   });
-  return {total,caught,mapped,p8,p9,p10,umbral,pct:total?Math.round(caught/total*100):0};
+  const mapPct=caught?Math.round(mapped/caught*100):0;
+  return {total,caught,mapped,mapPct,p8,p9,p10,umbral,pct:total?Math.round(caught/total*100):0};
 }
 function renderStats(){
   const s=getCollectionSummary();
   document.getElementById("statsBar").innerHTML=`
-    <div class="stat-card"><div class="stat-label">Entries</div><div class="stat-val">${speciesList.length}</div><div class="stat-sub">Lunara/Helion = 1 slot</div></div>
-    <div class="stat-card"><div class="stat-label">Logged</div><div class="stat-val" style="color:#6ee7b7">${s.caught} / ${s.total}</div><div class="stat-sub">${s.pct}% discovered</div></div>
-    <div class="stat-card"><div class="stat-label">Abilities Mapped</div><div class="stat-val" style="color:#7dd3fc">${s.mapped} / ${s.caught}</div><div class="stat-sub">Caught w/ Lvl 1–4 set</div></div>
-    <div class="stat-card"><div class="stat-label">Perfect 8 / 9 / 10</div><div class="stat-val" style="color:#fde047">${s.p8} / ${s.p9} / ${s.p10}</div><div class="stat-sub">Topaz tiers</div></div>
-    <div class="stat-card"><div class="stat-label">🌑 Umbral</div><div class="stat-val" style="color:#d8b4fe">${s.umbral}</div><div class="stat-sub">Umbral coat logged</div></div>`;
+    <div class="stat-card"><div><div class="stat-label">Entries</div><div class="stat-val">${speciesList.length}</div><div class="stat-sub">Lunara/Helion = 1 slot</div></div><div class="stat-gauge" style="--gauge-c:#38bdf8;--pct:100%">📘</div></div>
+    <div class="stat-card"><div><div class="stat-label">Logged</div><div class="stat-val" style="color:#6ee7b7">${s.caught} / ${s.total}</div><div class="stat-sub">${s.pct}% discovered</div></div><div class="stat-gauge" style="--gauge-c:#34d399;--pct:${s.pct}%">✓</div></div>
+    <div class="stat-card"><div><div class="stat-label">Abilities Mapped</div><div class="stat-val" style="color:#7dd3fc">${s.mapped} / ${s.caught}</div><div class="stat-sub">Caught w/ Lvl 1–4 set</div></div><div class="stat-gauge" style="--gauge-c:#a855f7;--pct:${s.mapPct}%">🧩</div></div>
+    <div class="stat-card"><div><div class="stat-label">Perfect 8 / 9 / 10</div><div class="stat-val" style="color:#fde047">${s.p8} / ${s.p9} / ${s.p10}</div><div class="stat-sub">Topaz tiers</div></div><div class="stat-gauge" style="--gauge-c:#facc15;--pct:100%">◆</div></div>
+    <div class="stat-card"><div><div class="stat-label">Umbral Coat</div><div class="stat-val" style="color:#d8b4fe">${s.umbral}</div><div class="stat-sub">Umbral logged</div></div><div class="stat-gauge" style="--gauge-c:#c084fc;--pct:100%">🌑</div></div>`;
 }
 function renderRegionChoice(){
   const regs=Array.from(new Set(["Breezy Plains","Whisperwake Isles","S1 Keepsake","S2 Keepsake",...speciesList.map(s=>s.region)]));
@@ -786,40 +923,69 @@ function rankButtonClass(v){
   if(h==="Good")return "active-sapphire";
   return "active-emerald";
 }
+
 function render(){
   renderStats();renderRegionChoice();
   if(currentTab==="home")renderOptimizerPanel();
   const filtered=getFilteredSpecies(),container=document.getElementById("mainContent");
   if(!filtered.length){container.innerHTML=`<div class="sheet-wrap" style="padding:36px;text-align:center;color:var(--text-muted)">No Aniimo match your current filters.</div>`;return}
   const dis=isHost?"":"disabled";
-  let rows="";
-  filtered.forEach(sp=>{
+  const cards=filtered.map(sp=>{
     const cp=getCounterpart(sp),blocked=isExclusiveLockedOut(sp);
-    const exHtml=sp.exclusiveWith?(blocked?`<div class="legendary-mutual-notice">🔒 Locked (${escapeHtml(cp?cp.name:"Other")} chosen)</div>`:`<div class="legendary-mutual-notice">🌓 Exclusive w/ ${escapeHtml(cp?cp.name:"Other")}</div>`):"";
-    sp.visibleVariants.forEach((v,idx)=>{
+    const totalVars=sp.variants.length;
+    const rawIdx=selectedVariantIdx[sp.id];
+    const activeVi=(typeof rawIdx==="number"&&rawIdx>=0&&rawIdx<totalVars)?rawIdx:0;
+    const activeVar=sp.variants[activeVi]||sp.variants[0];
+    const pCode=getPortraitCode(sp,activeVi);
+    const pUrl=getPortraitUrl(sp,activeVi);
+    const primaryEl=mapRockToEarth(String(sp.element||"").split("/")[0].trim());
+    const elIcon=ELEMENT_ICONS[primaryEl]||"✦";
+    const exHtml=sp.exclusiveWith?(blocked?`<div class="legendary-mutual-notice">🔒 Locked (${escapeHtml(cp?cp.name:"Other")})</div>`:`<div class="legendary-mutual-notice">🌓 w/ ${escapeHtml(cp?cp.name:"Other")}</div>`):"";
+
+    const switcherHtml=totalVars>1?`
+      <div class="portrait-switcher">
+        <button type="button" class="p-nav-btn" onclick="event.stopPropagation();stepCardVariant('${sp.id}',-1,${totalVars})" title="Previous appearance">‹</button>
+        <div class="p-dots">${sp.variants.map((vx,di)=>`<button type="button" class="p-dot ${di===activeVi?"active":""}" onclick="event.stopPropagation();setCardVariant('${sp.id}',${di})" title="${escapeHtml(vx.name)} (${getPortraitCode(sp,di)})"></button>`).join("")}</div>
+        <button type="button" class="p-nav-btn" onclick="event.stopPropagation();stepCardVariant('${sp.id}',1,${totalVars})" title="Next appearance">›</button>
+      </div>`:`<div style="font-size:.63rem;color:var(--text-dim);font-weight:700;">${escapeHtml(activeVar.name)}</div>`;
+
+    const varRows=sp.visibleVariants.map(v=>{
       const ri=sp.variants.findIndex(o=>o.name===v.name);
       const isPris=String(v.name||"").toLowerCase()==="prismana";
-      const tier=getWorkTier(sp,v);
       const abEntries=Object.entries(v.abilities||{});
-      const abHtml=abEntries.length?abEntries.map(([k,lv])=>`<span class="el-badge el-${escapeHtml(k)}">${ELEMENT_ICONS[k]||""} ${escapeHtml(k)} ${lv}</span>`).join(" "):`<span style="color:var(--text-dim);font-size:.73rem;">Not mapped</span>`;
-      const tierBadge=isPris?(isEventRegion(sp.region)?`<span class="pill pill-tier3" title="Event Prismana excluded from auto-assign">Event Prismana</span>`:`<button type="button" class="dupe-toggle ${v.easyOrDupe?"active":""} host-only-btn" ${dis} onclick="toggleDupe('${sp.id}',${ri})" title="Mark if easy to get or you have a dupe so optimizer can use it">${v.easyOrDupe?"✓ Easy/Dupe":"Mark Easy/Dupe"}</button>`):"";
-      rows+=`<tr class="${idx===0?"species-start":""}">`;
-      if(idx===0){
-        rows+=`<td class="species-cell" rowspan="${sp.visibleVariants.length}">
+      const abHtml=abEntries.length?abEntries.map(([k,lv])=>`<span class="el-badge el-${escapeHtml(k)}">${ELEMENT_ICONS[k]||""} ${escapeHtml(k)} ${lv}</span>`).join(" "):`<span style="color:var(--text-dim);font-size:.72rem;">Not mapped</span>`;
+      const tierBadge=isPris?(isEventRegion(sp.region)?`<span class="pill pill-tier3" title="Event Prismana excluded from auto-assign">Event Prismana</span>`:`<button type="button" class="dupe-toggle ${v.easyOrDupe?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleDupe('${sp.id}',${ri})" title="Mark if easy to get or dupe so optimizer can use it">${v.easyOrDupe?"✓ Easy/Dupe":"Mark Easy/Dupe"}</button>`):"";
+      return `<div class="var-row ${ri===activeVi?"previewing":""}" onclick="setCardVariant('${sp.id}',${ri})">
+        <div class="variant-badge">${escapeHtml(v.name)} ${v.element?renderElementIcons(v.element):""} ${tierBadge}</div>
+        <div>${blocked?`<span class="badge-counterpart">🔒 Locked</span>`:`<button type="button" class="caught-btn ${v.caught?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleCaught('${sp.id}',${ri})">${v.caught?"✓ Caught":"Mark Caught"}</button>`}</div>
+        <div>${blocked?`—`:`<button type="button" class="picker-trigger ${rankButtonClass(v)} host-only-btn" ${dis} onclick="event.stopPropagation();openRankModal('${sp.id}',${ri})">${v.ranks.length?escapeHtml(v.ranks.join(", ")):"Set Rank"}</button>`}</div>
+        <div class="ab-cell">${blocked?`—`:`${abHtml} <button type="button" class="picker-trigger host-only-btn" ${dis} onclick="event.stopPropagation();openAbilityModal('${sp.id}',${ri})">+ Map</button>`}</div>
+        <div>${blocked?`—`:`<button type="button" class="umbral-toggle ${v.umbral?"active":""} host-only-btn" ${dis} onclick="event.stopPropagation();toggleUmbral('${sp.id}',${ri})">🌑 ${v.umbral?"Umbral":"Standard"}</button>`}</div>
+      </div>`;
+    }).join("");
+
+    return `<div class="aniimo-card" data-el="${escapeHtml(primaryEl)}">
+      <div class="card-left">
+        <div class="card-meta">
           <div class="dex-num">${escapeHtml(sp.dex)}</div>
           <div class="species-title">${escapeHtml(sp.name)}</div>
-          <div class="meta-pills"><span class="pill pill-region">${escapeHtml(sp.region)}</span>${renderElementIcons(sp.element)}${sp.role?`<span class="pill pill-role">${escapeHtml(sp.role)}</span>`:""}<span class="pill">${escapeHtml(sp.stage)}</span></div>${exHtml}</td>`;
-      }
-      rows+=`
-        <td><div class="variant-badge">${escapeHtml(v.name)} ${v.element?renderElementIcons(v.element):""} ${tierBadge}</div></td>
-        <td>${blocked?`<span class="badge-counterpart">🔒 Locked</span>`:`<button type="button" class="caught-btn ${v.caught?"active":""} host-only-btn" ${dis} onclick="toggleCaught('${sp.id}',${ri})">${v.caught?"✓ Caught":"Mark Caught"}</button>`}</td>
-        <td>${blocked?`—`:`<button type="button" class="picker-trigger ${rankButtonClass(v)} host-only-btn" ${dis} onclick="openRankModal('${sp.id}',${ri})">${v.ranks.length?escapeHtml(v.ranks.join(", ")):"Set Rank"}</button>`}</td>
-        <td>${blocked?`—`:`<div class="ab-cell">${abHtml} <button type="button" class="picker-trigger host-only-btn" ${dis} onclick="openAbilityModal('${sp.id}',${ri})">+ Map</button></div>`}</td>
-        <td>${blocked?`—`:`<button type="button" class="umbral-toggle ${v.umbral?"active":""} host-only-btn" ${dis} onclick="toggleUmbral('${sp.id}',${ri})">🌑 ${v.umbral?"Umbral":"Standard"}</button>`}</td>
-      </tr>`;
-    });
-  });
-  container.innerHTML=`<div class="sheet-wrap"><table><thead><tr><th>Aniimo</th><th>Variant</th><th>Log Status</th><th>Innate Potential Ranks</th><th>Abilities (Lvl 1–4)</th><th>Umbral Coat</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+          <div class="region-sub">${escapeHtml(sp.region)}</div>
+          <div class="meta-pills">${renderElementIcons(sp.element)}${sp.role?`<span class="pill pill-role">${escapeHtml(sp.role)}</span>`:""}<span class="pill">${escapeHtml(sp.stage)}</span></div>
+          ${exHtml}
+        </div>
+        <div class="portrait-col">
+          <div class="portrait-frame" title="${escapeHtml(sp.name)} (${escapeHtml(activeVar.name)}) — ${pUrl}">
+            <img src="${escapeHtml(pUrl)}" alt="${escapeHtml(sp.name)} ${escapeHtml(activeVar.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+            <div class="portrait-fallback" style="display:none;"><span class="pf-icon">${elIcon}</span><span>${escapeHtml(activeVar.name)}</span></div>
+            <span class="portrait-code">${pCode}</span>
+          </div>
+          ${switcherHtml}
+        </div>
+      </div>
+      <div class="card-right">${varRows}</div>
+    </div>`;
+  }).join("");
+  container.innerHTML=`<div class="archive-list">${cards}</div>`;
 }
 
 function toggleCaught(sid,vi){
@@ -910,14 +1076,13 @@ function applyBulkAbilities(){
   closeModal("bulkModal");saveState();render();applyRoleUI();showToast(`✓ Updated abilities for ${matched} variant(s)!`);
 }
 
-// Smart Optimizer respecting Tier 1 > Tier 2 > skip Tier 3 + Ability Level (4 > 1)
 function getCandidatesForElements(els){
   const list=[];
   speciesList.forEach(sp=>{
     if(isExclusiveLockedOut(sp))return;
     sp.variants.forEach(v=>{
       if(!isCaught(v))return;
-      const tier=getWorkTier(sp,v);if(tier>=3)return; // Exclude Event/unmarked Prismana
+      const tier=getWorkTier(sp,v);if(tier>=3)return;
       const label=v.name&&v.name!=="Basic"?`${sp.name} (${v.name})`:sp.name;
       const ab=v.abilities||{};
       const fallbackEls=mapRockToEarth(v.element||sp.element||"").split("/").map(x=>x.trim()).filter(Boolean);
