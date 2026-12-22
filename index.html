@@ -726,6 +726,15 @@ function safeSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){if(k===STORA
 function escapeHtml(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function mapRockToEarth(el){return String(el||"").replace(/\bRock\b/g,"Earth")}
 
+function toRoman(n){
+  const num=Math.floor(Number(n)||0);
+  if(num<=0)return "";
+  const map=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+  let rem=num,out="";
+  for(const [val,sym] of map){while(rem>=val){out+=sym;rem-=val;}}
+  return out;
+}
+
 function getDexDigits(dex){const m=String(dex||"").match(/(\d+)/);return m?m[1]:"000"}
 function getPortraitCode(sp,vi){return `${getDexDigits(sp.dex)}.${vi+1}`}
 function getPortraitUrl(sp,vi){return `${getPortraitCode(sp,vi)}.png`}
@@ -782,11 +791,13 @@ function normalizeVariant(v,fallbackRegion="Breezy Plains"){
   const easyOrDupe=Boolean(v.easyOrDupe);
   const rawCount=Math.floor(Number(v.dupeCount));
   const dupeCount=easyOrDupe?(Number.isFinite(rawCount)&&rawCount>0?rawCount:1):0;
-  const sparkling=easyOrDupe?Boolean(v.sparkling):false;
+  const rawSpark=Math.floor(Number(v.sparklingCount ?? (v.sparkling?1:0)));
+  const sparklingCount=easyOrDupe?Math.max(0,Math.min(dupeCount,Number.isFinite(rawSpark)?rawSpark:0)):0;
+  const sparkling=sparklingCount>0;
   const eventPrismana=Boolean(v.eventPrismana);
   const region=String(v.region||fallbackRegion);
   const caught=Boolean(v.caught)||ranks.length>0||umbral||Object.keys(abilities).length>0||(Number(v.qty)||0)>0;
-  return { name:v.name, region, ...(v.element?{element:mapRockToEarth(v.element)}:{}), caught, ranks, umbral, umbralCount, abilities, easyOrDupe, dupeCount, sparkling, ...(eventPrismana?{eventPrismana:true}:{}) };
+  return { name:v.name, region, ...(v.element?{element:mapRockToEarth(v.element)}:{}), caught, ranks, umbral, umbralCount, abilities, easyOrDupe, dupeCount, sparklingCount, sparkling, ...(eventPrismana?{eventPrismana:true}:{}) };
 }
 function mergeVariantProgress(base,extra){
   if(!extra)return base;
@@ -794,6 +805,7 @@ function mergeVariantProgress(base,extra){
   const abilities={...normalizeAbilities(extra.abilities),...normalizeAbilities(base.abilities)};
   const easyOrDupe=Boolean(base.easyOrDupe||extra.easyOrDupe);
   const dupeCount=easyOrDupe?Math.max(1,Number(base.dupeCount||0),Number(extra.dupeCount||0)):0;
+  const sparklingCount=easyOrDupe?Math.min(dupeCount,Math.max(Number(base.sparklingCount||0),Number(extra.sparklingCount||0))):0;
   const umbral=Boolean(base.umbral||extra.umbral);
   const umbralCount=umbral?Math.max(1,Number(base.umbralCount||0),Number(extra.umbralCount||0)):0;
   return {
@@ -805,7 +817,8 @@ function mergeVariantProgress(base,extra){
     abilities,
     easyOrDupe,
     dupeCount,
-    sparkling:easyOrDupe?Boolean(base.sparkling||extra.sparkling):false,
+    sparklingCount,
+    sparkling:sparklingCount>0,
     eventPrismana:Boolean(base.eventPrismana||extra.eventPrismana)
   };
 }
@@ -826,7 +839,7 @@ function sortByDexNumber(list){
 function buildFreshData(){
   return sortByDexNumber(BLANCO_ROSTER.map(r=>({
     id:r[0],dex:r[1],region:r[2],name:r[3],element:r[4],role:r[5],stage:r[6],exclusiveWith:r[8]||null,
-    variants:r[7].map(v=>({name:v.n,region:v.r||r[2],...(v.e?{element:v.e}:{}),caught:false,ranks:[],umbral:false,umbralCount:0,abilities:{},easyOrDupe:false,dupeCount:0,sparkling:false,...(v.ev?{eventPrismana:true}:{})}))
+    variants:r[7].map(v=>({name:v.n,region:v.r||r[2],...(v.e?{element:v.e}:{}),caught:false,ranks:[],umbral:false,umbralCount:0,abilities:{},easyOrDupe:false,dupeCount:0,sparklingCount:0,sparkling:false,...(v.ev?{eventPrismana:true}:{})}))
   })));
 }
 function syncMeta(list){
@@ -852,7 +865,7 @@ function syncMeta(list){
       const vName=rv.n,vRegion=rv.r||row[2],vEl=rv.e?mapRockToEarth(rv.e):undefined,isEv=Boolean(rv.ev);
       let prev=existingList.find(x=>x.name===vName&&x.region===vRegion)||existingList.find(x=>x.name===vName);
       if(prev) prev=vEl?{...prev,element:vEl}:prev;
-      else prev={name:vName,region:vRegion,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,umbralCount:0,abilities:{},easyOrDupe:false,dupeCount:0,sparkling:false};
+      else prev={name:vName,region:vRegion,...(vEl?{element:vEl}:{}),caught:false,ranks:[],umbral:false,umbralCount:0,abilities:{},easyOrDupe:false,dupeCount:0,sparklingCount:0,sparkling:false};
       prev.region=vRegion;
       if(isEv)prev.eventPrismana=true;
       const extraMatch=extraList.find(x=>x.name===vName&&x.region===vRegion)||extraList.find(x=>x.name===vName);
@@ -916,7 +929,7 @@ function getCounterpart(sp){return sp.exclusiveWith?speciesList.find(s=>s.id===s
 function isExclusiveLockedOut(sp){return Boolean(sp.exclusiveWith&&lockedExclusive&&sp.id!==lockedExclusive)}
 function setLockedExclusive(id){lockedExclusive=id;memExclusive=id;safeSet(EXCLUSIVE_CHOICE_KEY,id)}
 function openExclusiveModal(){document.getElementById("exclusiveModal").classList.add("open")}
-function clearVariant(v){v.caught=false;v.ranks=[];v.umbral=false;v.umbralCount=0;v.abilities={};v.easyOrDupe=false;v.dupeCount=0;v.sparkling=false}
+function clearVariant(v){v.caught=false;v.ranks=[];v.umbral=false;v.umbralCount=0;v.abilities={};v.easyOrDupe=false;v.dupeCount=0;v.sparklingCount=0;v.sparkling=false}
 function chooseExclusive(id){
   if(!requireHost("choose Lunara or Helion"))return;
   const chosen=speciesList.find(s=>s.id===id);if(!chosen)return;
@@ -997,7 +1010,7 @@ function getFilteredSpecies(){
       }
       if(q){
         const abTxt=abKeys.map(k=>`${k} ${v.abilities[k]}`).join(" ");
-        const hay=`${sp.dex} ${sp.name} ${sp.region} ${vReg} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${abTxt} ${v.umbral?"umbral":""} ${v.sparkling?"sparkling":""} ${v.eventPrismana?"event prismana":""}`.toLowerCase();
+        const hay=`${sp.dex} ${sp.name} ${sp.region} ${vReg} ${sp.element} ${sp.role||""} ${sp.stage} ${v.name} ${v.element||""} ${v.ranks.join(" ")} ${abTxt} ${v.umbral?"umbral":""} ${(Number(v.sparklingCount)||0)>0?"sparkling":""} ${v.eventPrismana?"event prismana":""}`.toLowerCase();
         if(!hay.includes(q))return false;
       }
       return true;
@@ -1054,6 +1067,8 @@ function render(){
       const mapBtn=mapped?"":`<button type="button" class="picker-trigger host-only-btn" ${dis} onclick="event.stopPropagation();openAbilityModal('${sp.id}',${ri})">+ Map</button>`;
       const regPill=`<span class="pill-var-region ${regionTagClass(vReg)}">${escapeHtml(vReg)}</span>`;
       const countVal=v.easyOrDupe?Math.max(1,Number(v.dupeCount)||1):0;
+      const sparkVal=v.easyOrDupe?Math.max(0,Math.min(countVal,Number(v.sparklingCount)||0)):0;
+      const sparkRoman=sparkVal>0?`✨ ${toRoman(sparkVal)}`:"✨ 0";
       const umbralVal=v.umbral?Math.max(1,Number(v.umbralCount)||1):0;
       const tierBadge=isPris?(isEvPris
         ?`<span class="pill pill-tier3" title="Event Prismana excluded from auto-assign">Event Prismana</span>`
@@ -1064,7 +1079,7 @@ function render(){
                 <span>#</span>
                 <input type="number" min="1" max="999" class="host-only-btn" ${dis} value="${countVal}" onchange="setDupeCount('${sp.id}',${ri},this.value)"/>
               </label>
-              <button type="button" class="sparkle-toggle ${v.sparkling?"active":""} host-only-btn" ${dis} onclick="toggleSparkling('${sp.id}',${ri})" title="Mark whether you have a Sparkling version">${v.sparkling?"✨ Sparkling":"✨ No Sparkle"}</button>
+              <button type="button" class="sparkle-toggle ${sparkVal>0?"active":""} host-only-btn" ${dis} onclick="cycleSparklingCount('${sp.id}',${ri})" title="Click to cycle how many are Sparkling (up to your dupe count)">${sparkRoman}</button>
             `:""}
           </div>`):"";
       const umbralCell=blocked?`—`:`<div class="umbral-wrap" onclick="event.stopPropagation()">
@@ -1123,7 +1138,7 @@ function toggleDupe(sid,vi){
   const v=sp.variants[vi];
   v.easyOrDupe=!v.easyOrDupe;
   if(v.easyOrDupe){if(!Number(v.dupeCount)||Number(v.dupeCount)<1)v.dupeCount=1;}
-  else{v.dupeCount=0;v.sparkling=false;}
+  else{v.dupeCount=0;v.sparklingCount=0;v.sparkling=false;}
   saveState();render();applyRoleUI();
 }
 function setDupeCount(sid,vi,raw){
@@ -1133,15 +1148,22 @@ function setDupeCount(sid,vi,raw){
   const n=Math.max(1,Math.min(999,Math.floor(Number(raw)||1)));
   v.easyOrDupe=true;
   v.dupeCount=n;
+  const curSpark=Math.max(0,Math.floor(Number(v.sparklingCount)||0));
+  v.sparklingCount=Math.min(n,curSpark);
+  v.sparkling=v.sparklingCount>0;
   saveState();render();applyRoleUI();
 }
-function toggleSparkling(sid,vi){
+function cycleSparklingCount(sid,vi){
   if(!requireHost("toggle sparkling"))return;
   const sp=speciesList.find(s=>s.id===sid);if(!sp||isExclusiveLockedOut(sp))return;
   const v=sp.variants[vi];
+  const maxCount=Math.max(1,Math.floor(Number(v.dupeCount)||1));
   v.easyOrDupe=true;
-  if(!Number(v.dupeCount)||Number(v.dupeCount)<1)v.dupeCount=1;
-  v.sparkling=!v.sparkling;
+  v.dupeCount=maxCount;
+  const cur=Math.max(0,Math.min(maxCount,Math.floor(Number(v.sparklingCount)||0)));
+  const next=cur>=maxCount?0:cur+1;
+  v.sparklingCount=next;
+  v.sparkling=next>0;
   saveState();render();applyRoleUI();
 }
 function toggleUmbral(sid,vi){
@@ -1323,10 +1345,10 @@ function renderHome(){
   document.getElementById("homeContent").innerHTML=list.length?`<div class="sheet-wrap"><table><thead><tr><th>Workstation</th><th>Required</th><th>Level</th><th>Assigned Aniimo</th><th>Personality</th><th>Notes</th><th>Lock</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="sheet-wrap" style="padding:32px;text-align:center;color:var(--text-muted)">No workstations match your filter.</div>`;
 }
 
-function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0,v.region||s.region,Number(v.dupeCount)||0,v.sparkling?1:0,Number(v.umbralCount)||0])}))))))}
+function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0,v.region||s.region,Number(v.dupeCount)||0,Number(v.sparklingCount)||0,Number(v.umbralCount)||0])}))))))}
 function decodeSharePayload(code){
   try{let raw=code.trim();if(raw.includes("#view="))raw=raw.split("#view=")[1];else if(raw.includes("#dex="))raw=raw.split("#dex=")[1];else if(raw.includes("&dex="))raw=raw.split("&dex=")[1];
-    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>({name:a[0],caught:Boolean(a[1]),ranks:Array.isArray(a[2])?a[2]:[],umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),abilities:a[5]||{},easyOrDupe:Boolean(a[6]),...(a[7]?{eventPrismana:true}:{}),region:a[8]||s.r,dupeCount:Number(a[9])||0,sparkling:Boolean(a[10]),umbralCount:Number(a[11])||0}))}));
+    return JSON.parse(decodeURIComponent(escape(atob(raw)))).map(s=>({id:s.i,dex:s.d,region:s.r,name:s.n,element:s.e,role:s.o||"",stage:s.g,variants:s.v.map(a=>{const sc=Number(a[10])||0;return{name:a[0],caught:Boolean(a[1]),ranks:Array.isArray(a[2])?a[2]:[],umbral:Boolean(a[3]),...(a[4]?{element:a[4]}:{}),abilities:a[5]||{},easyOrDupe:Boolean(a[6]),...(a[7]?{eventPrismana:true}:{}),region:a[8]||s.r,dupeCount:Number(a[9])||0,sparklingCount:sc,sparkling:sc>0,umbralCount:Number(a[11])||0}})}));
   }catch(e){return null}
 }
 function buildDiscordShareMessage(code,viewUrl){const s=getCollectionSummary();return `**Aniilog Progress Update** (${s.caught}/${s.total} logged • ${s.pct}%)\nMapped Abilities: **${s.mapped}/${s.caught}** | Perfect 8/9/10: **${s.p8}/${s.p9}/${s.p10}** | 🌑 Umbral: **${s.umbral}** (${s.umbralTotal})\nView Link: ${viewUrl}`}
@@ -1339,10 +1361,10 @@ function exitFriendCompare(){friendSpeciesList=null;document.getElementById("fri
 function importFriendAsMine(){if(!requireHost("apply")||!friendSpeciesList)return;speciesList=syncMeta(sortByDexNumber(JSON.parse(JSON.stringify(friendSpeciesList))));saveState();exitFriendCompare();showToast("✓ Applied!")}
 
 function exportCSV(){
-  const lines=[["WikiNo","SpeciesRegion","Species","Element","Role","Stage","Variant","VariantRegion","Caught","Ranks","Abilities","Umbral","UmbralCount","EasyOrDupe","DupeCount","Sparkling","EventPrismana"].join(",")];
+  const lines=[["WikiNo","SpeciesRegion","Species","Element","Role","Stage","Variant","VariantRegion","Caught","Ranks","Abilities","Umbral","UmbralCount","EasyOrDupe","DupeCount","SparklingCount","EventPrismana"].join(",")];
   sortByDexNumber([...speciesList]).forEach(sp=>sp.variants.forEach(v=>{
     const ab=Object.entries(v.abilities||{}).map(([k,l])=>`${k} ${l}`).join(" | ");
-    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.region||sp.region}"`,v.caught?"Yes":"No",`"${v.ranks.join(" | ")}"`,`"${ab}"`,v.umbral?"Yes":"No",v.umbral?(Number(v.umbralCount)||1):0,v.easyOrDupe?"Yes":"No",v.easyOrDupe?(Number(v.dupeCount)||1):0,v.sparkling?"Yes":"No",v.eventPrismana?"Yes":"No"].join(","));
+    lines.push([`"${sp.dex}"`,`"${sp.region}"`,`"${sp.name}"`,`"${sp.element}"`,`"${sp.role||""}"`,`"${sp.stage}"`,`"${v.name}"`,`"${v.region||sp.region}"`,v.caught?"Yes":"No",`"${v.ranks.join(" | ")}"`,`"${ab}"`,v.umbral?"Yes":"No",v.umbral?(Number(v.umbralCount)||1):0,v.easyOrDupe?"Yes":"No",v.easyOrDupe?(Number(v.dupeCount)||1):0,v.easyOrDupe?(Number(v.sparklingCount)||0):0,v.eventPrismana?"Yes":"No"].join(","));
   }));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"}));a.download="aniilog_export.csv";a.click();showToast("Exported CSV!");
 }
