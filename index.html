@@ -689,7 +689,7 @@ function mapRockToEarth(el){return String(el||"").replace(/\bRock\b/g,"Earth")}
 
 function getDexDigits(dex){const m=String(dex||"").match(/(\d+)/);return m?m[1]:"000"}
 function getPortraitCode(sp,vi){return `${getDexDigits(sp.dex)}.${vi+1}`}
-function getPortraitUrl(sp,vi){return `images/${getPortraitCode(sp,vi)}.png`}
+function getPortraitUrl(sp,vi){return `${getPortraitCode(sp,vi)}.png`}
 function setCardVariant(sid,vi){
   selectedVariantIdx[sid]=vi;
   render();
