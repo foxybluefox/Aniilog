@@ -228,15 +228,15 @@
     width:44px;background:transparent;border:none;color:#fff;font-size:.73rem;
     font-weight:800;text-align:center;outline:none;padding:1px 0;
   }
-  .umbral-wrap{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .umbral-wrap{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap}
   .umbral-count-box{
-    display:inline-flex;align-items:center;gap:4px;
+    display:inline-flex;align-items:center;gap:2px;
     background:var(--bg-input);border:1px solid rgba(192,132,252,.58);
-    border-radius:8px;padding:2px 6px;font-size:.69rem;color:#f3e8ff;font-weight:800;
+    border-radius:7px;padding:2px 4px;font-size:.66rem;color:#f3e8ff;font-weight:800;
   }
   .umbral-count-box input{
-    width:42px;background:transparent;border:none;color:#fff;font-size:.73rem;
-    font-weight:800;text-align:center;outline:none;padding:1px 0;
+    width:28px;background:transparent;border:none;color:#fff;font-size:.7rem;
+    font-weight:800;text-align:center;outline:none;padding:0;
   }
   .sparkle-toggle{
     background:var(--bg-input);border:1px solid var(--border);border-radius:8px;
@@ -1108,7 +1108,14 @@ function render(){
 function toggleCaught(sid,vi){
   if(!requireHost("update status"))return;
   const sp=speciesList.find(s=>s.id===sid);if(!sp||isExclusiveLockedOut(sp))return;
-  sp.variants[vi].caught=!sp.variants[vi].caught;saveState();render();applyRoleUI();
+  const v=sp.variants[vi];
+  v.caught=!v.caught;
+  if(!v.caught){
+    v.abilities={};
+    v.umbral=false;
+    v.umbralCount=0;
+  }
+  saveState();render();applyRoleUI();
 }
 function toggleDupe(sid,vi){
   if(!requireHost("mark Prismana"))return;
@@ -1390,7 +1397,7 @@ init();
   const auth = getAuth(fbApp);
   const db = getFirestore(fbApp);
   const googleProvider = new GoogleAuthProvider();
-  let currentUser = null, cloudSaveTimer = null;
+  let currentUser = null, cloudSaveTimer = null, lastLocalEditAt = 0;
 
   window.openAccountModal = () => document.getElementById("accountModal").classList.add("open");
   window.googleSignIn = async () => { try { await signInWithPopup(auth, googleProvider); showToast("✓ Signed in with Google!"); } catch (e) { showToast("Google sign-in failed: " + e.message); } };
@@ -1421,6 +1428,7 @@ init();
       const snap = await getDoc(doc(db, "aniilog_users", uid));
       if (snap.exists()) {
         const d = snap.data();
+        if (d.updatedAt && lastLocalEditAt && Number(d.updatedAt) < lastLocalEditAt) return;
         if (Array.isArray(d.speciesList)) speciesList = syncMeta(sortByDexNumber(d.speciesList));
         if (Array.isArray(d.homeStations)) homeStations = normalizeHomeStations(d.homeStations);
         if (d.lockedExclusive) setLockedExclusive(d.lockedExclusive);
@@ -1431,6 +1439,7 @@ init();
   }
   const saveStateLocalOnly = window.saveState;
   window.saveState = () => {
+    lastLocalEditAt = Date.now();
     saveStateLocalOnly();
     if (currentUser && isHost) { clearTimeout(cloudSaveTimer); cloudSaveTimer = setTimeout(() => window.syncToCloud(false), 1200); }
   };
