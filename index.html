@@ -68,10 +68,6 @@
   .color-select-btn option{background:#0e1936}
 
   .container{max-width:1480px;width:100%;margin:0 auto;padding:18px 22px 44px;flex:1}
-  .view-tabs{display:inline-flex;gap:6px;background:var(--bg-panel);backdrop-filter:blur(12px);border:1px solid var(--border);padding:5px;border-radius:14px;margin-bottom:16px;flex-wrap:wrap;box-shadow:var(--shadow)}
-  .tab-btn{background:transparent;border:none;color:var(--text-muted);padding:9px 20px;border-radius:10px;font-size:.82rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .16s}
-  .tab-btn:hover{color:#fff;background:rgba(255,255,255,.06)}
-  .tab-btn.active{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#04111d;box-shadow:0 4px 16px rgba(56,189,248,.34)}
 
   .lock-banner,.friend-banner{display:none;border-radius:12px;padding:10px 15px;margin-bottom:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.81rem;backdrop-filter:blur(10px)}
   .lock-banner{background:rgba(168,85,247,.18);border:1px solid rgba(192,132,252,.55)}
@@ -270,33 +266,7 @@
     .var-row{grid-template-columns:1fr auto;row-gap:7px}
   }
 
-  /* Workstations Table + Optimizer */
   .sheet-wrap{background:var(--bg-panel);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;overflow-x:auto;box-shadow:var(--shadow)}
-  table{width:100%;border-collapse:collapse;min-width:920px}
-  th{background:rgba(6,11,26,.85);color:var(--accent-2);font-size:.69rem;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:12px 12px;border-bottom:1px solid var(--border);font-weight:800}
-  td{padding:10px 12px;border-bottom:1px solid rgba(88,132,255,.14);font-size:.82rem;vertical-align:middle}
-  .pers-pairs{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
-  .pers-pair{display:inline-flex;align-items:center;gap:2px;background:rgba(8,14,32,.7);border:1px solid rgba(88,132,255,.32);border-radius:999px;padding:2px}
-  .pers-circle{width:23px;height:23px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-muted);font-size:.69rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1}
-  .pers-circle.blue.active{background:#38bdf8;border-color:#bae6fd;color:#061326;box-shadow:0 0 10px rgba(56,189,248,.55)}
-  .pers-circle.pink.active{background:#f472b6;border-color:#fbcfe8;color:#260616;box-shadow:0 0 10px rgba(244,114,182,.55)}
-  .home-inp{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:.79rem;width:100%}
-  .home-inp-lvl{width:64px;text-align:center}
-  .opt-panel{background:var(--bg-panel);backdrop-filter:blur(14px);border:1px solid var(--border-bright);border-radius:16px;padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow),var(--glow)}
-  .opt-panel h3{font-size:1rem;margin-bottom:4px;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .opt-sub{font-size:.78rem;color:var(--text-muted);margin-bottom:12px}
-  .opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-  .opt-card{background:rgba(8,14,32,.68);border:1px solid var(--border);border-radius:12px;padding:12px 13px}
-  .opt-card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
-  .opt-combo{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;font-weight:900;color:#fde68a;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.38);padding:2px 8px;border-radius:7px}
-  .opt-match{font-size:.75rem;color:#6ee7b7;font-weight:700;margin-top:4px}
-  .opt-missing{font-size:.75rem;color:#fda4af;margin-top:4px}
-  .opt-stations{font-size:.73rem;color:var(--text-muted);margin-top:5px}
-  .req-pill{font-size:.69rem;padding:2px 7px;border-radius:6px;font-weight:800;display:inline-flex;align-items:center}
-  .req-blue{background:rgba(56,189,248,.18);color:#bae6fd;border:1px solid rgba(56,189,248,.4)}
-  .req-pink{background:rgba(244,114,182,.18);color:#fbcfe8;border:1px solid rgba(244,114,182,.4)}
-  .lock-btn{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:.74rem;cursor:pointer;color:var(--text-muted)}
-  .lock-btn.active{background:rgba(251,191,36,.18);border-color:#fbbf24;color:#fde68a}
 
   /* Modals */
   .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
@@ -343,7 +313,7 @@
       <div class="brand-logo">✦</div>
       <div>
         <h1>Aniilog</h1>
-        <p>Unofficial Fan Tracker • Creature Logs &amp; Workstation Optimizer</p>
+        <p>Unofficial Fan Tracker • Creature Logs</p>
       </div>
     </div>
     <div class="header-actions">
@@ -378,11 +348,6 @@
       <button class="btn btn-save host-only-btn" onclick="importFriendAsMine()">✓ Approve &amp; Apply</button>
       <button class="btn" onclick="exitFriendCompare()">Exit</button>
     </div>
-  </div>
-
-  <div class="view-tabs">
-    <button type="button" class="tab-btn active" id="tabDex" onclick="switchTab('dex')">📘 Aniimo Archives</button>
-    <button type="button" class="tab-btn" id="tabHome" onclick="switchTab('home')">🏠 Workstations &amp; Bases</button>
   </div>
 
   <div id="dexSection">
@@ -423,23 +388,6 @@
     </div>
     <div id="mainContent"></div>
   </div>
-
-  <div id="homeSection" style="display:none;">
-    <div id="optimizerPanel" class="opt-panel"></div>
-    <div class="toolbar">
-      <div class="search-box"><input type="text" id="homeSearchInput" placeholder="Search workstation, ability, Aniimo, or notes..." oninput="renderHome()"/></div>
-      <select id="homeGroupFilter" onchange="renderHome()">
-        <option value="ALL">All Categories</option>
-        <option value="Land">Land</option>
-        <option value="Mine">Mine</option>
-        <option value="Workstation">Workstations</option>
-        <option value="Custom">Custom</option>
-      </select>
-      <button type="button" class="btn btn-gold host-only-btn" onclick="autoAssignWorkstations()">⚡ Auto-Assign From My Log</button>
-      <button type="button" class="btn btn-save host-only-btn" onclick="openAddStationModal()">+ Add Station</button>
-    </div>
-    <div id="homeContent"></div>
-  </div>
 </div>
 
 <footer class="fan-footer"><strong>Unofficial Fan Project:</strong> Aniilog is a free, non-commercial community collection tracker and is not affiliated with Pawprint Interactive Entertainment Pte. Ltd.</footer>
@@ -457,8 +405,6 @@
 Emberpup (Timberline): Fire 1, Hauling 1
 Emberpup (Highland): Fire 1, Hauling 1, Earth 1</pre><textarea id="bulkAbilityInput" rows="7" style="width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:.82rem;" placeholder="Paste your lines here..."></textarea><div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;"><button class="btn" onclick="closeModal('bulkModal')">Cancel</button><button class="btn btn-save" onclick="applyBulkAbilities()">Apply Abilities</button></div></div></div>
 
-<div class="modal-backdrop" id="addStationModal"><div class="modal"><div class="modal-header"><h2>+ Add Workstation</h2><button class="close-btn" onclick="closeModal('addStationModal')">&times;</button></div><div class="form-group"><label>Station Name</label><input type="text" id="newStationName" placeholder="e.g. Furnace 2"/></div><div class="form-group"><label>Level (optional)</label><input type="text" id="newStationLevel" placeholder="e.g. Lvl 4"/></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;"><button class="btn" type="button" onclick="closeModal('addStationModal')">Cancel</button><button class="btn btn-save" type="button" onclick="addCustomStation()">Add Station</button></div></div></div>
-
 <div class="modal-backdrop" id="shareModal"><div class="modal"><div class="modal-header"><h2>🔗 Share Aniilog</h2><button class="close-btn" onclick="closeModal('shareModal')">&times;</button></div><div id="hostLinksSection" class="form-group"><label style="color:#fde68a;">👑 Host Link (Private)</label><div style="display:flex;gap:8px;"><input type="text" id="hostUrlInput" readonly/><button class="btn btn-gold" onclick="copyText('hostUrlInput')">Copy</button></div></div><div class="form-group"><label style="color:#5eead4;">🔒 Everyone Link (Read-Only)</label><div style="display:flex;gap:8px;"><input type="text" id="viewUrlInput" readonly/><button class="btn btn-save" onclick="copyText('viewUrlInput')">Copy</button></div></div><div class="form-group"><label>Discord Share Message</label><textarea id="discordPostText" rows="4" readonly></textarea><div style="margin-top:8px;display:flex;justify-content:flex-end;"><button class="btn btn-discord" onclick="copyText('discordPostText')">💬 Copy for Discord</button></div></div><hr style="border:none;border-top:1px solid var(--border);margin:14px 0;"/><div class="form-group"><label>Compare / Paste Change Proposal</label><textarea id="friendPasteInput" rows="2" placeholder="Paste a friend's share code or link here..."></textarea></div><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="closeModal('shareModal')">Close</button><button class="btn" onclick="loadFriendFromInput()">Compare</button><button class="btn btn-save host-only-btn" onclick="approvePastedProposalDirect()">✓ Approve &amp; Apply</button></div></div></div>
 
 <div class="modal-backdrop" id="accountModal">
@@ -468,7 +414,7 @@ Emberpup (Highland): Fire 1, Hauling 1, Earth 1</pre><textarea id="bulkAbilityIn
       <button class="close-btn" onclick="closeModal('accountModal')">&times;</button>
     </div>
     <div id="authSignedOutView">
-      <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px;">Sign in with <strong>Google</strong> or <strong>Email + Password</strong> to sync your Aniilog, Lvl 1–4 abilities, and Home workstations across devices.</p>
+      <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px;">Sign in with <strong>Google</strong> or <strong>Email + Password</strong> to sync your Aniilog and Lvl 1–4 abilities across devices.</p>
       <div style="margin-bottom:12px;"><button class="btn btn-gold" type="button" style="width:100%;justify-content:center;" onclick="googleSignIn()">G Sign in with Google</button></div>
       <div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com"/></div>
       <div class="form-group"><label>Password (min. 6 characters)</label><input type="password" id="authPassword" placeholder="••••••••"/></div>
@@ -509,52 +455,6 @@ const RANK_OPTIONS = [
 ];
 const RANK_ORDER = RANK_OPTIONS.map(r => r.id);
 const SPARKLING_OPTIONS = ["I","II","III","IV","V","VI","VII","VIII","IX","X","Dazzling","Shadow"];
-const PERSONALITY_PAIRS = [
-  { key:"p1", blue:{code:"E",name:"Energetic"}, pink:{code:"I",name:"Instinctive"} },
-  { key:"p2", blue:{code:"S",name:"Practical"}, pink:{code:"N",name:"Nimble"} },
-  { key:"p3", blue:{code:"T",name:"Tenacious"}, pink:{code:"F",name:"Faithful"} },
-  { key:"p4", blue:{code:"J",name:"Judicious"}, pink:{code:"P",name:"Playful"} }
-];
-const TRAIT_INFO = {
-  E:{key:"p1",side:"blue",name:"Energetic"}, I:{key:"p1",side:"pink",name:"Instinctive"},
-  S:{key:"p2",side:"blue",name:"Practical"}, N:{key:"p2",side:"pink",name:"Nimble"},
-  T:{key:"p3",side:"blue",name:"Tenacious"}, F:{key:"p3",side:"pink",name:"Faithful"},
-  J:{key:"p4",side:"blue",name:"Judicious"}, P:{key:"p4",side:"pink",name:"Playful"}
-};
-const OPTIMAL_DUAL_ROSTER = [
-  { label:"Slot 1", elements:["Artisanship","Water"], traits:{p1:"E",p2:null,p3:null,p4:"J"}, combo:"E _ _ J", stations:["Crafting table","Woodworking bench","Bouncy brew keg"] },
-  { label:"Slot 2", elements:["Fire","Wind"], traits:{p1:null,p2:"S",p3:"T",p4:null}, combo:"_ S T _", stations:["Chimney kiln","Claw game cooker","Simmering pot","Carousel mill"] },
-  { label:"Slot 3", elements:["Fire","Wind"], traits:{p1:null,p2:"N",p3:"F",p4:null}, combo:"_ N F _", stations:["Blazing stove","Joy wheel loom"] },
-  { label:"Slot 4", elements:["Dark","Perfumery"], traits:{p1:"I",p2:"N",p3:null,p4:"P"}, combo:"I N _ P", stations:["Pickling jar","Jukebox dryer","Phonolfactory table"] }
-];
-const DEFAULT_HOME_STATIONS = [
-  { id:"st-farmland", name:"Farmland", group:"Land", level:"", reqElement:"", reqTrait:"", aniimo:"", notes:"Rarely needs Aniimo", locked:false, personality:null },
-  { id:"st-woodland", name:"Woodland", group:"Land", level:"", reqElement:"", reqTrait:"", aniimo:"", notes:"Rarely needs Aniimo", locked:false, personality:null },
-  { id:"st-mine-1", name:"Mine 1", group:"Mine", level:"Lvl 4", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-mine-2", name:"Mine 2", group:"Mine", level:"Lvl 4", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-mine-3", name:"Mine 3", group:"Mine", level:"Lvl 4", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-mine-4", name:"Mine 4", group:"Mine", level:"Lvl 4", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-mine-5", name:"Mine 5", group:"Mine", level:"Lvl 4", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-mine-6", name:"Mine 6", group:"Mine", level:"Lvl 4", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-mine-7", name:"Mine 7", group:"Mine", level:"Lvl 4", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-tidewhisperer", name:"Tidewhisperer sandcastle", group:"Workstation", level:"", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-dewy-house", name:"Dewy house", group:"Workstation", level:"", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-nimbus-bed", name:"Nimbus Bed", group:"Workstation", level:"", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-starfall-hammock", name:"Starfall hammock", group:"Workstation", level:"", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-floral-windmill", name:"Floral windmill", group:"Workstation", level:"", reqElement:"", reqTrait:"", aniimo:"", notes:"", locked:false, personality:null },
-  { id:"st-carousel-mill", name:"Carousel mill", group:"Workstation", level:"", reqElement:"Wind", reqTrait:"T", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:null,p3:"T",p4:null} },
-  { id:"st-crafting-table", name:"Crafting table", group:"Workstation", level:"", reqElement:"Artisanship", reqTrait:"J", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:null,p3:null,p4:"J"} },
-  { id:"st-jukebox-dryer", name:"Jukebox dryer", group:"Workstation", level:"", reqElement:"Dark", reqTrait:"N", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:"N",p3:null,p4:null} },
-  { id:"st-claw-cooker", name:"Claw game cooker", group:"Workstation", level:"", reqElement:"Fire", reqTrait:"S", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:"S",p3:null,p4:null} },
-  { id:"st-simmering-pot", name:"Simmering pot", group:"Workstation", level:"", reqElement:"Fire", reqTrait:"T", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:null,p3:"T",p4:null} },
-  { id:"st-phonolfactory", name:"Phonolfactory table", group:"Workstation", level:"", reqElement:"Perfumery", reqTrait:"I", aniimo:"", notes:"", locked:false, personality:{p1:"I",p2:null,p3:null,p4:null} },
-  { id:"st-brew-keg", name:"Bouncy brew keg", group:"Workstation", level:"", reqElement:"Water", reqTrait:"E", aniimo:"", notes:"", locked:false, personality:{p1:"E",p2:null,p3:null,p4:null} },
-  { id:"st-woodworking", name:"Woodworking bench", group:"Workstation", level:"", reqElement:"Artisanship", reqTrait:"E", aniimo:"", notes:"", locked:false, personality:{p1:"E",p2:null,p3:null,p4:null} },
-  { id:"st-chimney-kiln", name:"Chimney kiln", group:"Workstation", level:"", reqElement:"Fire", reqTrait:"S", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:"S",p3:null,p4:null} },
-  { id:"st-joy-loom", name:"Joy wheel loom", group:"Workstation", level:"", reqElement:"Wind", reqTrait:"F", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:null,p3:"F",p4:null} },
-  { id:"st-blazing-stove", name:"Blazing stove", group:"Workstation", level:"", reqElement:"Fire", reqTrait:"N", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:"N",p3:null,p4:null} },
-  { id:"st-pickling-jar", name:"Pickling jar", group:"Workstation", level:"", reqElement:"Dark", reqTrait:"P", aniimo:"", notes:"", locked:false, personality:{p1:null,p2:null,p3:null,p4:"P"} }
-];
 
 const MERGED_ENTRIES_BY_ID = {
   "s1-inferlupa": { targetId: "bp-004", region: "S1 Keepsake", forcePrismana: true },
@@ -714,18 +614,17 @@ const BLANCO_ROSTER = [
 ];
 
 const STORAGE_KEY = "aniilog_dex_v5";
-const HOME_STORAGE_KEY = "aniilog_home_stations_v2";
 const THEME_STORAGE_KEY = "aniilog_theme_v1";
 const HOST_KEY_STORAGE = "aniilog_host_secret_v1";
 const EXCLUSIVE_CHOICE_KEY = "aniilog_exclusive_choice_v1";
-let speciesList = [], homeStations = [], friendSpeciesList = null, currentRegion = "ALL", currentTab = "dex";
+let speciesList = [], friendSpeciesList = null, currentRegion = "ALL";
 let filterUnmapped = false, filterWorkEligible = false;
 let activeTarget = null, isHost = true, hostSecret = "", lockedExclusive = null;
 let selectedVariantIdx = {};
-let memFallback = null, memHome = null, memTheme = null, memHostKey = null, memExclusive = null;
+let memFallback = null, memTheme = null, memHostKey = null, memExclusive = null;
 
 function safeGet(k,fb){try{return window.localStorage.getItem(k)}catch(e){return fb}}
-function safeSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){if(k===STORAGE_KEY)memFallback=v;else if(k===HOME_STORAGE_KEY)memHome=v;else if(k===THEME_STORAGE_KEY)memTheme=v;else if(k===HOST_KEY_STORAGE)memHostKey=v;else if(k===EXCLUSIVE_CHOICE_KEY)memExclusive=v}}
+function safeSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){if(k===STORAGE_KEY)memFallback=v;else if(k===THEME_STORAGE_KEY)memTheme=v;else if(k===HOST_KEY_STORAGE)memHostKey=v;else if(k===EXCLUSIVE_CHOICE_KEY)memExclusive=v}}
 function escapeHtml(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function mapRockToEarth(el){return String(el||"").replace(/\bRock\b/g,"Earth")}
 
@@ -822,13 +721,6 @@ function mergeVariantProgress(base,extra){
 }
 function isCaught(v){return Boolean(v.caught)}
 function hasAbilities(v){return Object.keys(v.abilities||{}).length>0}
-function emptyPersonality(){return {p1:null,p2:null,p3:null,p4:null}}
-function normalizePersonality(p){
-  const out=emptyPersonality();
-  if(!p||typeof p!=="object")return out;
-  PERSONALITY_PAIRS.forEach(pair=>{const val=p[pair.key];if(val===pair.blue.code||val===pair.pink.code)out[pair.key]=val});
-  return out;
-}
 function parseDexNumber(s){const m=String(s||"").match(/(\d+)/);return m?parseInt(m[1],10):9999999}
 function sortByDexNumber(list){
   const order={"Breezy Plains":1,"Whisperwake Isles":2,"S1 Keepsake":3,"S2 Keepsake":4};
@@ -874,37 +766,7 @@ function syncMeta(list){
   });
   return sortByDexNumber(synced);
 }
-function buildDefaultHomeStations(){return DEFAULT_HOME_STATIONS.map(s=>({...s,locked:false,personality:normalizePersonality(s.personality)}))}
-function normalizeHomeStations(list){
-  if(!Array.isArray(list)||!list.length)return buildDefaultHomeStations();
-  const defMap=new Map(DEFAULT_HOME_STATIONS.map(d=>[d.id,d]));
-  const merged=list.map(s=>{
-    const def=defMap.get(s.id);
-    return {
-      id:s.id||("st-"+Math.random().toString(36).slice(2,8)),
-      name:String(s.name||(def?def.name:"Station")),
-      group:String(s.group||(def?def.group:"Custom")),
-      level:String(s.level||(def?def.level:"")),
-      reqElement:mapRockToEarth(String(s.reqElement||(def?def.reqElement:""))),
-      reqTrait:String(s.reqTrait||(def?def.reqTrait:"")),
-      aniimo:String(s.aniimo||""),
-      notes:String(s.notes||""),
-      locked:Boolean(s.locked),
-      personality:normalizePersonality(s.personality||(def?def.personality:null))
-    };
-  });
-  DEFAULT_HOME_STATIONS.forEach(def=>{if(!merged.some(m=>m.id===def.id))merged.push({...def,locked:false,personality:normalizePersonality(def.personality)})});
-  return merged;
-}
 
-function switchTab(tab){
-  currentTab=tab;
-  document.getElementById("tabDex").classList.toggle("active",tab==="dex");
-  document.getElementById("tabHome").classList.toggle("active",tab==="home");
-  document.getElementById("dexSection").style.display=tab==="dex"?"block":"none";
-  document.getElementById("homeSection").style.display=tab==="home"?"block":"none";
-  if(tab==="home")renderHome();
-}
 function toggleChip(type){
   if(type==="unmapped"){filterUnmapped=!filterUnmapped;document.getElementById("chipUnmapped").classList.toggle("active",filterUnmapped)}
   if(type==="eligible"){filterWorkEligible=!filterWorkEligible;document.getElementById("chipWorkEligible").classList.toggle("active",filterWorkEligible)}
@@ -944,7 +806,6 @@ function resetProgress(){
 function saveState(){
   if(!isHost)return;
   const r=JSON.stringify(speciesList);memFallback=r;safeSet(STORAGE_KEY,r);
-  const h=JSON.stringify(homeStations);memHome=h;safeSet(HOME_STORAGE_KEY,h);
 }
 function manualSave(){if(requireHost("save changes")){saveState();showToast("💾 Aniilog saved!")}}
 function closeModal(id){document.getElementById(id).classList.remove("open")}
@@ -1029,7 +890,6 @@ function rankButtonClass(v){
 
 function render(){
   renderStats();renderRegionChoice();
-  if(currentTab==="home")renderOptimizerPanel();
   const filtered=getFilteredSpecies(),container=document.getElementById("mainContent");
   if(!filtered.length){container.innerHTML=`<div class="sheet-wrap" style="padding:36px;text-align:center;color:var(--text-muted)">No Aniimo match your current filters.</div>`;return}
   const dis=isHost?"":"disabled";
@@ -1072,7 +932,7 @@ function render(){
       const tierBadge=isPris?(isEvPris
         ?`<span class="pill pill-tier3" title="Event Prismana excluded from auto-assign">Event Prismana</span>`
         :`<div class="dupe-extra" onclick="event.stopPropagation()">
-            <button type="button" class="dupe-toggle ${v.easyOrDupe?"active":""} host-only-btn" ${dis} onclick="toggleDupe('${sp.id}',${ri})" title="Mark if easy to get or dupe so optimizer can use it">${v.easyOrDupe?"✓ Easy/Dupe":"Mark Easy/Dupe"}</button>
+            <button type="button" class="dupe-toggle ${v.easyOrDupe?"active":""} host-only-btn" ${dis} onclick="toggleDupe('${sp.id}',${ri})" title="Mark if easy to get or dupe">${v.easyOrDupe?"✓ Easy/Dupe":"Mark Easy/Dupe"}</button>
             ${v.easyOrDupe?`
               <label class="dupe-count-box" title="How many of this Prismana you have">
                 <span>#</span>
@@ -1287,94 +1147,6 @@ function applyBulkAbilities(){
   closeModal("bulkModal");saveState();render();applyRoleUI();showToast(`✓ Updated abilities for ${matched} variant(s)!`);
 }
 
-function getCandidatesForElements(els){
-  const list=[];
-  speciesList.forEach(sp=>{
-    if(isExclusiveLockedOut(sp))return;
-    sp.variants.forEach(v=>{
-      if(!isCaught(v))return;
-      const tier=getWorkTier(sp,v);if(tier>=3)return;
-      const label=v.name&&v.name!=="Basic"?`${sp.name} (${v.name})`:sp.name;
-      const ab=v.abilities||{};
-      const fallbackEls=mapRockToEarth(v.element||sp.element||"").split("/").map(x=>x.trim()).filter(Boolean);
-      let bestLvl=0,matchedEl="";
-      els.forEach(el=>{
-        if(ab[el]&&ab[el]>bestLvl){bestLvl=ab[el];matchedEl=el}
-        else if(!Object.keys(ab).length&&fallbackEls.includes(el)&&bestLvl===0){bestLvl=0;matchedEl=el}
-      });
-      if(matchedEl)list.push({name:label,tier,lvl:bestLvl,el:matchedEl});
-    });
-  });
-  return list.sort((a,b)=>a.tier!==b.tier?a.tier-b.tier:b.lvl-a.lvl);
-}
-function computeOptimalPlan(){
-  return OPTIMAL_DUAL_ROSTER.map(slot=>{
-    const cands=getCandidatesForElements(slot.elements);
-    return {...slot,candidates:cands,best:cands[0]||null};
-  });
-}
-function renderOptimizerPanel(){
-  const p=document.getElementById("optimizerPanel");if(!p)return;
-  const plan=computeOptimalPlan(),matched=plan.filter(s=>s.best).length;
-  p.innerHTML=`<h3>⚡ 4-Aniimo Minimum Roster Optimizer <span class="pill pill-region">${matched} / 4 matched</span> <span class="pill">Tier 1: Standard + Basic Event</span> <span class="pill">Tier 2: Easy/Dupe Prismana</span></h3>
-    <p class="opt-sub">Skips Event/Keepsake Prismana automatically, prioritizes higher Lvl (1–4) mapped abilities, and respects your locked workstations.</p>
-    <div class="opt-grid">${plan.map(slot=>{
-      const els=slot.elements.map(e=>`<span class="el-badge el-${escapeHtml(e)}">${ELEMENT_ICONS[e]||""} ${e}</span>`).join(" ");
-      const m=slot.best?`<div class="opt-match">✓ ${escapeHtml(slot.best.name)}${slot.best.lvl?` (Lvl ${slot.best.lvl})`:""}${slot.best.tier===2?" • Tier 2":""}</div>`:`<div class="opt-missing">No work-eligible ${escapeHtml(slot.elements.join("/"))} caught yet</div>`;
-      return `<div class="opt-card"><div class="opt-card-top"><div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center"><strong>${slot.label}:</strong> ${els}</div><span class="opt-combo">${slot.combo}</span></div>${m}<div class="opt-stations">Covers: ${slot.stations.join(", ")}</div></div>`;
-    }).join("")}</div>`;
-}
-function autoAssignWorkstations(){
-  if(!requireHost("auto-assign"))return;
-  const plan=computeOptimalPlan(),map={};
-  plan.forEach(slot=>slot.stations.forEach(n=>{map[n.toLowerCase()]=slot}));
-  let updated=0,skipped=0;
-  homeStations.forEach(st=>{
-    const slot=map[st.name.toLowerCase()];if(!slot)return;
-    if(st.locked){skipped++;return}
-    st.personality=normalizePersonality(slot.traits);
-    st.aniimo=slot.best?slot.best.name:`${slot.elements.join(" / ")} (${slot.combo})`;
-    updated++;
-  });
-  saveState();renderHome();applyRoleUI();showToast(`⚡ Assigned ${updated} station(s)${skipped?` (${skipped} locked kept)`:""}!`);
-}
-function toggleStationLock(id){if(!requireHost("lock station"))return;const s=homeStations.find(x=>x.id===id);if(!s)return;s.locked=!s.locked;saveState();renderHome();applyRoleUI()}
-function toggleStationPersonality(id,pk,code){if(!requireHost("change trait"))return;const s=homeStations.find(x=>x.id===id);if(!s)return;const p=normalizePersonality(s.personality);p[pk]=p[pk]===code?null:code;s.personality=p;saveState();renderHome();applyRoleUI()}
-function updateStationField(id,f,v){if(!requireHost("edit station"))return;const s=homeStations.find(x=>x.id===id);if(!s)return;s[f]=v;saveState()}
-function openAddStationModal(){if(requireHost("add station")){document.getElementById("newStationName").value="";document.getElementById("newStationLevel").value="";document.getElementById("addStationModal").classList.add("open")}}
-function addCustomStation(){
-  if(!requireHost("add station"))return;const n=document.getElementById("newStationName").value.trim(),l=document.getElementById("newStationLevel").value.trim();if(!n)return;
-  homeStations.push({id:"st-c-"+Date.now().toString(36),name:n,group:"Custom",level:l,reqElement:"",reqTrait:"",aniimo:"",notes:"",locked:false,personality:emptyPersonality()});
-  closeModal("addStationModal");saveState();renderHome();applyRoleUI();
-}
-function removeCustomStation(id){if(!requireHost("remove station"))return;homeStations=homeStations.filter(x=>x.id!==id);saveState();renderHome();applyRoleUI()}
-function renderStationPersonality(id,p,dis){
-  const n=normalizePersonality(p);
-  return `<div class="pers-pairs">`+PERSONALITY_PAIRS.map(pair=>`<div class="pers-pair">
-    <button type="button" class="pers-circle blue ${n[pair.key]===pair.blue.code?"active":""} host-only-btn" ${dis} onclick="toggleStationPersonality('${id}','${pair.key}','${pair.blue.code}')">${pair.blue.code}</button>
-    <button type="button" class="pers-circle pink ${n[pair.key]===pair.pink.code?"active":""} host-only-btn" ${dis} onclick="toggleStationPersonality('${id}','${pair.key}','${pair.pink.code}')">${pair.pink.code}</button>
-  </div>`).join("")+`</div>`;
-}
-function renderHome(){
-  renderOptimizerPanel();
-  const q=(document.getElementById("homeSearchInput")?.value||"").trim().toLowerCase(),gf=document.getElementById("homeGroupFilter")?.value||"ALL",dis=isHost?"":"disabled";
-  const list=homeStations.filter(s=>(gf==="ALL"||s.group===gf)&&(!q||`${s.name} ${s.group} ${s.reqElement} ${s.reqTrait} ${s.aniimo} ${s.notes}`.toLowerCase().includes(q)));
-  const rows=list.map(s=>{
-    const rt=s.reqTrait&&TRAIT_INFO[s.reqTrait]?`<span class="req-pill req-${TRAIT_INFO[s.reqTrait].side}">${s.reqTrait}</span>`:"";
-    const re=s.reqElement?`<span class="el-badge el-${escapeHtml(s.reqElement)}">${ELEMENT_ICONS[s.reqElement]||""} ${escapeHtml(s.reqElement)}</span>`:`<span class="pill">Any</span>`;
-    return `<tr>
-      <td><strong>${escapeHtml(s.name)}</strong><div style="margin-top:3px"><span class="pill">${escapeHtml(s.group)}</span></div></td>
-      <td><div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">${re}${rt}</div></td>
-      <td><input class="home-inp home-inp-lvl host-only-btn" ${dis} value="${escapeHtml(s.level)}" placeholder="Lvl" onchange="updateStationField('${s.id}','level',this.value)"/></td>
-      <td><input class="home-inp host-only-btn" ${dis} value="${escapeHtml(s.aniimo)}" placeholder="Assign Aniimo..." onchange="updateStationField('${s.id}','aniimo',this.value)"/></td>
-      <td>${renderStationPersonality(s.id,s.personality,dis)}</td>
-      <td><input class="home-inp host-only-btn" ${dis} value="${escapeHtml(s.notes)}" placeholder="Notes..." onchange="updateStationField('${s.id}','notes',this.value)"/></td>
-      <td style="white-space:nowrap"><button type="button" class="lock-btn ${s.locked?"active":""} host-only-btn" ${dis} onclick="toggleStationLock('${s.id}')" title="Lock to keep during Auto-Assign">${s.locked?"🔒":"🔓"}</button> ${s.group==="Custom"?`<button type="button" class="btn btn-danger host-only-btn" ${dis} style="padding:4px 7px;font-size:.7rem" onclick="removeCustomStation('${s.id}')">×</button>`:""}</td>
-    </tr>`;
-  }).join("");
-  document.getElementById("homeContent").innerHTML=list.length?`<div class="sheet-wrap"><table><thead><tr><th>Workstation</th><th>Required</th><th>Level</th><th>Assigned Aniimo</th><th>Personality</th><th>Notes</th><th>Lock</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="sheet-wrap" style="padding:32px;text-align:center;color:var(--text-muted)">No workstations match your filter.</div>`;
-}
-
 function encodeSharePayload(list){return btoa(unescape(encodeURIComponent(JSON.stringify(list.map(s=>({i:s.id,d:s.dex,r:s.region,n:s.name,e:s.element,o:s.role||"",g:s.stage,v:s.variants.map(v=>[v.name,v.caught?1:0,v.ranks,v.umbral?1:0,v.element||"",v.abilities||{},v.easyOrDupe?1:0,v.eventPrismana?1:0,v.region||s.region,Number(v.dupeCount)||0,Array.isArray(v.sparklingMarks)?v.sparklingMarks:[],Number(v.umbralCount)||0])}))))))}
 function decodeSharePayload(code){
   try{let raw=code.trim();if(raw.includes("#view="))raw=raw.split("#view=")[1];else if(raw.includes("#dex="))raw=raw.split("#dex=")[1];else if(raw.includes("&dex="))raw=raw.split("&dex=")[1];
@@ -1400,13 +1172,13 @@ function exportCSV(){
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"}));a.download="aniilog_export.csv";a.click();showToast("Exported CSV!");
 }
 function exportJSON(){
-  const data=JSON.stringify({speciesList,homeStations,lockedExclusive,exportedAt:new Date().toISOString()},null,2);
+  const data=JSON.stringify({speciesList,lockedExclusive,exportedAt:new Date().toISOString()},null,2);
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="aniilog_backup.json";a.click();showToast("Exported JSON backup!");
 }
 function triggerImportJSON(){if(requireHost("import backup"))document.getElementById("jsonImportInput").click()}
 function handleImportJSON(e){
   const f=e.target.files?.[0];if(!f)return;
-  const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d.speciesList))speciesList=syncMeta(sortByDexNumber(d.speciesList));if(Array.isArray(d.homeStations))homeStations=normalizeHomeStations(d.homeStations);if(d.lockedExclusive)setLockedExclusive(d.lockedExclusive);saveState();render();if(currentTab==="home")renderHome();applyRoleUI();showToast("✓ JSON backup restored!")}catch(err){showToast("Invalid JSON file.")}};r.readAsText(f);e.target.value="";
+  const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d.speciesList))speciesList=syncMeta(sortByDexNumber(d.speciesList));if(d.lockedExclusive)setLockedExclusive(d.lockedExclusive);saveState();render();applyRoleUI();showToast("✓ JSON backup restored!")}catch(err){showToast("Invalid JSON file.")}};r.readAsText(f);e.target.value="";
 }
 
 function init(){
@@ -1415,8 +1187,6 @@ function init(){
   lockedExclusive=safeGet(EXCLUSIVE_CHOICE_KEY,memExclusive)||null;
   const saved=safeGet(STORAGE_KEY,memFallback)||safeGet("aniilog_dex_compact_v4",null)||safeGet("aniilog_dex_compact_v3",null);
   if(saved){try{speciesList=syncMeta(sortByDexNumber(JSON.parse(saved)))}catch(e){speciesList=buildFreshData()}}else speciesList=buildFreshData();
-  const sh=safeGet(HOME_STORAGE_KEY,memHome)||safeGet("aniilog_home_stations_v1",null);
-  if(sh){try{homeStations=normalizeHomeStations(JSON.parse(sh))}catch(e){homeStations=buildDefaultHomeStations()}}else homeStations=buildDefaultHomeStations();
   const hash=location.hash||"";
   if(hash.startsWith("#view=")){isHost=false;const p=decodeSharePayload(hash.slice(6));if(p)speciesList=syncMeta(sortByDexNumber(p))}
   else if(hash.startsWith("#host=")){const parts=hash.slice(6).split("&dex=");isHost=parts[0]===hostSecret;if(parts[1]){const p=decodeSharePayload(parts[1]);if(p){speciesList=syncMeta(sortByDexNumber(p));if(isHost)saveState()}}}
@@ -1472,7 +1242,7 @@ init();
   window.syncToCloud = async (showNotice = false) => {
     if (!currentUser || !isHost) return;
     try {
-      await setDoc(doc(db, "aniilog_users", currentUser.uid), { speciesList, homeStations, lockedExclusive: lockedExclusive || null, updatedAt: Date.now() });
+      await setDoc(doc(db, "aniilog_users", currentUser.uid), { speciesList, lockedExclusive: lockedExclusive || null, updatedAt: Date.now() });
       if (showNotice) showToast("☁ Saved to your account!");
     } catch (e) { showToast("Cloud save failed: " + e.message); }
   };
@@ -1483,9 +1253,8 @@ init();
         const d = snap.data();
         if (d.updatedAt && lastLocalEditAt && Number(d.updatedAt) < lastLocalEditAt) return;
         if (Array.isArray(d.speciesList)) speciesList = syncMeta(sortByDexNumber(d.speciesList));
-        if (Array.isArray(d.homeStations)) homeStations = normalizeHomeStations(d.homeStations);
         if (d.lockedExclusive) setLockedExclusive(d.lockedExclusive);
-        saveStateLocalOnly(); render(); if (currentTab === "home") renderHome(); applyRoleUI();
+        saveStateLocalOnly(); render(); applyRoleUI();
         showToast("☁ Loaded your saved Aniilog!");
       } else { await window.syncToCloud(false); }
     } catch (e) { showToast("Could not load cloud save."); }
